@@ -112,7 +112,7 @@
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     h1, h2, h3, .serif {
@@ -320,6 +320,7 @@
       align-items: center;
       gap: 0.35rem;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: 2px;
       scrollbar-width: none;
     }
@@ -334,6 +335,9 @@
       font-weight: 600;
       color: var(--ink-muted);
       white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: all 0.15s;
     }
 
@@ -538,7 +542,7 @@
 
     .anchor-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
       gap: 0.75rem;
     }
 
@@ -755,7 +759,7 @@
        ========================================================================== */
     .overview-split {
       display: grid;
-      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.45fr);
+      grid-template-columns: minmax(min(100%, 280px), 1fr) minmax(320px, 1.45fr);
       gap: 1.15rem;
       margin-bottom: 1.25rem;
     }
@@ -818,7 +822,7 @@
 
     .dir-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 0.9rem;
     }
 
@@ -845,7 +849,7 @@
        ========================================================================== */
     .researcher-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
       gap: 1rem;
     }
 
@@ -934,7 +938,7 @@
 
     .convergence-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -987,11 +991,17 @@
       box-shadow: var(--shadow-lg);
       z-index: 210;
       transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
       display: flex;
       flex-direction: column;
     }
-    .drawer.open { transform: translateX(0); }
+    .drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .drawer-accent-bar {
       height: 5px;
@@ -1075,6 +1085,112 @@
 
     .svg-wrap { width: 100%; overflow-x: auto; }
     .svg-wrap svg { display: block; width: 100%; height: auto; }
+
+    /* ==========================================================================
+       MOBILE RESPONSIVE NAVIGATION & LAYOUT FIXES
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 0.5rem 0.75rem;
+        gap: 0.45rem;
+      }
+
+      .topbar-row-1 {
+        gap: 0.45rem;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        font-size: 0.82rem;
+      }
+
+      .brand-main {
+        font-size: 0.88rem;
+      }
+
+      .suite-row {
+        display: none;
+      }
+
+      .topbar-actions {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+
+      .search-input {
+        height: 34px;
+        font-size: 16px; /* Prevents iOS auto-zoom on focus */
+      }
+
+      .search-kbd {
+        display: none !important;
+      }
+
+      .theme-toggle {
+        height: 34px;
+        padding: 0 0.65rem;
+        font-size: 0.76rem;
+      }
+
+      .topbar-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+
+      .nav-tab {
+        width: 100%;
+        min-height: 38px;
+        padding: 0.4rem 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-subtle);
+        font-size: 0.76rem;
+        line-height: 1.2;
+        white-space: normal;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-tab.active {
+        border-color: var(--accent);
+      }
+
+      .page-wrap {
+        padding: 0.9rem 0.75rem 3rem;
+      }
+
+      .hero-strip {
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .hero-stat {
+        padding: 0.5rem 0.65rem;
+      }
+
+      .hero-stat-val {
+        font-size: 0.86rem;
+      }
+
+      .trend-section {
+        padding: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1110,10 +1226,10 @@
       </div>
 
       <nav class="topbar-tabs" role="tablist" aria-label="Main Views">
-        <button class="nav-tab active" data-view="timeline" onclick="switchView('timeline')">1. Swimlane Timeline</button>
-        <button class="nav-tab" data-view="directory" onclick="switchView('directory')">2. Five Pillars &amp; Directory</button>
-        <button class="nav-tab" data-view="researchers" onclick="switchView('researchers')">3. 12 Researchers</button>
-        <button class="nav-tab" data-view="trends" onclick="switchView('trends')">4. Meta-Trends &amp; Synthesis</button>
+        <button type="button" role="tab" aria-selected="true" class="nav-tab active" data-view="timeline">1. Swimlane Timeline</button>
+        <button type="button" role="tab" aria-selected="false" class="nav-tab" data-view="directory">2. Five Pillars &amp; Directory</button>
+        <button type="button" role="tab" aria-selected="false" class="nav-tab" data-view="researchers">3. 12 Researchers</button>
+        <button type="button" role="tab" aria-selected="false" class="nav-tab" data-view="trends">4. Meta-Trends &amp; Synthesis</button>
       </nav>
     </div>
   </header>
@@ -1470,6 +1586,14 @@
       renderResearchers();
       renderMetaTrends();
 
+      // View tab bindings (works reliably across mobile browsers & webviews)
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView(tab.dataset.view);
+        });
+      });
+
       // Search bindings
       const sInput = document.getElementById('globalSearch');
       const sClear = document.getElementById('searchClear');
@@ -1527,11 +1651,29 @@
     }
 
     function switchView(viewId) {
+      const targetPanel = document.getElementById('view-' + viewId);
+      if (!targetPanel) return;
+
       currentView = viewId;
       document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('view-' + viewId).classList.add('active');
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewId));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      targetPanel.classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        const isActive = t.dataset.view === viewId;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+
+      // On mobile, scroll directly to the switched panel below the sticky header
+      // instead of scrolling back up to the hero banner (which hides the active view below the fold).
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+      if (isMobile) {
+        const topbar = document.querySelector('.topbar');
+        const headerOffset = topbar ? topbar.getBoundingClientRect().height : 0;
+        const targetY = targetPanel.getBoundingClientRect().top + window.scrollY - headerOffset - 10;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function toggleTheme() {
@@ -2012,7 +2154,11 @@
       document.getElementById('svgTooltip').classList.remove('visible');
     }
 
-    window.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
