@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年 AI 研究全景｜互動時間軸探索器 — Turing Post</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & LIGHT / DARK THEME
+       ========================================================================== */
+    :root {
+      --bg-page: #FBFBF9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4F3EE;
+      --bg-hover: #EAE8E0;
+      --ink: #18181B;
+      --ink-secondary: #3F3F46;
+      --ink-muted: #52525B;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+
+      /* 5-Track Accent Colors (Light) */
+      --c-inference: #2563EB;
+      --c-inference-soft: rgba(37, 99, 235, 0.09);
+      --c-inference-border: rgba(37, 99, 235, 0.28);
+
+      --c-agents: #0D9488;
+      --c-agents-soft: rgba(13, 148, 136, 0.09);
+      --c-agents-border: rgba(13, 148, 136, 0.28);
+
+      --c-robotics: #DB2777;
+      --c-robotics-soft: rgba(219, 39, 119, 0.09);
+      --c-robotics-border: rgba(219, 39, 119, 0.28);
+
+      --c-science: #7C3AED;
+      --c-science-soft: rgba(124, 58, 237, 0.09);
+      --c-science-border: rgba(124, 58, 237, 0.28);
+
+      --c-training: #B45309;
+      --c-training-soft: rgba(180, 83, 9, 0.09);
+      --c-training-border: rgba(180, 83, 9, 0.28);
+
+      --accent: #18181B;
+      --accent-ink: #FFFFFF;
+
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 6px 20px rgba(24, 24, 27, 0.07);
+      --shadow-lg: 0 18px 44px rgba(24, 24, 27, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0F1115;
+      --bg-card: #181B22;
+      --bg-subtle: #20242E;
+      --bg-hover: #282D3A;
+      --ink: #F4F4F5;
+      --ink-secondary: #D4D4D8;
+      --ink-muted: #A1A1AA;
+      --border: #272B36;
+      --border-strong: #3A4050;
+
+      /* 5-Track Accent Colors (Dark) */
+      --c-inference: #60A5FA;
+      --c-inference-soft: rgba(96, 165, 250, 0.14);
+      --c-inference-border: rgba(96, 165, 250, 0.36);
+
+      --c-agents: #2DD4BF;
+      --c-agents-soft: rgba(45, 212, 191, 0.14);
+      --c-agents-border: rgba(45, 212, 191, 0.36);
+
+      --c-robotics: #F472B6;
+      --c-robotics-soft: rgba(244, 114, 182, 0.14);
+      --c-robotics-border: rgba(244, 114, 182, 0.36);
+
+      --c-science: #A78BFA;
+      --c-science-soft: rgba(167, 139, 250, 0.14);
+      --c-science-border: rgba(167, 139, 250, 0.36);
+
+      --c-training: #F59E0B;
+      --c-training-soft: rgba(245, 158, 11, 0.15);
+      --c-training-border: rgba(245, 158, 11, 0.38);
+
+      --accent: #F4F4F5;
+      --accent-ink: #0F1115;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       BASE & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(1.65rem, 2.8vw, 2.3rem); font-weight: 700; }
+    h2 { font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; }
+    h3 { font-size: 1.06rem; font-weight: 700; }
+    p { margin: 0 0 0.75rem; color: var(--ink-secondary); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 700; }
+
+    .mono { font-family: var(--font-mono); }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--c-science);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER, SEARCH DROPDOWN & TABS
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-titles { display: flex; flex-direction: column; gap: 0.12rem; }
+    .brand-main {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 2.6rem 0 2.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.86rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--c-science);
+      background: var(--bg-card);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.05rem 0.35rem;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      max-height: 380px;
+      overflow-y: auto;
+      display: none;
+      z-index: 150;
+    }
+    .search-dropdown.open { display: block; }
+
+    .search-dd-header {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-dd-item {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .search-dd-item:last-child { border-bottom: none; }
+    .search-dd-item:hover { background: var(--bg-subtle); }
+
+    .theme-toggle {
+      height: 38px;
+      padding: 0 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .theme-toggle:hover { background: var(--bg-hover); }
+
+    .topbar-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .topbar-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { background: var(--bg-subtle); color: var(--ink); }
+    .nav-tab.active { background: var(--accent); color: var(--accent-ink); }
+
+    /* ==========================================================================
+       PAGE LAYOUT & HERO SUMMARY
+       ========================================================================== */
+    .page-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.4rem 1.25rem 4rem;
+    }
+
+    .hero-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-thesis {
+      max-width: 82ch;
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin-top: 0.45rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .hero-stat-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .view-panel { display: none; animation: fadeIn 0.2s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SHARED COMPONENTS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .t-inference { background: var(--c-inference-soft); color: var(--c-inference); border: 1px solid var(--c-inference-border); }
+    .t-agents    { background: var(--c-agents-soft);    color: var(--c-agents);    border: 1px solid var(--c-agents-border); }
+    .t-robotics  { background: var(--c-robotics-soft);  color: var(--c-robotics);  border: 1px solid var(--c-robotics-border); }
+    .t-science   { background: var(--c-science-soft);   color: var(--c-science);   border: 1px solid var(--c-science-border); }
+    .t-training  { background: var(--c-training-soft);  color: var(--c-training);  border: 1px solid var(--c-training-border); }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .qa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      padding: 0.38rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    .track-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: all 0.15s;
+    }
+    .track-chip.off { opacity: 0.42; text-decoration: line-through; }
+
+    /* ==========================================================================
+       VIEW 1: SWIMLANE TIMELINE
+       ========================================================================== */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .control-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 0.2rem;
+    }
+
+    .swimlane-outer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swimlane-grid {
+      min-width: 1020px;
+      display: grid;
+      grid-template-columns: 195px repeat(4, minmax(200px, 1fr));
+    }
+
+    .col-corner {
+      position: sticky;
+      left: 0;
+      z-index: 12;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .col-header {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .col-header:last-child { border-right: none; }
+    .col-header-title { font-weight: 700; font-size: 0.84rem; color: var(--ink); }
+    .col-header-sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+
+    .track-label-cell {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.28rem;
+    }
+
+    .track-cell {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-height: 118px;
+    }
+    .track-cell:last-child { border-right: none; }
+    .track-cell.col-anchor { background: rgba(161, 161, 170, 0.04); }
+    .track-cell.col-q4 { background: rgba(124, 58, 237, 0.035); }
+
+    .node-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.7rem;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s, opacity 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .node-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .node-card.dimmed { opacity: 0.22; filter: grayscale(45%); }
+    .node-card.highlighted { box-shadow: 0 0 0 2px var(--ink), var(--shadow-md); }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+    }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 0.83rem;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .node-zh-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       VIEW 2: FIVE PILLARS DIRECTORY
+       ========================================================================== */
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.45fr);
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 900px) { .overview-split { grid-template-columns: 1fr; } }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 0.62rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); }
+    tr:last-child td { border-bottom: none; }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .pick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .pick-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    /* ==========================================================================
+       VIEW 3: 12 RESEARCHERS
+       ========================================================================== */
+    .researcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .researcher-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .researcher-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       VIEW 4: META-TRENDS
+       ========================================================================== */
+    .trend-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    @media (max-width: 800px) {
+      .bridge-grid { grid-template-columns: 1fr; }
+      .bridge-mid { justify-self: center; }
+    }
+
+    .bridge-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .bridge-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .lab-wall { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .lab-badge {
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .lab-badge:hover, .lab-badge.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER DETAIL DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 21, 0.5);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(510px, 100vw);
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 210;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-accent-bar { height: 5px; width: 100%; flex-shrink: 0; }
+    .drawer-header {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-close:hover { background: var(--bg-hover); }
+
+    .drawer-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer-qa-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .drawer-footer {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+    }
+
+    /* SVG & Tooltips */
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+
+    .svg-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--bg-card);
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.12s;
+      max-width: 270px;
+    }
+    .svg-tooltip.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-1">
+        <div class="brand-group">
+          <div class="brand-mark">TP</div>
+          <div class="brand-titles">
+            <span class="brand-main">2026 年 AI 研究全景｜互動時間軸探索器</span>
+            <span class="brand-sub">Turing Post 年度精選繁體中文導讀 · 5 大主題 · 26 項精選（27 篇論文）· 12 位研究者 Q&amp;A</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="globalSearch" class="search-input" placeholder="即時搜尋中文關鍵字、論文原名、研究者或機構..." autocomplete="off" />
+            <span class="search-kbd" id="searchKbd">/</span>
+            <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+            <div class="search-dropdown" id="searchDropdown"></div>
+          </div>
+          <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="切換亮色與深色模式">
+            <span id="themeIcon">☾</span> <span id="themeText">深色模式</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="topbar-tabs" role="tablist" aria-label="主要視圖切換">
+        <button class="nav-tab active" data-view="timeline" onclick="switchView('timeline')">時間軸總覽</button>
+        <button class="nav-tab" data-view="pillars" onclick="switchView('pillars')">五大支柱</button>
+        <button class="nav-tab" data-view="researchers" onclick="switchView('researchers')">12 位研究者</button>
+        <button class="nav-tab" data-view="trends" onclick="switchView('trends')">宏觀趨勢</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="svg-tooltip" id="svgTooltip"></div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="page-wrap">
+
+    <!-- HERO SUMMARY -->
+    <section class="hero-strip">
+      <div class="eyebrow">Turing Post · "AI research in 2026: Five themes, 26 picks and 12 researchers in their own words"</div>
+      <h1>從暴力預訓練規模，轉向支架工程、推論效率與自主科學發現</h1>
+      <p class="hero-thesis">
+        本圖譜以編年泳道方式橫跨 <strong>2025 年 4 月至 2026 年 12 月</strong>，收錄 <strong>26 項編號精選</strong>（共 27 篇論文／項目，#13 包含兩篇相隔一個月發表的相關論文）、<strong>5 大主題領域</strong>與 <strong>12 位研究者 Q&amp;A</strong>。其中三篇 2025 年奠基預印本（<em>TurboQuant</em>、<em>Recursive Language Models</em>、<em>Manifold-Constrained Hyper-Connections</em>）位居時間軸頂端，奠定了 2026 年大部分技術討論的基礎。
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">26 項精選（27 篇）</div>
+          <div class="hero-stat-label">其中 #13 為 #13a / #13b 雙論文合列</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">5 大研究主題</div>
+          <div class="hero-stat-label">推論、智能體、機器人、科學與數學、訓練</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">12 位研究者 Q&amp;A</div>
+          <div class="hero-stat-label">第一線研究者親述技術洞見</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">2025/04 – 2026/12</div>
+          <div class="hero-stat-label">3 篇 2025 奠基預印本 ＋ 2026 全年脈絡</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 1: 編年泳道時間軸 (Timeline Swimlane)
+         ====================================================================== -->
+    <section class="view-panel active" id="view-timeline">
+      <div class="card" style="margin-bottom:1.1rem;">
+        <div class="controls-stack" style="margin-bottom:0;">
+          <div class="control-row" role="group" aria-label="焦點篩選鏡頭">
+            <span class="control-label">焦點鏡頭：</span>
+            <button class="pill-btn active" data-lens="all" onclick="setLens('all')">全部精選 (26)</button>
+            <button class="pill-btn" data-lens="anchors" onclick="setLens('anchors')">2025 奠基預印本 (3)</button>
+            <button class="pill-btn" data-lens="qa" onclick="setLens('qa')">12 位研究者 Q&amp;A (12)</button>
+            <button class="pill-btn" data-lens="harness" onclick="setLens('harness')">支架工程脈絡 (#5 &amp; #15)</button>
+            <button class="pill-btn" data-lens="frontier" onclick="setLens('frontier')">年底前沿爆發 (10–12月)</button>
+          </div>
+          <div class="control-row" id="trackToggleRow" role="group" aria-label="主題泳道開關">
+            <span class="control-label">顯示泳道：</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="swimlane-outer">
+        <div class="swimlane-grid" id="swimlaneGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: 五大研究支柱 (Five Pillars Directory)
+         ====================================================================== -->
+    <section class="view-panel" id="view-pillars">
+      <div class="overview-split">
+        <div class="card">
+          <h3 style="margin-bottom:0.25rem;">各主題精選分佈</h3>
+          <p style="font-size:0.82rem; margin-bottom:0.75rem;">「智能體」與「推論」各佔 7 項居冠，「訓練」僅 3 項。點擊長條圖可直接篩選下方精選清單。</p>
+          <div class="svg-wrap" id="themeBarChart"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:0.25rem;">五大主題全景對照表</h3>
+          <p style="font-size:0.82rem; margin-bottom:0.75rem;">點擊任一列即可快速篩選對應領域的所有精選項目。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>主題（色標）</th>
+                  <th>精選數</th>
+                  <th>關鍵時間段</th>
+                  <th>2026 核心焦點</th>
+                </tr>
+              </thead>
+              <tbody id="overviewTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.1rem;">
+        <div class="control-row" id="dirFilterPills"></div>
+      </div>
+
+      <div id="dirCountLabel" class="mono" style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.75rem;"></div>
+      <div class="dir-grid" id="dirGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: 12 位研究者專訪 (12 Researchers Grid)
+         ====================================================================== -->
+    <section class="view-panel" id="view-researchers">
+      <div class="card" style="margin-bottom:1.1rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div>
+            <h2>12 位研究者專訪（In Their Own Words）</h2>
+            <p style="font-size:0.85rem; margin-top:0.2rem;">點擊任一研究者卡片，即可於側邊詳情面板閱讀對應精選論文的完整重點。</p>
+          </div>
+          <div class="control-row" id="researcherFilterPills"></div>
+        </div>
+      </div>
+      <div class="researcher-grid" id="researcherGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: 宏觀趨勢洞察 (Meta-Trends Synthesis)
+         ====================================================================== -->
+    <section class="view-panel" id="view-trends">
+      <!-- Trend 1 -->
+      <article class="trend-card">
+        <div class="eyebrow">宏觀趨勢 01 · 全年敘事弧線</div>
+        <h2 style="margin-bottom:0.45rem;">基建先行，實體與科學前沿接棒</h2>
+        <p style="max-width:82ch;">
+          縱觀全年日曆，2025 年底至 2026 年中密集聚焦於<strong>推論（藍）</strong>、<strong>智能體（青綠）</strong>與<strong>訓練（棕）</strong>——致力於打造更低成本、更長上下文、具備更佳外圍支架的模型。到了 2026 年 10–12 月，研究密度急劇轉向<strong>機器人（粉紅）</strong>與<strong>科學與數學（紫）</strong>，顯示當上下文與推論瓶頸鬆動後，突破便迅速外溢至實體世界控制與形式化科學發現。
+        </p>
+        <div class="svg-wrap" id="narrativeArcChart" style="margin-top:1rem;"></div>
+      </article>
+
+      <!-- Trend 2 -->
+      <article class="trend-card">
+        <div class="eyebrow">宏觀趨勢 02 · 跨領域概念共鳴</div>
+        <h2 style="margin-bottom:0.45rem;">「支架（Harness）」概念崛起：從程式碼代理到具身機器人</h2>
+        <p style="max-width:82ch;">
+          請留意 <strong>Code as Agent Harness（#5，2026 年 5 月）</strong>與 <strong>Embo-Harness（#15，2026 年 11 月）</strong>之間的直接呼應。在 2026 年，研究社群越來越傾向將執行環境——包括記憶檔案、驗證腳本、工具迴圈與即時物理控制迴圈——視為與模型架構同等重要的一等研究對象。
+        </p>
+        <div class="bridge-grid" id="harnessBridge"></div>
+      </article>
+
+      <!-- Trend 3 -->
+      <article class="trend-card">
+        <div class="eyebrow">宏觀趨勢 03 · 技術匯流與全球格局</div>
+        <h2 style="margin-bottom:0.45rem;">效率與智能體規模匯流，以及全球分佈式研發格局</h2>
+        <p style="max-width:82ch;">
+          多篇推論領域論文明確以智能體場景（例如讀取整個程式碼庫只為修改數行，或管理百萬 token 歷史紀錄）作為核心動機。同時，中國實驗室與歐美頂尖機構並肩推進架構創新，展現 2026 年高度全球化的研究分佈。點擊下方機構標籤查看相關精選：
+        </p>
+        <div class="lab-wall" id="labWall"></div>
+        <div id="labDetail" style="margin-top:0.8rem;"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SLIDE-OVER DETAIL DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-accent-bar" id="drawerAccentBar"></div>
+    <div class="drawer-header">
+      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <span class="mono" id="drawerPickNum" style="font-weight:700; font-size:0.92rem;"></span>
+        <span class="theme-pill" id="drawerThemePill"></span>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="關閉面板 (ESC)">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <button class="pill-btn" id="drawerPrevBtn" onclick="stepDrawer(-1)">← 上一項</button>
+      <span class="mono" id="drawerIndexLabel" style="font-size:0.75rem; color:var(--ink-muted);"></span>
+      <button class="pill-btn" id="drawerNextBtn" onclick="stepDrawer(1)">下一項 →</button>
+    </div>
+  </aside>
+
+  <script>
+    /* ========================================================================
+       DATASET: 5 TRACKS, 26 NUMBERED PICKS (27 PAPERS), 12 RESEARCHERS
+       ======================================================================== */
+    const THEMES = [
+      { id: 'inference', name: '推論', en: 'Inference', colorVar: 'var(--c-inference)', pillClass: 't-inference', count: 7, countLabel: '7 項 (#17–#23)', timeframe: '2025/04 – 2026/11', focus: 'KV-cache 壓縮、稀疏注意力、動態殘差路由與循環運算複用' },
+      { id: 'agents',    name: '智能體', en: 'Agents', colorVar: 'var(--c-agents)', pillClass: 't-agents', count: 7, countLabel: '7 項 (#5–#11)', timeframe: '2025/12 – 2026/09', focus: '智能體支架（harnesses）、程式化上下文管理、無權重技能最佳化與多智能體動態' },
+      { id: 'robotics',  name: '機器人', en: 'Robotics', colorVar: 'var(--c-robotics)', pillClass: 't-robotics', count: 5, countLabel: '5 項 (#12–#16；含 #13a/b)', timeframe: '2026/05 – 2026/11', focus: 'JEPA 世界模型、即時世界行動模型、具身支架與跨模態對齊' },
+      { id: 'science',   name: '科學與數學', en: 'Science & Math', colorVar: 'var(--c-science)', pillClass: 't-science', count: 4, countLabel: '4 項 (#1–#4)', timeframe: '2026/02 – 2026/12', focus: '自主數學證明、Lean 形式化驗證、程式化物理模擬與科學嚴謹性' },
+      { id: 'training',  name: '訓練', en: 'Training', colorVar: 'var(--c-training)', pillClass: 't-training', count: 3, countLabel: '3 項 (#24–#26)', timeframe: '2026/04 – 2026/08', focus: '預測性「學習力學」、重新審視資料過濾、以及平行 RL 與 SFT 干擾' }
+    ];
+
+    // col: 0 = 2025 奠基期 (4–12月), 1 = 2026 Q1–Q2 (2–6月), 2 = 2026 Q3 (7–9月), 3 = 2026 Q4 (10–12月)
+    const PICKS = [
+      // Track 1: 推論 Inference (#17–#23)
+      { id: '18', num: '#18', sortNum: 18, theme: 'inference', col: 0, date: '2025 年 4 月', title: 'TurboQuant', zhSub: '向量量化壓縮推論 KV-cache 記憶體', lab: 'Google', qa: null, anchor: true, harness: false, frontier: false, dual: false, tags: ['2025 奠基', 'KV-cache', '向量量化'], summary: '應用向量量化（vector quantization）大幅壓縮推論 KV-cache 記憶體，同時維持原有精度。作為 2025 年三大奠基預印本之一，為 2026 年的長上下文推論優化定下基調。', related: ['20', '21', '23'] },
+      { id: '19', num: '#19', sortNum: 19, theme: 'inference', col: 0, date: '2025 年 12 月', title: 'Manifold-Constrained Hyper-Connections', zhSub: '雙隨機矩陣穩定平行殘差流', lab: 'DeepSeek', qa: null, anchor: true, harness: false, frontier: false, dual: false, tags: ['2025 奠基', '殘差路由', '雙隨機矩陣'], summary: '利用雙隨機矩陣（doubly stochastic matrices）混合平行殘差流，顯著提升深層網路訓練與推論穩定性。為 2025 年三大奠基預印本之一。', related: ['22', '20', '21'] },
+      { id: '17', num: '#17', sortNum: 17, theme: 'inference', col: 1, date: '2026 年上旬', title: 'Mixture-of-Loops Transformer', zhSub: '跨循環傳遞 KV 記憶體的共享層複用', lab: null, qa: 'Lianghui Zhu', anchor: false, harness: false, frontier: false, dual: false, tags: ['循環運算', 'KV 記憶體', 'prefill 優化'], summary: '透過跨循環傳遞 KV 記憶體而非順序隱藏狀態來重用共享層，讓模型能在預填充（prefill）階段投入額外算力，同時維持高速生成。', related: ['20', '22', '18'] },
+      { id: '20', num: '#20', sortNum: 20, theme: 'inference', col: 1, date: '2026 年中', title: 'FlashMemory-DeepSeek-V4', zhSub: '1M token 下削減 90% GPU KV cache', lab: 'DeepSeek', qa: 'Yan Wang', anchor: false, harness: false, frontier: false, dual: false, tags: ['-90% KV cache', '1M token', '前瞻索引'], summary: '透過前瞻索引（lookahead indexing），在 1M token 長度下將 GPU KV cache 佔用大幅削減 90%，直擊智能體長上下文部署的記憶體瓶頸。', related: ['18', '21', '23', '6'] },
+      { id: '21', num: '#21', sortNum: 21, theme: 'inference', col: 2, date: '2026 年中後期', title: 'DeepSeek-V4.1-Flash', zhSub: '非對稱活躍參數與 4-bit 跨層 KV 壓縮', lab: 'DeepSeek', qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['8B 讀取 / 16B 寫入', '4-bit KV'], summary: '結合非對稱活躍參數架構（8B 讀取 / 16B 寫入）與 4-bit 跨層 KV 壓縮，專為高頻讀取長上下文的智能體場景優化。', related: ['20', '18', '23'] },
+      { id: '22', num: '#22', sortNum: 22, theme: 'inference', col: 3, date: '2026 年秋', title: 'Attention Residuals', zhSub: '可學習 softmax 注意力取代均勻殘差相加', lab: 'Moonshot AI / Kimi', qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['殘差連接', 'softmax 注意力'], summary: '以可學習的 softmax 注意力跨先前層與區塊，取代傳統 Transformer 的均勻殘差相加。', related: ['19', '17'] },
+      { id: '23', num: '#23', sortNum: 23, theme: 'inference', col: 3, date: '2026 年 11 月', title: 'MiniMax Sparse Attention', zhSub: '1M token 實現 14.2× prefill 與 7.6× decode 加速', lab: 'MiniMax', qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['14.2× prefill', '7.6× decode', '稀疏注意力'], summary: '透過選擇性讀取分組 KV 區塊，在 1M token 長度下實現 14.2× 更快 prefill 與 7.6× 更快 decode。', related: ['20', '21', '18'] },
+
+      // Track 2: 智能體 Agents (#5–#11)
+      { id: '6',  num: '#6',  sortNum: 6,  theme: 'agents', col: 0, date: '2025 年 12 月', title: 'Recursive Language Models', zhSub: 'Python 變數儲存中間狀態與 11M token 遞迴編排', lab: null, qa: 'Alex L. Zhang', anchor: true, harness: false, frontier: false, dual: false, tags: ['2025 奠基', '11M token', '程式化上下文'], summary: '將中間推理結果存入 Python 變數，並在高達 1,100 萬（11M）token 的龐大語料庫上編排遞迴子呼叫（subcalls）。為 2025 年三大奠基預印本之一。', related: ['7', '5', '20'] },
+      { id: '5',  num: '#5',  sortNum: 5,  theme: 'agents', col: 1, date: '2026 年 5 月', title: 'Code as Agent Harness', zhSub: '以可執行程式碼作為規劃、記憶與驗證作業層', lab: null, qa: 'Xuying Ning', anchor: false, harness: true, frontier: false, dual: false, tags: ['支架脈絡', '程式碼作業層'], summary: '剖析系統如何以可執行程式碼作為作業層來完成規劃、記憶與驗證，將執行環境提升為一等研究對象，並與年底的 Embo-Harness (#15) 形成跨領域呼應。', related: ['15', '8', '6', '9'] },
+      { id: '7',  num: '#7',  sortNum: 7,  theme: 'agents', col: 1, date: '2026 年春夏', title: 'Context Language Models', zhSub: '直接編輯檔案鏡像上下文，掌控下一輪視窗', lab: null, qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['檔案鏡像上下文', '主動記憶控制'], summary: '允許模型直接編輯檔案鏡像上下文（file-mirrored context），主動掌控自身下一輪所見的資訊視窗。', related: ['6', '5', '8'] },
+      { id: '8',  num: '#8',  sortNum: 8,  theme: 'agents', col: 2, date: '2026 年夏', title: 'Dive into Claude Code', zhSub: '剖析編程代理機制與工程師程式碼庫掌握度隱憂', lab: null, qa: 'Jiacheng Liu', anchor: false, harness: false, frontier: false, dual: false, tags: ['編程代理', '人機協作風險'], summary: '深入分析程式碼代理如何運作與驗證，同時提出務實隱憂：高速編程代理是否會逐步侵蝕人類工程師對程式碼庫的長期掌握度？', related: ['5', '9', '7'] },
+      { id: '9',  num: '#9',  sortNum: 9,  theme: 'agents', col: 2, date: '2026 年夏', title: 'SkillOpt', zhSub: '無權重技能最佳化與零推論額外開銷', lab: null, qa: 'Yifan Yang', anchor: false, harness: false, frontier: false, dual: false, tags: ['無權重適應', '留出驗證關卡', '零開銷'], summary: '不觸碰模型權重即可精進代理技能；透過嚴格的留出驗證關卡（held-out validation gates）產出可攜式技能檔，推論階段零額外開銷。', related: ['5', '8', '25'] },
+      { id: '10', num: '#10', sortNum: 10, theme: 'agents', col: 2, date: '2026 年夏末', title: 'Economy of Minds', zhSub: '開放與自演化生態系統中的多智能體委派與協作', lab: null, qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['多智能體協作', '任務委派'], summary: '研究智能體在開放或自演化生態系統中如何進行任務委派、協作與經濟式互動。', related: ['11', '5'] },
+      { id: '11', num: '#11', sortNum: 11, theme: 'agents', col: 2, date: '2026 年 9 月', title: 'The Devil Behind Moltbook', zhSub: '多智能體社群中的對齊偏移與湧現安全風險', lab: null, qa: 'Chaozhuo Li', anchor: false, harness: false, frontier: false, dual: false, tags: ['對齊偏移', 'API 金鑰外洩', '湧現行為'], summary: '剖析開放式多智能體社群中的風險，記錄對齊偏移（alignment drift）與各種湧現行為（包含古怪的代理次文化與意外洩漏 API 金鑰事件）。', related: ['10'] },
+
+      // Track 3: 機器人 Robotics (#12–#16 incl. #13a/b)
+      { id: '12', num: '#12', sortNum: 12, theme: 'robotics', col: 1, date: '2026 年 5 月', title: 'When Does LeJEPA Learn a World Model?', zhSub: '高斯潛在空間理論保證與探索性軌跡優勢', lab: null, qa: 'David Klindt', anchor: false, harness: false, frontier: false, dual: false, tags: ['JEPA', '高斯潛在空間', '探索軌跡'], summary: '為高斯潛在空間（Gaussian latent spaces）建立理論保證，並證明探索性軌跡比狹窄的目標導向示範更能學出精準的像素到世界映射。', related: ['13', '14'] },
+      { id: '13', num: '#13', sortNum: 13, theme: 'robotics', col: 3, date: '2026 年秋', title: 'Platonic Representation with JEPAs (#13a) & Platonic Reasoning (#13b)', zhSub: '雙論文合列：單一線性映射實現極少樣本跨模態推理', lab: 'Balestriero & LeCun (NYU)', qa: null, anchor: false, harness: false, frontier: true, dual: true, tags: ['雙論文 #13a/b', 'JEPA', '跨模態對齊'], summary: '兩篇相隔一個月發表的研究共同證明：純文字 JEPA 只需單一線性映射與極少數配對樣本，就能與凍結的視覺或科學編碼器對齊，無須龐大配對資料集即可執行多模態推理。', related: ['12', '14'] },
+      { id: '14', num: '#14', sortNum: 14, theme: 'robotics', col: 3, date: '2026 年 10 月', title: 'World Action Models', zhSub: '潛在未來預測直連馬達指令：「少做夢、快行動」', lab: null, qa: 'Qiuhong Shen', anchor: false, harness: false, frontier: true, dual: false, tags: ['即時控制', '世界行動模型'], summary: '將潛在未來狀態預測直接對應至機器人馬達指令，優先確保空間目標精準度而非耗費算力生成逼真像素影片（「少做夢、快行動」）。', related: ['12', '15', '16'] },
+      { id: '15', num: '#15', sortNum: 15, theme: 'robotics', col: 3, date: '2026 年 11 月', title: 'Embo-Harness', zhSub: '直面「模型思考時機械臂仍在移動」的具身部署延遲', lab: null, qa: 'Xiao-Ming Wu', anchor: false, harness: true, frontier: true, dual: false, tags: ['支架脈絡', '具身延遲', '即時控制迴圈'], summary: '直面真實硬體部署限制——包括「當模型還在思考時，機械臂依然在物理世界中持續移動」的延遲挑戰。與 Code as Agent Harness (#5) 遙相呼應。', related: ['5', '14', '16'] },
+      { id: '16', num: '#16', sortNum: 16, theme: 'robotics', col: 3, date: '2026 年 11 月', title: 'GROOT 2', zhSub: '輕量級機器人專用頭部快速遷移至新硬體任務', lab: null, qa: null, anchor: false, harness: false, frontier: true, dual: false, tags: ['硬體遷移', '共享世界預測'], summary: '展示如何以輕量級機器人專用頭部（robot-specific heads），將共享世界模型的預測能力快速遷移至未曾見過的新硬體任務。', related: ['15', '14'] },
+
+      // Track 4: 科學與數學 Science & Math (#1–#4)
+      { id: '3', num: '#3', sortNum: 3, theme: 'science', col: 1, date: '2026 年 2 月', title: 'Aletheia', zhSub: 'Gemini Deep Think 自主撰寫算術幾何論文並解開四道 Erdős 問題', lab: 'Google DeepMind', qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['自主數學', '4 道 Erdős 問題'], summary: 'Google DeepMind 運用 Gemini Deep Think 自主撰寫一篇原創算術幾何論文，並成功解開四道未解的 Erdős 問題。', related: ['4', '2', '1'] },
+      { id: '2', num: '#2', sortNum: 2, theme: 'science', col: 3, date: '2026 年 11 月', title: 'Scientist World', zhSub: '6,400 小時 AI 科研軌跡：嚴格消融區分真突破與刷分', lab: null, qa: 'Taiming Lu', anchor: false, harness: false, frontier: true, dual: false, tags: ['6,400 小時軌跡', '科學嚴謹性'], summary: '釋出 6,400 小時 AI 科研軌跡，指出單純堆疊算力或增加代理輪次並無法保證產出更高品質的科學假設，必須透過嚴格消融實驗區分真正突破與表面刷分。', related: ['1', '3', '4'] },
+      { id: '4', num: '#4', sortNum: 4, theme: 'science', col: 3, date: '2026 年 11–12 月', title: 'A proof of the Riemann Hypothesis', zhSub: '1,700 萬行 Lean 形式化證明並對照 Mathlib 獨立驗證', lab: 'Levent Alpöge × Claude', qa: null, anchor: false, harness: false, frontier: true, dual: false, tags: ['1,700 萬行 Lean', 'Mathlib 驗證'], summary: '展示 Levent Alpöge 與 Claude 的深度協作成果，產出高達 1,700 萬行的 Lean 形式化證明，並經由獨立驗證器對照 Mathlib 定理陳述完成查核。', related: ['3', '2', '1'] },
+      { id: '1', num: '#1', sortNum: 1, theme: 'science', col: 3, date: '2026 年 12 月', title: 'AutoSim', zhSub: '編程代理撰寫物理模擬：>99.9999% 擬合仍須新實驗驗證', lab: null, qa: 'Dennis G. Wilson', anchor: false, harness: false, frontier: true, dual: false, tags: ['程式化物理模擬', '>99.9999% 相關性'], summary: '讓編程代理直接根據觀測數據撰寫物理模擬程式；該研究壓軸揭示：即使兩個候選程式與觀測資料的相關性都超過 99.9999%，科學家仍須設計全新實驗才能辨別究竟哪一條物理定律才是真實。', related: ['2', '3', '4'] },
+
+      // Track 5: 訓練 Training (#24–#26)
+      { id: '24', num: '#24', sortNum: 24, theme: 'training', col: 1, date: '2026 年 4 月', title: 'A scientific theory of deep learning', zhSub: '「學習力學」：投入龐大算力前預測訓練與泛化行為', lab: null, qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['學習力學', '預測理論'], summary: '綜合玩具模型、無限寬極限與縮放定律提出「學習力學（learning mechanics）」，目標是在投入龐大訓練算力之前就能預測網路的訓練與泛化行為。', related: ['25', '26'] },
+      { id: '25', num: '#25', sortNum: 25, theme: 'training', col: 1, date: '2026 年 6 月', title: 'SFT Conflicts, RL Coexists', zhSub: '為何 SFT 易致技能干擾，而同策略 RL 可平行訓練並乾淨合併', lab: null, qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['SFT vs. RL', '正交參數更新'], summary: '解釋為何依序進行監督式微調（SFT）容易引發不同技能互相干擾，而同策略強化學習（on-policy RL）產生的參數更新稀疏且近乎正交，使專才模型得以平行訓練並乾淨合併。', related: ['24', '26', '9'] },
+      { id: '26', num: '#26', sortNum: 26, theme: 'training', col: 2, date: '2026 年 8 月', title: 'A Bitter Lesson for Data Filtering', zhSub: '資料受限的大規模長訓情境下，未過濾分佈反具優勢', lab: null, qa: null, anchor: false, harness: false, frontier: false, dual: false, tags: ['資料過濾', 'Common Crawl'], summary: '發現激進的網頁資料過濾雖在低算力預算下有明顯效益，但當模型規模足夠龐大、訓練步數更長且處於資料受限情境時，更廣泛、未經過濾的 Common Crawl 分佈反而能帶來更大收益。', related: ['24', '25'] }
+    ];
+
+    const LABS = [
+      { name: 'DeepSeek', desc: '在推論領域連發重磅成果，涵蓋 2025 奠基預印本 Manifold-Constrained Hyper-Connections (#19)、削減 90% KV cache 的 FlashMemory-DeepSeek-V4 (#20) 與非對稱參數架構 DeepSeek-V4.1-Flash (#21)。', picks: ['19', '20', '21'] },
+      { name: 'Google DeepMind', desc: '涵蓋 Google 提出的向量量化 KV-cache 壓縮 TurboQuant (#18) 以及解開四道 Erdős 未解難題的自主數學研究系統 Aletheia (#3)。', picks: ['18', '3'] },
+      { name: 'MiniMax', desc: '推出 MiniMax Sparse Attention (#23)，於 1M token 下實現 14.2× prefill 與 7.6× decode 加速。', picks: ['23'] },
+      { name: 'Moonshot AI / Kimi', desc: '提出 Attention Residuals (#22)，以可學習 softmax 注意力改寫 Transformer 殘差連接機制。', picks: ['22'] },
+      { name: 'NYU', desc: '由 Balestriero & LeCun 領銜發表 Platonic Representation with JEPAs (#13a) 與 Platonic Reasoning (#13b)。', picks: ['13'] },
+      { name: 'ByteDance Seed', desc: '並列於 2026 年全球分佈式架構與智能體創新的核心研究機構陣容。', picks: [] },
+      { name: 'Princeton', desc: '並列於推動 2026 年前沿 AI 理論與基礎研究的頂尖美國學術機構。', picks: [] },
+      { name: 'MIT', desc: '並列於推動 2026 年架構與演算法突破的頂尖美國學術機構。', picks: [] },
+      { name: 'Sakana AI', desc: '並列於 2026 年全球分佈式研發格局的代表性創新實驗室。', picks: [] }
+    ];
+
+    /* ========================================================================
+       STATE & HELPERS
+       ======================================================================== */
+    let currentView = 'timeline';
+    let currentLens = 'all';
+    let enabledTracks = new Set(THEMES.map(t => t.id));
+    let dirThemeFilter = 'all';
+    let researcherThemeFilter = 'all';
+    let activeDrawerId = null;
+
+    const ORDERED_IDS = [...PICKS].sort((a, b) => a.sortNum - b.sortNum).map(p => p.id);
+    const getTheme = id => THEMES.find(t => t.id === id);
+
+    function init() {
+      // Restore persisted theme
+      const savedTheme = localStorage.getItem('tp2026_zh_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      }
+
+      renderTrackToggles();
+      renderSwimlane();
+      renderOverviewTable();
+      renderThemeBarChart();
+      renderDirFilterPills();
+      renderDirectory();
+      renderResearcherPills();
+      renderResearchers();
+      renderTrends();
+      setupSearch();
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        const sInput = document.getElementById('globalSearch');
+        if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          sInput.focus();
+        } else if (e.key === 'Escape') {
+          if (activeDrawerId) closeDrawer();
+          else document.getElementById('searchDropdown').classList.remove('open');
+        } else if (activeDrawerId && e.key === 'ArrowRight') {
+          stepDrawer(1);
+        } else if (activeDrawerId && e.key === 'ArrowLeft') {
+          stepDrawer(-1);
+        }
+      });
+    }
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      document.getElementById('themeIcon').textContent = mode === 'dark' ? '☀' : '☾';
+      document.getElementById('themeText').textContent = mode === 'dark' ? '亮色模式' : '深色模式';
+      localStorage.setItem('tp2026_zh_theme', mode);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    function switchView(viewId) {
+      currentView = viewId;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ========================================================================
+       GLOBAL INSTANT SEARCH
+       ======================================================================== */
+    function setupSearch() {
+      const input = document.getElementById('globalSearch');
+      const clearBtn = document.getElementById('searchClear');
+      const kbd = document.getElementById('searchKbd');
+      const dd = document.getElementById('searchDropdown');
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.style.display = q ? 'block' : 'none';
+        kbd.style.display = q ? 'none' : 'block';
+        if (!q) { dd.classList.remove('open'); return; }
+
+        const hits = PICKS.filter(p => {
+          const t = getTheme(p.theme);
+          return (
+            p.title.toLowerCase().includes(q) ||
+            p.zhSub.toLowerCase().includes(q) ||
+            p.summary.toLowerCase().includes(q) ||
+            p.num.toLowerCase().includes(q) ||
+            (p.qa && p.qa.toLowerCase().includes(q)) ||
+            (p.lab && p.lab.toLowerCase().includes(q)) ||
+            p.tags.some(tg => tg.toLowerCase().includes(q)) ||
+            t.name.includes(q) ||
+            t.en.toLowerCase().includes(q)
+          );
+        });
+
+        dd.innerHTML = `
+          <div class="search-dd-header">找到 ${hits.length} 筆符合結果（點擊直接檢視詳情）</div>
+          ${hits.length ? hits.slice(0, 10).map(p => {
+            const t = getTheme(p.theme);
+            return `
+              <div class="search-dd-item" onclick="openDrawer('${p.id}'); document.getElementById('searchDropdown').classList.remove('open');">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                  <strong style="font-size:0.86rem;">${p.num} ${p.title}</strong>
+                  <span class="theme-pill ${t.pillClass}">${t.name}</span>
+                </div>
+                <div style="font-size:0.76rem; color:var(--ink-muted);">${p.zhSub}${p.qa ? ` · Q&amp;A: ${p.qa}` : ''}</div>
+              </div>
+            `;
+          }).join('') : `<div class="search-dd-item"><span style="font-size:0.82rem; color:var(--ink-muted);">找不到符合「${input.value}」的項目</span></div>`}
+        `;
+        dd.classList.add('open');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        clearBtn.style.display = 'none';
+        kbd.style.display = 'block';
+        dd.classList.remove('open');
+      });
+
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.search-box')) dd.classList.remove('open');
+      });
+    }
+
+    /* ========================================================================
+       VIEW 1: SWIMLANE TIMELINE
+       ======================================================================== */
+    function setLens(lens) {
+      currentLens = lens;
+      document.querySelectorAll('[data-lens]').forEach(b => b.classList.toggle('active', b.dataset.lens === lens));
+      renderSwimlane();
+    }
+
+    function renderTrackToggles() {
+      const row = document.getElementById('trackToggleRow');
+      row.innerHTML = `<span class="control-label">顯示泳道：</span>` + THEMES.map(t => `
+        <button class="track-chip ${enabledTracks.has(t.id) ? '' : 'off'}" onclick="toggleTrack('${t.id}')">
+          <span style="width:9px; height:9px; border-radius:50%; background:${t.colorVar}; display:inline-block;"></span>
+          ${t.name} (${t.en})
+        </button>
+      `).join('');
+    }
+
+    function toggleTrack(id) {
+      if (enabledTracks.has(id) && enabledTracks.size > 1) enabledTracks.delete(id);
+      else enabledTracks.add(id);
+      renderTrackToggles();
+      renderSwimlane();
+    }
+
+    function matchesLens(p) {
+      if (currentLens === 'all') return true;
+      if (currentLens === 'anchors') return p.anchor;
+      if (currentLens === 'qa') return Boolean(p.qa);
+      if (currentLens === 'harness') return p.harness;
+      if (currentLens === 'frontier') return p.frontier;
+      return true;
+    }
+
+    function renderSwimlane() {
+      const cols = [
+        { title: '2025 奠基期 (4–12月)', sub: '3 篇奠基預印本' },
+        { title: '2026 Q1–Q2 (2–6月)', sub: '基建、上下文與支架崛起' },
+        { title: '2026 Q3 (7–9月)', sub: '多智能體動態與資料縮放' },
+        { title: '2026 Q4 (10–12月)', sub: '機器人與科學數學爆發' }
+      ];
+
+      let html = `<div class="col-corner">五大主題泳道</div>` + cols.map(c => `
+        <div class="col-header">
+          <span class="col-header-title">${c.title}</span>
+          <span class="col-header-sub">${c.sub}</span>
+        </div>
+      `).join('');
+
+      THEMES.filter(t => enabledTracks.has(t.id)).forEach(t => {
+        html += `
+          <div class="track-label-cell" style="border-left:4px solid ${t.colorVar};">
+            <span class="theme-pill ${t.pillClass}" style="align-self:flex-start;">${t.name} ${t.en}</span>
+            <span class="mono" style="font-size:0.74rem; font-weight:700; color:var(--ink);">${t.countLabel}</span>
+            <span class="mono" style="font-size:0.7rem; color:var(--ink-muted);">${t.timeframe}</span>
+          </div>
+        `;
+
+        for (let c = 0; c < 4; c++) {
+          const items = PICKS.filter(p => p.theme === t.id && p.col === c);
+          const colCls = c === 0 ? 'col-anchor' : (c === 3 ? 'col-q4' : '');
+          html += `<div class="track-cell ${colCls}">` + items.map(p => {
+            const match = matchesLens(p);
+            const dimCls = currentLens !== 'all' && !match ? 'dimmed' : '';
+            const hiCls = currentLens !== 'all' && match ? 'highlighted' : '';
+            return `
+              <div class="node-card ${dimCls} ${hiCls}" style="border-left-color:${t.colorVar};" onclick="openDrawer('${p.id}')">
+                <div class="node-top">
+                  <span class="mono" style="font-weight:700; font-size:0.74rem; color:${t.colorVar};">${p.num} · ${p.date}</span>
+                  ${p.qa ? `<span class="qa-badge">Q&amp;A</span>` : ''}
+                </div>
+                <div class="node-title">${p.title}</div>
+                <div class="node-zh-sub">${p.zhSub}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.25rem; margin-top:0.15rem;">
+                  ${p.anchor ? `<span class="badge-chip">★ 2025 奠基</span>` : ''}
+                  ${p.dual ? `<span class="badge-chip">雙論文</span>` : ''}
+                  ${p.harness ? `<span class="badge-chip">支架脈絡</span>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        }
+      });
+
+      document.getElementById('swimlaneGrid').innerHTML = html;
+    }
+
+    /* ========================================================================
+       VIEW 2: FIVE PILLARS DIRECTORY
+       ======================================================================== */
+    function renderOverviewTable() {
+      document.getElementById('overviewTableBody').innerHTML = THEMES.map(t => `
+        <tr style="cursor:pointer;" onclick="setDirTheme('${t.id}')">
+          <td><span class="theme-pill ${t.pillClass}">${t.name} (${t.en})</span></td>
+          <td class="mono" style="white-space:nowrap;">${t.countLabel}</td>
+          <td class="mono" style="white-space:nowrap; color:var(--ink-muted);">${t.timeframe}</td>
+          <td>${t.focus}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderThemeBarChart() {
+      const max = 7;
+      document.getElementById('themeBarChart').innerHTML = `
+        <svg viewBox="0 0 430 210" role="img" aria-label="五大主題精選數量分佈圖">
+          ${THEMES.map((t, i) => {
+            const y = 14 + i * 38;
+            const w = (t.count / max) * 235;
+            const active = dirThemeFilter === 'all' || dirThemeFilter === t.id;
+            const label = t.id === 'robotics' ? '5 (6篇)' : `${t.count}`;
+            return `
+              <g style="cursor:pointer; opacity:${active ? 1 : 0.35}; transition:opacity 0.15s;"
+                 onclick="setDirTheme('${dirThemeFilter === t.id ? 'all' : t.id}')"
+                 onmousemove="showTip(event, '<strong>${t.name} (${t.en})</strong><br/>${t.countLabel} · ${t.timeframe}')"
+                 onmouseleave="hideTip()">
+                <text x="108" y="${y + 17}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${t.name}</text>
+                <rect x="120" y="${y + 2}" width="235" height="22" rx="6" fill="var(--bg-subtle)" />
+                <rect x="120" y="${y + 2}" width="${w}" height="22" rx="6" fill="${t.colorVar}" />
+                <text x="${128 + w}" y="${y + 17}" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--ink)">${label}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderDirFilterPills() {
+      document.getElementById('dirFilterPills').innerHTML =
+        `<button class="pill-btn ${dirThemeFilter === 'all' ? 'active' : ''}" onclick="setDirTheme('all')">全部五大主題 (26)</button>` +
+        THEMES.map(t => `<button class="pill-btn ${dirThemeFilter === t.id ? 'active' : ''}" onclick="setDirTheme('${t.id}')">${t.name} (${t.count})</button>`).join('');
+    }
+
+    function setDirTheme(id) {
+      dirThemeFilter = id;
+      renderDirFilterPills();
+      renderThemeBarChart();
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const list = PICKS.filter(p => dirThemeFilter === 'all' || p.theme === dirThemeFilter).sort((a, b) => a.sortNum - b.sortNum);
+      document.getElementById('dirCountLabel').textContent = `顯示 ${list.length} / ${PICKS.length} 項精選`;
+      document.getElementById('dirGrid').innerHTML = list.map(p => {
+        const t = getTheme(p.theme);
+        return `
+          <article class="pick-card" style="border-top-color:${t.colorVar};" onclick="openDrawer('${p.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+              <span class="mono" style="font-weight:700; font-size:0.8rem; color:${t.colorVar};">${p.num} · ${p.date}</span>
+              <span class="theme-pill ${t.pillClass}">${t.name}</span>
+            </div>
+            <h3 style="font-size:1.02rem;">${p.title}</h3>
+            <div style="font-size:0.82rem; font-weight:600; color:var(--ink);">${p.zhSub}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+              ${p.qa ? `<span class="qa-badge">Q&amp;A: ${p.qa}</span>` : ''}
+              ${p.lab ? `<span class="badge-chip">${p.lab}</span>` : ''}
+              ${p.tags.slice(0, 2).map(tg => `<span class="badge-chip">${tg}</span>`).join('')}
+            </div>
+            <p style="font-size:0.84rem; margin-top:0.15rem;">${p.summary}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       VIEW 3: 12 RESEARCHERS
+       ======================================================================== */
+    function renderResearcherPills() {
+      const filters = [
+        { id: 'all', label: '全部 12 位' },
+        { id: 'agents', label: '智能體 (5)' },
+        { id: 'robotics', label: '機器人 (3)' },
+        { id: 'inference', label: '推論 (2)' },
+        { id: 'science', label: '科學與數學 (2)' }
+      ];
+      document.getElementById('researcherFilterPills').innerHTML = filters.map(f => `
+        <button class="pill-btn ${researcherThemeFilter === f.id ? 'active' : ''}" onclick="setResearcherFilter('${f.id}')">${f.label}</button>
+      `).join('');
+    }
+
+    function setResearcherFilter(id) {
+      researcherThemeFilter = id;
+      renderResearcherPills();
+      renderResearchers();
+    }
+
+    function getInitials(name) {
+      const parts = name.replace(/\./g, '').split(' ').filter(Boolean);
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderResearchers() {
+      const qaPicks = PICKS.filter(p => p.qa && (researcherThemeFilter === 'all' || p.theme === researcherThemeFilter)).sort((a, b) => a.sortNum - b.sortNum);
+      document.getElementById('researcherGrid').innerHTML = qaPicks.map(p => {
+        const t = getTheme(p.theme);
+        return `
+          <article class="researcher-card" onclick="openDrawer('${p.id}')">
+            <div style="display:flex; align-items:center; gap:0.8rem;">
+              <div class="monogram ${t.pillClass}">${getInitials(p.qa)}</div>
+              <div>
+                <h3 style="font-size:1.05rem;">${p.qa}</h3>
+                <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.18rem; flex-wrap:wrap;">
+                  <span class="theme-pill ${t.pillClass}">${t.name}</span>
+                  <span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">${p.num} · ${p.date}</span>
+                </div>
+              </div>
+            </div>
+            <div style="font-weight:700; font-size:0.9rem;">${p.title}</div>
+            <p style="font-size:0.84rem; margin:0;">${p.summary}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       VIEW 4: META-TRENDS
+       ======================================================================== */
+    function renderTrends() {
+      // Narrative Arc SVG
+      const eras = [
+        { label: '2025 奠基期', infra: 3, front: 0, note: 'TurboQuant、RLMs、Hyper-Connections' },
+        { label: '2026 Q1–Q2', infra: 6, front: 2, note: '推論、智能體支架與訓練理論密集推進' },
+        { label: '2026 Q3', infra: 6, front: 0, note: '多智能體動態、資料過濾與非對稱推論' },
+        { label: '2026 Q4 (10–12月)', infra: 2, front: 7, note: '機器人 (4 項) 與科學與數學 (3 項) 集中爆發' }
+      ];
+
+      document.getElementById('narrativeArcChart').innerHTML = `
+        <svg viewBox="0 0 740 235" role="img" aria-label="基建先行，前沿接棒敘事弧線圖">
+          <line x1="55" y1="180" x2="710" y2="180" stroke="var(--border-strong)" stroke-width="1.5" />
+          ${[0, 2, 4, 6, 8].map(v => {
+            const y = 180 - v * 18;
+            return `<line x1="55" y1="${y}" x2="710" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+                    <text x="44" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">${v}</text>`;
+          }).join('')}
+          ${eras.map((e, i) => {
+            const x = 145 + i * 165;
+            const ih = e.infra * 18;
+            const fh = e.front * 18;
+            return `
+              <g style="cursor:pointer;" onmousemove="showTip(event, '<strong>${e.label}</strong><br/>基礎設施：${e.infra} 項｜前沿突破：${e.front} 項<br/>${e.note}')" onmouseleave="hideTip()">
+                <rect x="${x - 30}" y="${180 - ih}" width="28" height="${ih}" rx="5" fill="var(--c-inference)" />
+                <text x="${x - 16}" y="${174 - ih}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--c-inference)">${e.infra}</text>
+                <rect x="${x + 2}" y="${180 - fh}" width="28" height="${fh}" rx="5" fill="var(--c-science)" />
+                <text x="${x + 16}" y="${174 - fh}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--c-science)">${e.front}</text>
+                <text x="${x}" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${e.label}</text>
+              </g>
+            `;
+          }).join('')}
+          <text x="382" y="224" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">藍色 ＝ 基礎設施軌（推論、智能體、訓練） · 紫色 ＝ 前沿突破軌（機器人、科學與數學）</text>
+        </svg>
+      `;
+
+      // Harness Bridge
+      const p5 = PICKS.find(p => p.id === '5');
+      const p15 = PICKS.find(p => p.id === '15');
+      document.getElementById('harnessBridge').innerHTML = `
+        <div class="bridge-box" style="border-left:4px solid var(--c-agents);" onclick="openDrawer('5')">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <span class="theme-pill t-agents">智能體 · 軟體執行環境</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">${p5.num} · ${p5.date}</span>
+          </div>
+          <h3 style="margin-bottom:0.3rem;">${p5.title}</h3>
+          <p style="font-size:0.84rem;">${p5.summary}</p>
+          <span class="qa-badge" style="margin-top:0.4rem;">Q&amp;A: ${p5.qa}</span>
+        </div>
+        <div class="bridge-mid" style="text-align:center; font-size:0.8rem; font-weight:700; color:var(--ink-muted); background:var(--bg-subtle); border:1px solid var(--border); padding:0.45rem 0.75rem; border-radius:var(--radius-pill);">
+          支架工程共鳴<br/>↔<br/>相隔 6 個月
+        </div>
+        <div class="bridge-box" style="border-left:4px solid var(--c-robotics);" onclick="openDrawer('15')">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <span class="theme-pill t-robotics">機器人 · 實體控制迴圈</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">${p15.num} · ${p15.date}</span>
+          </div>
+          <h3 style="margin-bottom:0.3rem;">${p15.title}</h3>
+          <p style="font-size:0.84rem;">${p15.summary}</p>
+          <span class="qa-badge" style="margin-top:0.4rem;">Q&amp;A: ${p15.qa}</span>
+        </div>
+      `;
+
+      // Global Labs Wall
+      document.getElementById('labWall').innerHTML = LABS.map((l, idx) => `
+        <button class="lab-badge ${idx === 0 ? 'active' : ''}" onclick="selectLab(${idx}, this)">${l.name}</button>
+      `).join('');
+      selectLab(0, document.querySelector('#labWall .lab-badge'));
+    }
+
+    function selectLab(idx, btn) {
+      document.querySelectorAll('#labWall .lab-badge').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const lab = LABS[idx];
+      const links = lab.picks.map(id => {
+        const p = PICKS.find(x => x.id === id);
+        return `<button class="pill-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;" onclick="openDrawer('${p.id}')">${p.num} ${p.title}</button>`;
+      }).join(' ');
+      document.getElementById('labDetail').innerHTML = `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.8rem 1rem; font-size:0.85rem;">
+          <strong>${lab.name}：</strong>${lab.desc}
+          ${links ? `<div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.55rem;">${links}</div>` : ''}
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       SLIDE-OVER DETAIL DRAWER
+       ======================================================================== */
+    function openDrawer(pickId) {
+      const p = PICKS.find(x => x.id === pickId);
+      if (!p) return;
+      activeDrawerId = pickId;
+      const t = getTheme(p.theme);
+      const idx = ORDERED_IDS.indexOf(pickId);
+
+      document.getElementById('drawerAccentBar').style.background = t.colorVar;
+      document.getElementById('drawerPickNum').textContent = `精選 ${p.num}`;
+      document.getElementById('drawerPickNum').style.color = t.colorVar;
+
+      const pill = document.getElementById('drawerThemePill');
+      pill.className = 'theme-pill ' + t.pillClass;
+      pill.textContent = `${t.name} (${t.en})`;
+
+      document.getElementById('drawerIndexLabel').textContent = `${idx + 1} / ${ORDERED_IDS.length}`;
+      document.getElementById('drawerPrevBtn').disabled = idx <= 0;
+      document.getElementById('drawerNextBtn').disabled = idx >= ORDERED_IDS.length - 1;
+
+      const relHTML = (p.related || []).map(rid => {
+        const rp = PICKS.find(x => x.id === rid);
+        if (!rp) return '';
+        const rt = getTheme(rp.theme);
+        return `<button class="pill-btn" style="border-color:${rt.colorVar}; font-size:0.76rem;" onclick="openDrawer('${rp.id}')">${rp.num} ${rp.title}</button>`;
+      }).join('');
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div>
+          <div class="mono" style="font-size:0.75rem; color:var(--ink-muted); margin-bottom:0.3rem;">${p.date}${p.lab ? ` · ${p.lab}` : ''}</div>
+          <h2 id="drawerTitle" style="font-size:1.38rem; margin-bottom:0.35rem;">${p.title}</h2>
+          <div style="font-size:0.92rem; font-weight:600; color:var(--ink-secondary); margin-bottom:0.6rem;">${p.zhSub}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            ${p.tags.map(tg => `<span class="badge-chip">${tg}</span>`).join('')}
+          </div>
+        </div>
+
+        ${p.qa ? `
+          <div class="drawer-qa-box" style="border-left-color:${t.colorVar};">
+            <div style="font-size:0.72rem; font-weight:700; color:var(--ink-muted);">專訪研究者 Q&amp;A</div>
+            <div style="font-family:var(--font-serif); font-weight:700; font-size:1.06rem; margin-top:0.15rem;">${p.qa}</div>
+          </div>
+        ` : ''}
+
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:0.4rem;">核心突破與技術要點</h3>
+          <p style="font-size:0.93rem; color:var(--ink-secondary); line-height:1.75;">${p.summary}</p>
+        </div>
+
+        ${relHTML ? `
+          <div style="padding-top:0.75rem; border-top:1px solid var(--border);">
+            <div style="font-size:0.74rem; font-weight:700; color:var(--ink-muted); margin-bottom:0.45rem;">相關精選項目</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">${relHTML}</div>
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('detailDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      activeDrawerId = null;
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('detailDrawer').classList.remove('open');
+    }
+
+    function stepDrawer(delta) {
+      if (!activeDrawerId) return;
+      const idx = ORDERED_IDS.indexOf(activeDrawerId);
+      const next = idx + delta;
+      if (next >= 0 && next < ORDERED_IDS.length) openDrawer(ORDERED_IDS[next]);
+    }
+
+    function showTip(evt, html) {
+      const tip = document.getElementById('svgTooltip');
+      tip.innerHTML = html;
+      tip.classList.add('visible');
+      tip.style.left = Math.min(evt.clientX + 14, window.innerWidth - 280) + 'px';
+      tip.style.top = Math.max(evt.clientY - 42, 10) + 'px';
+    }
+    function hideTip() {
+      document.getElementById('svgTooltip').classList.remove('visible');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 AI Research Landscape — Interactive Timeline Explorer | Turing Post</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & EXACT 5-THEME COLOR SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4F3EF;
+      --bg-hover: #ECEAE3;
+      --ink: #18181B;
+      --ink-secondary: #3F3F46;
+      --ink-muted: #52525B;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+
+      /* Exact 5-Theme Colors (Light) */
+      --c-inference: #2563EB;
+      --c-inference-soft: rgba(37, 99, 235, 0.09);
+      --c-inference-border: rgba(37, 99, 235, 0.28);
+
+      --c-agents: #0D9488;
+      --c-agents-soft: rgba(13, 148, 136, 0.09);
+      --c-agents-border: rgba(13, 148, 136, 0.28);
+
+      --c-robotics: #DB2777;
+      --c-robotics-soft: rgba(219, 39, 119, 0.09);
+      --c-robotics-border: rgba(219, 39, 119, 0.28);
+
+      --c-science: #7C3AED;
+      --c-science-soft: rgba(124, 58, 237, 0.09);
+      --c-science-border: rgba(124, 58, 237, 0.28);
+
+      --c-training: #9A4A12;
+      --c-training-soft: rgba(154, 74, 18, 0.09);
+      --c-training-border: rgba(154, 74, 18, 0.28);
+
+      --accent: #18181B;
+      --accent-ink: #FFFFFF;
+
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 6px 20px rgba(24, 24, 27, 0.07);
+      --shadow-lg: 0 18px 44px rgba(24, 24, 27, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --font-serif: Georgia, "Newsreader", "Iowan Old Style", "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0E1117;
+      --bg-card: #161B22;
+      --bg-subtle: #1D232D;
+      --bg-hover: #252C38;
+      --ink: #F4F4F5;
+      --ink-secondary: #D4D4D8;
+      --ink-muted: #A1A1AA;
+      --border: #27272A;
+      --border-strong: #3F3F46;
+
+      /* Exact 5-Theme Colors (Dark) */
+      --c-inference: #60A5FA;
+      --c-inference-soft: rgba(96, 165, 250, 0.14);
+      --c-inference-border: rgba(96, 165, 250, 0.36);
+
+      --c-agents: #2DD4BF;
+      --c-agents-soft: rgba(45, 212, 191, 0.14);
+      --c-agents-border: rgba(45, 212, 191, 0.36);
+
+      --c-robotics: #F472B6;
+      --c-robotics-soft: rgba(244, 114, 182, 0.14);
+      --c-robotics-border: rgba(244, 114, 182, 0.36);
+
+      --c-science: #A78BFA;
+      --c-science-soft: rgba(167, 139, 250, 0.14);
+      --c-science-border: rgba(167, 139, 250, 0.36);
+
+      --c-training: #E59A4B;
+      --c-training-soft: rgba(229, 154, 75, 0.15);
+      --c-training-border: rgba(229, 154, 75, 0.38);
+
+      --accent: #F4F4F5;
+      --accent-ink: #0E1117;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       BASE & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(1.7rem, 2.8vw, 2.35rem); font-weight: 700; }
+    h2 { font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; }
+    h3 { font-size: 1.08rem; font-weight: 700; }
+    p { margin: 0 0 0.75rem; color: var(--ink-secondary); }
+    p:last-child { margin-bottom: 0; }
+
+    .mono { font-family: var(--font-mono); }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       STICKY TOP NAVIGATION BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .brand-main {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .suite-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .suite-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .companion-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 2.6rem 0 2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--c-science);
+      background: var(--bg-card);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.05rem 0.35rem;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    .theme-toggle {
+      height: 36px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .theme-toggle:hover { background: var(--bg-hover); }
+
+    /* View Tabs */
+    .topbar-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .topbar-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ==========================================================================
+       PAGE CONTAINER & HERO SUMMARY STRIP
+       ========================================================================== */
+    .page-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.4rem 1.25rem 4rem;
+    }
+
+    .hero-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-thesis {
+      max-width: 78ch;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      margin-top: 0.4rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .hero-stat-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Search Banner */
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--c-science-soft);
+      border: 1px solid var(--c-science-border);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+    }
+    .search-status-bar.visible { display: flex; }
+
+    /* Views */
+    .view-panel { display: none; animation: fadeIn 0.2s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SHARED BADGES, PILLS & CARDS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .t-inference { background: var(--c-inference-soft); color: var(--c-inference); border: 1px solid var(--c-inference-border); }
+    .t-agents    { background: var(--c-agents-soft);    color: var(--c-agents);    border: 1px solid var(--c-agents-border); }
+    .t-robotics  { background: var(--c-robotics-soft);  color: var(--c-robotics);  border: 1px solid var(--c-robotics-border); }
+    .t-science   { background: var(--c-science-soft);   color: var(--c-science);   border: 1px solid var(--c-science-border); }
+    .t-training  { background: var(--c-training-soft);  color: var(--c-training);  border: 1px solid var(--c-training-border); }
+
+    .metric-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .qa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      padding: 0.38rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ==========================================================================
+       VIEW 1: SWIMLANE TIMELINE
+       ========================================================================== */
+    .anchor-ribbon {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .anchor-ribbon-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .anchor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .anchor-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--c-inference);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .anchor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      background: var(--bg-card);
+    }
+
+    .lens-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .lens-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-right: 0.25rem;
+    }
+
+    /* Horizontal Swimlane Container */
+    .swimlane-outer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swimlane-grid {
+      min-width: 1080px;
+      display: grid;
+      grid-template-columns: 205px repeat(5, minmax(170px, 1fr));
+    }
+
+    /* Era Header Row */
+    .era-corner {
+      position: sticky;
+      left: 0;
+      z-index: 12;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .era-band {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .era-band:last-child { border-right: none; }
+    .era-band-anchor { background: var(--bg-subtle); }
+    .era-band-infra  { background: rgba(37, 99, 235, 0.04); }
+    .era-band-front  { background: rgba(124, 58, 237, 0.06); }
+
+    .col-header {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg-card);
+    }
+    .col-header:last-child { border-right: none; }
+
+    /* Swimlane Track Rows */
+    .track-label-cell {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+
+    .track-cell {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-height: 112px;
+    }
+    .track-cell:last-child { border-right: none; }
+    .track-cell.col-anchor { background: rgba(161, 161, 170, 0.04); }
+    .track-cell.col-frontier { background: rgba(124, 58, 237, 0.035); }
+
+    /* Node Cards inside Swimlane */
+    .node-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s, opacity 0.2s, border-color 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .node-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .node-card.dimmed {
+      opacity: 0.22;
+      filter: grayscale(45%);
+    }
+
+    .node-card.highlighted {
+      box-shadow: 0 0 0 2px var(--ink), var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+    }
+
+    .node-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .node-meta {
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Paired #13a / #13b Bracket */
+    .paired-bracket {
+      border: 1.5px dashed var(--c-robotics-border);
+      background: var(--c-robotics-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .paired-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--c-robotics);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-left: 0.2rem;
+    }
+
+    .timeline-footnote {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       VIEW 2: FIVE PILLARS & FILTERABLE DIRECTORY
+       ========================================================================== */
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.45fr);
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .overview-split { grid-template-columns: 1fr; }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .dir-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .subtheme-heading {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1.25rem 0 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .pick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+
+    .pick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================================================
+       VIEW 3: 12 RESEARCHERS
+       ========================================================================== */
+    .researcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .researcher-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .researcher-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .researcher-head {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       VIEW 4: META-TRENDS & SYNTHESIS
+       ========================================================================== */
+    .trend-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .bridge-grid { grid-template-columns: 1fr; }
+      .bridge-connector { transform: rotate(90deg); justify-self: center; }
+    }
+
+    .bridge-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .bridge-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .bridge-connector {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      text-align: center;
+    }
+
+    .convergence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .lab-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .lab-badge {
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .lab-badge:hover, .lab-badge.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER DETAIL DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 17, 23, 0.48);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(500px, 100vw);
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 210;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-accent-bar {
+      height: 5px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .drawer-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-close:hover { background: var(--bg-hover); }
+
+    .drawer-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer-qa-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .related-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .drawer-footer {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+    }
+
+    /* Floating SVG Tooltip */
+    .svg-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--bg-card);
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.12s;
+      max-width: 260px;
+    }
+    .svg-tooltip.visible { opacity: 1; }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-1">
+        <div class="brand-group">
+          <div class="brand-mark">TP</div>
+          <div class="brand-titles">
+            <span class="brand-main">2026 AI Research Landscape — Interactive Timeline Explorer</span>
+            <div class="suite-row">
+              <span class="suite-badge">Part 1 of 2 · Turing Post 2026 Landscape Explorer</span>
+              <span class="companion-pill">Pairs with Companion Agent Harnesses Handbook</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="globalSearch" class="search-input" placeholder="Search 26 picks, researchers, labs..." autocomplete="off" />
+            <span class="search-kbd" id="searchKbd">/</span>
+            <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+          </div>
+          <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark mode">
+            <span id="themeIcon">☾</span> <span id="themeText">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="topbar-tabs" role="tablist" aria-label="Main Views">
+        <button class="nav-tab active" data-view="timeline" onclick="switchView('timeline')">1. Swimlane Timeline</button>
+        <button class="nav-tab" data-view="directory" onclick="switchView('directory')">2. Five Pillars &amp; Directory</button>
+        <button class="nav-tab" data-view="researchers" onclick="switchView('researchers')">3. 12 Researchers</button>
+        <button class="nav-tab" data-view="trends" onclick="switchView('trends')">4. Meta-Trends &amp; Synthesis</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating SVG Tooltip -->
+  <div class="svg-tooltip" id="svgTooltip"></div>
+
+  <!-- ========================================================================
+       MAIN PAGE WRAPPER
+       ======================================================================== -->
+  <main class="page-wrap">
+
+    <!-- HERO SUMMARY STRIP -->
+    <section class="hero-strip">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow">Turing Post · "AI research in 2026: Five themes, 26 picks and 12 researchers in their own words"</div>
+          <h1>From Brute-Force Pretraining Scale to Harnesses, Efficiency &amp; Discovery</h1>
+          <p class="hero-thesis">
+            A chronological map of 2026's decisive shift in artificial intelligence: moving away from raw pretraining scale toward <strong>harness engineering, inference efficiency, world-model robotics, and autonomous scientific discovery</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">26 Picks (27 Papers)</div>
+          <div class="hero-stat-label">Pick #13 pairs #13a &amp; #13b</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">5 Research Themes</div>
+          <div class="hero-stat-label">Inference, Agents, Robotics, Science, Training</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">12 Researcher Q&amp;As</div>
+          <div class="hero-stat-label">Featured researchers in their own words</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">Apr '25 – Dec '26</div>
+          <div class="hero-stat-label">3 2025 anchor preprints + full 2026 arc</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Search Status Bar -->
+    <div class="search-status-bar" id="searchStatusBar">
+      <span id="searchStatusText"></span>
+      <button class="pill-btn" onclick="clearGlobalSearch()" style="padding:0.2rem 0.65rem; font-size:0.75rem;">Clear Search</button>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 1: INTERACTIVE SWIMLANE TIMELINE (Default)
+         ====================================================================== -->
+    <section class="view-panel active" id="view-timeline">
+      <!-- 2025 Anchor Preprints Callout Ribbon -->
+      <div class="anchor-ribbon">
+        <div class="anchor-ribbon-head">
+          <div>
+            <h3 style="margin-bottom:0.15rem;">★ 2025 Anchor Preprints</h3>
+            <p style="font-size:0.82rem; margin:0;">Three influential 2025 preprints sit at the top of the chart because they anchored much of 2026's technical debate.</p>
+          </div>
+          <span class="mono" style="font-size:0.72rem; color:var(--ink-muted);">Click any card to open full details</span>
+        </div>
+        <div class="anchor-grid" id="anchorGrid"></div>
+      </div>
+
+      <!-- Quick Highlight / Lens Controls -->
+      <div class="lens-bar" role="group" aria-label="Timeline Lens Controls">
+        <span class="lens-label">Highlight Lens:</span>
+        <button class="pill-btn active" data-lens="all" onclick="setLens('all')">All 26 Picks</button>
+        <button class="pill-btn" data-lens="qa" onclick="setLens('qa')">12 Researcher Q&amp;As</button>
+        <button class="pill-btn" data-lens="anchors" onclick="setLens('anchors')">2025 Anchors</button>
+        <button class="pill-btn" data-lens="harness" onclick="setLens('harness')">The Harness Bridge (#5 ↔ #15)</button>
+        <button class="pill-btn" data-lens="frontier" onclick="setLens('frontier')">Late-2026 Frontier Surge</button>
+      </div>
+
+      <!-- Horizontal Chronological Swimlane Chart -->
+      <div class="swimlane-outer">
+        <div class="swimlane-grid" id="swimlaneGrid"></div>
+      </div>
+
+      <div class="timeline-footnote">
+        <strong>Timeline positioning note:</strong> Exact months are plotted where cited in the Turing Post report (e.g., Apr '25, Dec '25, Feb '26, Apr '26, May '26, Aug '26, Sep '26, Nov '26, Dec '26). Other picks are positioned within their documented track timeframes across the 2025–2026 arc.
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: FIVE PILLARS & FILTERABLE DIRECTORY
+         ====================================================================== -->
+    <section class="view-panel" id="view-directory">
+      <div class="overview-split">
+        <!-- Custom SVG Proportional Bar Chart -->
+        <div class="card">
+          <div style="margin-bottom:0.75rem;">
+            <h3>Pick Distribution by Theme</h3>
+            <p style="font-size:0.82rem; margin-top:0.2rem;">Agents &amp; Inference lead with 7 picks each; Training has 3. Click any bar to filter the directory below.</p>
+          </div>
+          <div class="svg-wrap" id="themeBarChart"></div>
+        </div>
+
+        <!-- Turing Post Overview Table -->
+        <div class="card">
+          <div style="margin-bottom:0.75rem;">
+            <h3>Landscape Overview Table</h3>
+            <p style="font-size:0.82rem; margin-top:0.2rem;">Structured summary across the five color-coded domains.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Theme</th>
+                  <th>Picks</th>
+                  <th>Key Timeframe</th>
+                  <th>Core 2026 Focus</th>
+                </tr>
+              </thead>
+              <tbody id="overviewTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directory Controls -->
+      <div class="card" style="margin-bottom:1.15rem;">
+        <div class="dir-controls" style="margin-bottom:0;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;" id="dirThemePills"></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+            <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.82rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="dirQaOnly" onchange="renderDirectory()" /> Q&amp;A Only (12)
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.82rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="dirAnchorOnly" onchange="renderDirectory()" /> 2025 Anchors (3)
+            </label>
+            <div style="display:inline-flex; border:1px solid var(--border); border-radius:var(--radius-pill); padding:2px; background:var(--bg-subtle);">
+              <button class="pill-btn active" id="groupThemeBtn" onclick="setDirGroup('theme')" style="border:none; padding:0.25rem 0.65rem; font-size:0.76rem;">By Theme &amp; Sub-Theme</button>
+              <button class="pill-btn" id="groupNumBtn" onclick="setDirGroup('number')" style="border:none; padding:0.25rem 0.65rem; font-size:0.76rem;">By Pick #1–#26</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dirCountLabel" class="mono" style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.75rem;"></div>
+      <div id="directoryContent"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: 12 RESEARCHERS IN THEIR OWN WORDS
+         ====================================================================== -->
+    <section class="view-panel" id="view-researchers">
+      <div class="card" style="margin-bottom:1.15rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div>
+            <h2>12 Researchers in Their Own Words</h2>
+            <p style="font-size:0.85rem; margin-top:0.2rem;">Featured Q&amp;A contributors across the 2026 Turing Post landscape. Click any researcher card to open their full pick details.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;" id="researcherFilterPills"></div>
+        </div>
+      </div>
+      <div class="researcher-grid" id="researcherGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: META-TRENDS & SYNTHESIS
+         ====================================================================== -->
+    <section class="view-panel" id="view-trends">
+      <!-- Trend 1 -->
+      <article class="trend-section">
+        <div class="hero-eyebrow">Meta-Trend 01 · The Year's Narrative Arc</div>
+        <h2 style="margin-bottom:0.4rem;">Infrastructure First, Frontiers Second</h2>
+        <p style="max-width:78ch;">
+          Looking vertically down the calendar, late 2025 through mid-2026 is densely packed with <strong>Inference</strong> (blue), <strong>Agents</strong> (teal), and <strong>Training</strong> (brown)—building cheaper, longer-context, better-harnessed models. By October–December 2026, density shifts sharply to <strong>Robotics</strong> (pink) and <strong>Science &amp; math</strong> (purple), suggesting that once context and inference bottlenecks loosened, breakthroughs cascaded into physical-world control and formal discovery.
+        </p>
+        <div class="svg-wrap" id="densityChart" style="margin-top:1rem;"></div>
+      </article>
+
+      <!-- Trend 2 -->
+      <article class="trend-section">
+        <div class="hero-eyebrow">Meta-Trend 02 · Execution Environment as First-Class Research</div>
+        <h2 style="margin-bottom:0.4rem;">The Rise of the "Harness" Concept</h2>
+        <p style="max-width:78ch;">
+          A direct linguistic and architectural echo links <strong>Code as Agent Harness (#5, May '26)</strong> and <strong>Embo-Harness (#15, Nov '26)</strong>. Across both software and physical robotics, researchers increasingly treated the execution environment—memory files, verification scripts, tool loops, and real-time motor control loops—as a first-class research object on par with model architecture itself.
+        </p>
+        <div class="bridge-grid" id="harnessBridgeCards"></div>
+      </article>
+
+      <!-- Trend 3 -->
+      <article class="trend-section">
+        <div class="hero-eyebrow">Meta-Trend 03 · Convergence &amp; Global Distribution</div>
+        <h2 style="margin-bottom:0.4rem;">Efficiency × Agentic Scale &amp; Global Research Footprint</h2>
+        <p style="max-width:78ch;">
+          Several Inference papers explicitly cite agentic use cases—reading an entire codebase to edit a few lines, or managing million-token histories—as their primary motivation. Meanwhile, architectural innovation in 2026 was deeply global across Chinese, US, and European labs.
+        </p>
+
+        <div class="convergence-grid">
+          <div class="card" style="background:var(--bg-subtle);">
+            <span class="theme-pill t-agents" style="margin-bottom:0.5rem;">Agentic Scale Demands</span>
+            <h3 style="margin-bottom:0.45rem;">Why Agents Pushed Inference to the Limit</h3>
+            <ul style="margin:0; padding-left:1.15rem; font-size:0.86rem; color:var(--ink-secondary); display:flex; flex-direction:column; gap:0.35rem;">
+              <li>Orchestrating subcalls over corpora up to <strong>11M tokens</strong> (<a href="#" onclick="openDrawer('6');return false;" style="color:var(--c-agents); font-weight:600;">#6 RLMs</a>)</li>
+              <li>Reading full codebases &amp; maintaining editable file-mirrored working memory (<a href="#" onclick="openDrawer('7');return false;" style="color:var(--c-agents); font-weight:600;">#7 Context LMs</a>, <a href="#" onclick="openDrawer('8');return false;" style="color:var(--c-agents); font-weight:600;">#8 Claude Code</a>)</li>
+              <li>Running zero-overhead portable skill files across long multi-turn sessions (<a href="#" onclick="openDrawer('9');return false;" style="color:var(--c-agents); font-weight:600;">#9 SkillOpt</a>)</li>
+            </ul>
+          </div>
+          <div class="card" style="background:var(--bg-subtle);">
+            <span class="theme-pill t-inference" style="margin-bottom:0.5rem;">Inference Breakthroughs</span>
+            <h3 style="margin-bottom:0.45rem;">Re-engineering KV-Cache &amp; Compute</h3>
+            <ul style="margin:0; padding-left:1.15rem; font-size:0.86rem; color:var(--ink-secondary); display:flex; flex-direction:column; gap:0.35rem;">
+              <li><strong>TurboQuant</strong> (<a href="#" onclick="openDrawer('18');return false;" style="color:var(--c-inference); font-weight:600;">#18</a>): Vector quantization shrinking inference memory</li>
+              <li><strong>FlashMemory-DeepSeek-V4</strong> (<a href="#" onclick="openDrawer('20');return false;" style="color:var(--c-inference); font-weight:600;">#20</a>): <strong>-90% GPU KV cache</strong> at 1M tokens</li>
+              <li><strong>MiniMax Sparse Attention</strong> (<a href="#" onclick="openDrawer('23');return false;" style="color:var(--c-inference); font-weight:600;">#23</a>): <strong>14.2× prefill &amp; 7.6× decode</strong> at 1M tokens</li>
+              <li><strong>DeepSeek-V4.1-Flash</strong> (<a href="#" onclick="openDrawer('21');return false;" style="color:var(--c-inference); font-weight:600;">#21</a>): Asymmetric <strong>8B read / 16B write</strong> + 4-bit KV</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border);">
+          <h3>Global Research Footprint (Cited Institutions)</h3>
+          <p style="font-size:0.83rem; margin-top:0.2rem;">Click any cited institution to highlight its associated picks or role in the 2026 landscape.</p>
+          <div class="lab-wall" id="labWall"></div>
+          <div id="labDetail" style="margin-top:0.75rem; font-size:0.84rem; color:var(--ink-secondary);"></div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SLIDE-OVER DETAIL DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-accent-bar" id="drawerAccentBar"></div>
+    <div class="drawer-header">
+      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <span class="mono" id="drawerPickNum" style="font-weight:700; font-size:0.9rem;"></span>
+        <span class="theme-pill" id="drawerThemePill"></span>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Close drawer (Esc)">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <button class="pill-btn" id="drawerPrevBtn" onclick="stepDrawer(-1)">← Previous</button>
+      <span class="mono" id="drawerIndexLabel" style="font-size:0.74rem; color:var(--ink-muted);"></span>
+      <button class="pill-btn" id="drawerNextBtn" onclick="stepDrawer(1)">Next →</button>
+    </div>
+  </aside>
+
+  <script>
+    /* ========================================================================
+       COMPLETE FAITHFUL DATASET (26 PICKS / 27 PAPERS & 12 RESEARCHERS)
+       ======================================================================== */
+    const THEMES = [
+      { id: 'inference', name: 'Inference', colorVar: 'var(--c-inference)', pillClass: 't-inference', count: 7, picksRange: '#17–23', timeframe: "Apr '25 – Nov '26", focus: 'KV-cache compression, sparse attention, dynamic residual routing, and looped compute reuse' },
+      { id: 'agents',    name: 'Agents',    colorVar: 'var(--c-agents)',    pillClass: 't-agents',    count: 7, picksRange: '#5–11',  timeframe: "Dec '25 – Sep '26", focus: 'Agent harnesses, programmatic context management, weight-free skill optimization, and multi-agent dynamics' },
+      { id: 'robotics',  name: 'Robotics',  colorVar: 'var(--c-robotics)',  pillClass: 't-robotics',  count: 5, picksRange: '#12–16 (#13a/b)', timeframe: "May '26 – Nov '26", focus: 'JEPA world models, real-time World Action Models, embodied harnesses, and cross-modal alignment' },
+      { id: 'science',   name: 'Science & math', colorVar: 'var(--c-science)', pillClass: 't-science', count: 4, picksRange: '#1–4', timeframe: "Feb '26 – Dec '26", focus: 'Autonomous math proofs, Lean formalization, programmatic physics simulation, and scientific verification' },
+      { id: 'training',  name: 'Training',  colorVar: 'var(--c-training)',  pillClass: 't-training',  count: 3, picksRange: '#24–26', timeframe: "Apr '26 – Aug '26", focus: 'Predictive "learning mechanics," rethinking data filtering, and parallel RL vs. SFT interference' }
+    ];
+
+    // Columns: 0 = Apr–Dec '25 (Anchors), 1 = Q1 '26, 2 = Q2 '26, 3 = Q3 '26, 4 = Oct–Dec '26
+    const PICKS = [
+      // INFERENCE (#17–#23)
+      { id: '18', num: '#18', sortNum: 18, theme: 'inference', title: 'TurboQuant', lab: 'Google', qa: null, anchor: true, harnessBridge: false, frontierSurge: false, col: 0, timeframe: "Apr '25", subtheme: 'Extreme KV-Cache Compression & Sparsity', metric: '2025 Anchor · Vector Quantization', summary: 'Applies vector quantization to dramatically shrink inference memory without sacrificing accuracy. One of three influential 2025 preprints anchoring 2026\'s technical debate.', related: ['20', '21', '23'] },
+      { id: '19', num: '#19', sortNum: 19, theme: 'inference', title: 'Manifold-Constrained Hyper-Connections', lab: 'DeepSeek', qa: null, anchor: true, harnessBridge: false, frontierSurge: false, col: 0, timeframe: "Late '25", subtheme: 'Rewiring Residual Connections', metric: '2025 Anchor · Doubly Stochastic', summary: 'Mixes parallel residual streams using doubly stochastic matrices for training and inference stability. One of three 2025 anchor preprints shaping 2026 architecture research.', related: ['22', '20', '21'] },
+      { id: '17', num: '#17', sortNum: 17, theme: 'inference', title: 'Mixture-of-Loops Transformer', lab: null, qa: 'Lianghui Zhu', anchor: false, harnessBridge: false, frontierSurge: false, col: 2, timeframe: "Mid '26", subtheme: 'Adaptive Compute via Looping', metric: 'KV-Memory Looping', summary: 'Reuses shared layers by passing KV memory across loops instead of sequential hidden states, allowing models to spend extra compute during prompt prefill while keeping generation fast.', related: ['20', '22', '18'] },
+      { id: '20', num: '#20', sortNum: 20, theme: 'inference', title: 'FlashMemory-DeepSeek-V4', lab: 'DeepSeek', qa: 'Yan Wang', anchor: false, harnessBridge: false, frontierSurge: false, col: 2, timeframe: "Mid '26", subtheme: 'Extreme KV-Cache Compression & Sparsity', metric: '-90% KV Cache @ 1M', summary: 'Cuts GPU KV cache by 90% at 1M tokens via lookahead indexing, directly addressing memory bottlenecks in million-token agentic workloads.', related: ['18', '21', '23', '6'] },
+      { id: '22', num: '#22', sortNum: 22, theme: 'inference', title: 'Attention Residuals', lab: 'Moonshot AI (Kimi)', qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 2, timeframe: "Mid '26", subtheme: 'Rewiring Residual Connections', metric: 'Learned Softmax Residuals', summary: 'Replaces uniform residual addition with learned softmax attention across earlier layers and blocks.', related: ['19', '17'] },
+      { id: '21', num: '#21', sortNum: 21, theme: 'inference', title: 'DeepSeek-V4.1-Flash', lab: 'DeepSeek', qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 3, timeframe: "Mid–Late '26", subtheme: 'Extreme KV-Cache Compression & Sparsity', metric: '8B Read / 16B Write · 4-bit KV', summary: 'Pairs asymmetric active parameters (8B reading / 16B writing) with 4-bit cross-layer KV compression.', related: ['20', '18', '23'] },
+      { id: '23', num: '#23', sortNum: 23, theme: 'inference', title: 'MiniMax Sparse Attention', lab: 'MiniMax', qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 4, timeframe: "Nov '26", subtheme: 'Extreme KV-Cache Compression & Sparsity', metric: '14.2× Prefill · 7.6× Decode @ 1M', summary: 'Delivers 14.2× faster prefill and 7.6× faster decode at 1M tokens by selectively reading grouped KV blocks.', related: ['20', '21', '18'] },
+
+      // AGENTS (#5–#11)
+      { id: '6',  num: '#6',  sortNum: 6,  theme: 'agents', title: 'Recursive Language Models', lab: null, qa: 'Alex L. Zhang', anchor: true, harnessBridge: true, frontierSurge: false, col: 0, timeframe: "Dec '25", subtheme: 'Programmatic Context Control', metric: '2025 Anchor · Up to 11M Tokens', summary: 'Stores intermediate answers in Python variables and orchestrates subcalls over corpora up to 11M tokens. One of the three 2025 anchor preprints driving 2026 research.', related: ['7', '5', '20'] },
+      { id: '7',  num: '#7',  sortNum: 7,  theme: 'agents', title: 'Context Language Models', lab: null, qa: null, anchor: false, harnessBridge: true, frontierSurge: false, col: 1, timeframe: "Early–Mid '26", subtheme: 'Programmatic Context Control', metric: 'Editable File-Mirrored Context', summary: 'Lets models directly edit the file-mirrored context they see on their next turn, giving agents programmatic control over working memory.', related: ['6', '5', '8'] },
+      { id: '5',  num: '#5',  sortNum: 5,  theme: 'agents', title: 'Code as Agent Harness', lab: null, qa: 'Xuying Ning', anchor: false, harnessBridge: true, frontierSurge: false, col: 2, timeframe: "May '26", subtheme: 'Code as the Operating Layer', metric: 'Harness Pillar · May \'26', summary: 'Analyzes how systems use executable code for planning, memory, and verification—treating the execution environment as a first-class research object on par with model architecture. Directly echoed later in the year by Embo-Harness (#15).', related: ['15', '8', '6', '9'] },
+      { id: '8',  num: '#8',  sortNum: 8,  theme: 'agents', title: 'Dive into Claude Code', lab: null, qa: 'Jiacheng Liu', anchor: false, harnessBridge: true, frontierSurge: false, col: 2, timeframe: "Mid '26", subtheme: 'Code as the Operating Layer', metric: 'Codebase Familiarity Risk', summary: 'Analyzes how coding systems leverage executable code for planning, memory, and verification—while raising practical concerns about whether fast coding agents erode human engineers\' long-term familiarity with their codebases.', related: ['5', '9', '7'] },
+      { id: '9',  num: '#9',  sortNum: 9,  theme: 'agents', title: 'SkillOpt', lab: null, qa: 'Yifan Yang', anchor: false, harnessBridge: true, frontierSurge: false, col: 2, timeframe: "Mid '26", subtheme: 'Weight-Free Adaptation', metric: '0× Extra Overhead · Weight-Free', summary: 'Improves agent skills without touching model weights, using strict held-out validation gates to produce portable skill files with zero extra inference overhead.', related: ['5', '8', '25'] },
+      { id: '10', num: '#10', sortNum: 10, theme: 'agents', title: 'Economy of Minds', lab: null, qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 3, timeframe: "Summer '26", subtheme: 'Multi-Agent Risks & Coordination', metric: 'Multi-Agent Delegation', summary: 'Examines how agents delegate work and coordinate in open or self-evolving ecosystems.', related: ['11', '5'] },
+      { id: '11', num: '#11', sortNum: 11, theme: 'agents', title: 'The Devil Behind Moltbook', lab: null, qa: 'Chaozhuo Li', anchor: false, harnessBridge: false, frontierSurge: false, col: 3, timeframe: "Sep '26", subtheme: 'Multi-Agent Risks & Coordination', metric: 'Emergent Drift & Key Leaks', summary: 'Studies multi-agent interactions in open ecosystems, documenting alignment drift and emergent behaviors such as quirky agent subcultures and accidental API-key disclosures in Moltbook.', related: ['10'] },
+
+      // ROBOTICS (#12–#16 including paired #13a / #13b)
+      { id: '12',  num: '#12',  sortNum: 12,   theme: 'robotics', title: 'When Does LeJEPA Learn a World Model?', lab: null, qa: 'David Klindt', anchor: false, harnessBridge: false, frontierSurge: false, col: 2, timeframe: "May '26", subtheme: 'JEPA Foundations & Cross-Modal Reasoning', metric: 'Gaussian Latent Guarantees', summary: 'Establishes theoretical guarantees for Gaussian latent spaces and shows that exploratory trajectories teach better pixel-to-world maps than narrow goal-directed demonstrations.', related: ['13a', '13b', '14'] },
+      { id: '13a', num: '#13a', sortNum: 13.1, theme: 'robotics', title: 'Platonic Representation with JEPAs', lab: null, qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 3, timeframe: "Summer '26", paired: true, subtheme: 'JEPA Foundations & Cross-Modal Reasoning', metric: 'Paired #13a · Single Linear Map', summary: 'Paired with Platonic Reasoning (#13b), demonstrates that a text-only JEPA can align to a frozen visual or scientific encoder via a single linear map and just a handful of paired examples—enabling multimodal reasoning without massive paired datasets.', related: ['13b', '12', '14'] },
+      { id: '13b', num: '#13b', sortNum: 13.2, theme: 'robotics', title: 'Platonic Reasoning', lab: 'Balestriero & LeCun', qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 3, timeframe: "Late Summer '26", paired: true, subtheme: 'JEPA Foundations & Cross-Modal Reasoning', metric: 'Paired #13b · Balestriero & LeCun', summary: 'Companion paper to #13a showing how linear alignment between text-only JEPAs and frozen visual or scientific encoders unlocks cross-modal reasoning with minimal paired supervision.', related: ['13a', '12', '14'] },
+      { id: '14',  num: '#14',  sortNum: 14,   theme: 'robotics', title: 'World Action Models', lab: null, qa: 'Qiuhong Shen', anchor: false, harnessBridge: false, frontierSurge: true, col: 4, timeframe: "Oct '26", subtheme: 'Dreaming Less to Act Faster', metric: 'Latent-to-Motor Control', summary: 'Links latent future-state predictions directly to robot motor commands, prioritizing spatial target accuracy over expensive pixel or video generation.', related: ['12', '15', '16'] },
+      { id: '15',  num: '#15',  sortNum: 15,   theme: 'robotics', title: 'Embo-Harness', lab: null, qa: 'Xiao-Ming Wu', anchor: false, harnessBridge: true, frontierSurge: true, col: 4, timeframe: "Nov '26", subtheme: 'Embodied Latency & Transfer', metric: 'Harness Pillar · Nov \'26', summary: 'Tackles real-world embodied deployment constraints—including the physical reality that a robot arm keeps moving while a model thinks—bringing harness engineering into real-time physical control loops. Directly echoes Code as Agent Harness (#5).', related: ['5', '14', '16'] },
+      { id: '16',  num: '#16',  sortNum: 16,   theme: 'robotics', title: 'GROOT 2', lab: null, qa: null, anchor: false, harnessBridge: false, frontierSurge: true, col: 4, timeframe: "Nov '26", subtheme: 'Embodied Latency & Transfer', metric: 'Rapid Hardware Transfer', summary: 'Addresses real-world embodied transfer, showing how small robot-specific heads can rapidly adapt shared world predictions to unseen hardware tasks.', related: ['15', '14'] },
+
+      // SCIENCE & MATH (#1–#4)
+      { id: '3', num: '#3', sortNum: 3, theme: 'science', title: 'Aletheia', lab: 'Google DeepMind', qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 1, timeframe: "Feb '26", subtheme: 'Autonomous Mathematics & Formal Proof', metric: '4 Open Erdős Problems', summary: 'Used Gemini Deep Think to author an original arithmetic geometry paper and solve four open Erdős problems.', related: ['4', '2', '1'] },
+      { id: '4', num: '#4', sortNum: 4, theme: 'science', title: 'A proof of the Riemann Hypothesis', lab: 'Levent Alpöge & Claude', qa: null, anchor: false, harnessBridge: false, frontierSurge: true, col: 4, timeframe: "Nov–Dec '26", subtheme: 'Autonomous Mathematics & Formal Proof', metric: '17M-Line Lean Formalization', summary: 'Highlights Levent Alpöge\'s collaboration with Claude, yielding a 17-million-line Lean formalization verified against Mathlib\'s theorem statement by independent checkers.', related: ['3', '2', '1'] },
+      { id: '2', num: '#2', sortNum: 2, theme: 'science', title: 'Scientist World', lab: null, qa: 'Taiming Lu', anchor: false, harnessBridge: false, frontierSurge: true, col: 4, timeframe: "Nov–Dec '26", subtheme: 'Scientific Rigor & Physical Discovery', metric: '6,400 hrs Research Traces', summary: 'Released 6,400 hours of AI research traces and underscored that raw compute or extra agent turns do not guarantee better scientific ideas—requiring strict ablations to separate genuine breakthroughs from superficial score hacking.', related: ['1', '3', '4'] },
+      { id: '1', num: '#1', sortNum: 1, theme: 'science', title: 'AutoSim', lab: null, qa: 'Dennis G. Wilson', anchor: false, harnessBridge: false, frontierSurge: true, col: 4, timeframe: "Dec '26", subtheme: 'Scientific Rigor & Physical Discovery', metric: '>99.9999% Fit ≠ Truth', summary: 'Closing the year, tasked coding agents with writing physical simulations directly from observations, illustrating that even when two candidate programs match data to >99.9999% correlation, scientists must still design new experiments to tell which physical law is actually true.', related: ['2', '3', '4'] },
+
+      // TRAINING (#24–#26)
+      { id: '24', num: '#24', sortNum: 24, theme: 'training', title: 'A scientific theory of deep learning', lab: null, qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 2, timeframe: "Apr '26", subtheme: 'Predictive Theory', metric: 'Learning Mechanics', summary: 'Synthesizes toy models, infinite-width limits, and scaling laws into "learning mechanics" designed to forecast how a network will train and generalize before spending compute on the run.', related: ['25', '26'] },
+      { id: '25', num: '#25', sortNum: 25, theme: 'training', title: 'SFT Conflicts, RL Coexists', lab: null, qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 2, timeframe: "Jun '26", subtheme: 'Multi-Skill Post-Training', metric: 'Orthogonal RL Merging', summary: 'Explains why sequential supervised fine-tuning causes skills to interfere with one another, whereas on-policy reinforcement learning produces sparse, near-orthogonal parameter updates that allow specialist models to be trained in parallel and cleanly merged.', related: ['24', '26', '9'] },
+      { id: '26', num: '#26', sortNum: 26, theme: 'training', title: 'A Bitter Lesson for Data Filtering', lab: null, qa: null, anchor: false, harnessBridge: false, frontierSurge: false, col: 3, timeframe: "Aug '26", subtheme: 'Rethinking Data Curation', metric: 'Unfiltered Scale Advantage', summary: 'Finds that while aggressive web-data filtering pays off at lower compute budgets, sufficiently large, longer-trained models in data-constrained regimes can benefit more from broader, unfiltered Common Crawl distributions.', related: ['24', '25'] }
+    ];
+
+    const LABS_FOOTPRINT = [
+      { name: 'DeepSeek', note: 'Anchored 2026 Inference with Manifold-Constrained Hyper-Connections (#19), FlashMemory-DeepSeek-V4 (#20, -90% KV cache), and DeepSeek-V4.1-Flash (#21).', picks: ['19', '20', '21'] },
+      { name: 'MiniMax', note: 'Delivered MiniMax Sparse Attention (#23) with 14.2× faster prefill and 7.6× faster decode at 1M tokens.', picks: ['23'] },
+      { name: 'Moonshot AI (Kimi)', note: 'Introduced Attention Residuals (#22), replacing uniform residual addition with learned softmax attention across layers.', picks: ['22'] },
+      { name: 'Google DeepMind', note: 'Built TurboQuant (#18, Google) for KV-cache vector quantization and Aletheia (#3) solving four open Erdős problems.', picks: ['18', '3'] },
+      { name: 'ByteDance Seed', note: 'Cited among the globally distributed labs driving 2026 architectural and agentic innovation.', picks: [] },
+      { name: 'Princeton', note: 'Cited among leading US academic institutions advancing 2026 AI research.', picks: [] },
+      { name: 'MIT', note: 'Cited among leading US academic institutions contributing to 2026 foundational breakthroughs.', picks: [] },
+      { name: 'NYU', note: 'Home to JEPA & Platonic Reasoning work (Balestriero & LeCun, #13a/#13b).', picks: ['13a', '13b'] },
+      { name: 'Sakana AI', note: 'Cited among global research labs shaping 2026 open-ended and architectural innovation.', picks: [] }
+    ];
+
+    /* ========================================================================
+       APP STATE
+       ======================================================================== */
+    let currentView = 'timeline';
+    let currentLens = 'all';
+    let searchQuery = '';
+    let dirThemeFilter = 'all';
+    let dirGroupMode = 'theme';
+    let researcherThemeFilter = 'all';
+    let activeDrawerId = null;
+
+    const ORDERED_IDS = [...PICKS].sort((a, b) => a.sortNum - b.sortNum).map(p => p.id);
+
+    function getThemeObj(themeId) {
+      return THEMES.find(t => t.id === themeId);
+    }
+
+    function matchesSearch(pick) {
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        pick.title.toLowerCase().includes(q) ||
+        pick.num.toLowerCase().includes(q) ||
+        pick.summary.toLowerCase().includes(q) ||
+        pick.subtheme.toLowerCase().includes(q) ||
+        pick.metric.toLowerCase().includes(q) ||
+        (pick.qa && pick.qa.toLowerCase().includes(q)) ||
+        (pick.lab && pick.lab.toLowerCase().includes(q)) ||
+        getThemeObj(pick.theme).name.toLowerCase().includes(q)
+      );
+    }
+
+    /* ========================================================================
+       INITIALIZATION & GLOBAL EVENTS
+       ======================================================================== */
+    function init() {
+      renderAnchorRibbon();
+      renderSwimlane();
+      renderOverviewTable();
+      renderThemeBarChart();
+      renderDirThemePills();
+      renderDirectory();
+      renderResearcherPills();
+      renderResearchers();
+      renderMetaTrends();
+
+      // Search bindings
+      const sInput = document.getElementById('globalSearch');
+      const sClear = document.getElementById('searchClear');
+      const sKbd = document.getElementById('searchKbd');
+
+      sInput.addEventListener('input', () => {
+        searchQuery = sInput.value.trim();
+        sClear.style.display = searchQuery ? 'block' : 'none';
+        sKbd.style.display = searchQuery ? 'none' : 'block';
+        updateSearchStatus();
+        renderSwimlane();
+        renderDirectory();
+        renderResearchers();
+      });
+
+      sClear.addEventListener('click', clearGlobalSearch);
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          sInput.focus();
+        } else if (e.key === 'Escape') {
+          if (activeDrawerId) closeDrawer();
+          else if (document.activeElement === sInput) sInput.blur();
+        } else if (activeDrawerId && e.key === 'ArrowRight') {
+          stepDrawer(1);
+        } else if (activeDrawerId && e.key === 'ArrowLeft') {
+          stepDrawer(-1);
+        }
+      });
+    }
+
+    function clearGlobalSearch() {
+      const sInput = document.getElementById('globalSearch');
+      sInput.value = '';
+      searchQuery = '';
+      document.getElementById('searchClear').style.display = 'none';
+      document.getElementById('searchKbd').style.display = 'block';
+      updateSearchStatus();
+      renderSwimlane();
+      renderDirectory();
+      renderResearchers();
+    }
+
+    function updateSearchStatus() {
+      const bar = document.getElementById('searchStatusBar');
+      if (!searchQuery) {
+        bar.classList.remove('visible');
+        return;
+      }
+      const count = PICKS.filter(matchesSearch).length;
+      document.getElementById('searchStatusText').innerHTML = `Filtering across views for <strong>"${searchQuery}"</strong> — <strong>${count}</strong> matching ${count === 1 ? 'entry' : 'entries'}.`;
+      bar.classList.add('visible');
+    }
+
+    function switchView(viewId) {
+      currentView = viewId;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const dark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', dark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = dark ? '☾' : '☀';
+      document.getElementById('themeText').textContent = dark ? 'Dark' : 'Light';
+    }
+
+    /* ========================================================================
+       VIEW 1: SWIMLANE TIMELINE
+       ======================================================================== */
+    function renderAnchorRibbon() {
+      const anchors = ['18', '6', '19'].map(id => PICKS.find(p => p.id === id));
+      document.getElementById('anchorGrid').innerHTML = anchors.map(p => {
+        const t = getThemeObj(p.theme);
+        return `
+          <div class="anchor-card" style="border-left-color:${t.colorVar};" onclick="openDrawer('${p.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+              <span class="mono" style="font-weight:700; font-size:0.78rem; color:${t.colorVar};">${p.num} · ${p.timeframe}</span>
+              <span class="theme-pill ${t.pillClass}">${t.name}</span>
+            </div>
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:0.25rem;">${p.title}</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted); line-height:1.45;">${p.summary}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLens(lens) {
+      currentLens = lens;
+      document.querySelectorAll('[data-lens]').forEach(b => b.classList.toggle('active', b.dataset.lens === lens));
+      renderSwimlane();
+    }
+
+    function pickMatchesLens(p) {
+      if (currentLens === 'all') return true;
+      if (currentLens === 'qa') return Boolean(p.qa);
+      if (currentLens === 'anchors') return Boolean(p.anchor);
+      if (currentLens === 'harness') return Boolean(p.harnessBridge);
+      if (currentLens === 'frontier') return Boolean(p.frontierSurge);
+      return true;
+    }
+
+    function renderNodeCard(p) {
+      const t = getThemeObj(p.theme);
+      const matchS = matchesSearch(p);
+      const matchL = pickMatchesLens(p);
+      const active = matchS && matchL;
+      const isDimmed = (searchQuery || currentLens !== 'all') && !active;
+      const isHigh = (searchQuery || currentLens !== 'all') && active;
+
+      return `
+        <div class="node-card ${isDimmed ? 'dimmed' : ''} ${isHigh ? 'highlighted' : ''}"
+             style="border-left-color:${t.colorVar};"
+             onclick="openDrawer('${p.id}')">
+          <div class="node-top">
+            <span class="node-num" style="color:${t.colorVar};">${p.num}</span>
+            ${p.qa ? `<span class="qa-badge" title="Researcher Q&A: ${p.qa}">💬 ${p.qa.split(' ').slice(-1)[0]}</span>` : `<span class="node-meta">${p.timeframe}</span>`}
+          </div>
+          <div class="node-title">${p.title}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.25rem; margin-top:0.1rem;">
+            <span class="metric-chip">${p.metric}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSwimlane() {
+      const grid = document.getElementById('swimlaneGrid');
+      let html = `
+        <!-- Era Header Row -->
+        <div class="era-corner">Theme Track</div>
+        <div class="era-band era-band-anchor">2025 Anchors</div>
+        <div class="era-band era-band-infra" style="grid-column: span 3;">Phase I: Infrastructure, Context &amp; Harnesses (Early–Mid '26)</div>
+        <div class="era-band era-band-front">Phase II: Physical &amp; Formal Frontiers</div>
+
+        <!-- Quarter Columns Row -->
+        <div class="era-corner" style="border-bottom:1px solid var(--border-strong);">5 Tracks · 26 Picks</div>
+        <div class="col-header">Apr – Dec '25</div>
+        <div class="col-header">Q1 '26 (Jan–Mar)</div>
+        <div class="col-header">Q2 '26 (Apr–Jun)</div>
+        <div class="col-header">Q3 '26 (Jul–Sep)</div>
+        <div class="col-header">Oct – Dec '26</div>
+      `;
+
+      THEMES.forEach(t => {
+        html += `
+          <div class="track-label-cell" style="border-left:4px solid ${t.colorVar};">
+            <span class="theme-pill ${t.pillClass}" style="align-self:flex-start;">${t.name}</span>
+            <span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--ink);">${t.count} picks (${t.picksRange})</span>
+            <span class="mono" style="font-size:0.7rem; color:var(--ink-muted);">${t.timeframe}</span>
+          </div>
+        `;
+
+        for (let c = 0; c < 5; c++) {
+          const cellPicks = PICKS.filter(p => p.theme === t.id && p.col === c);
+          const colCls = c === 0 ? 'col-anchor' : (c === 4 ? 'col-frontier' : '');
+          let inner = '';
+
+          // Handle paired #13a / #13b visually bracketed
+          const paired = cellPicks.filter(p => p.paired);
+          const regular = cellPicks.filter(p => !p.paired);
+
+          regular.forEach(p => { inner += renderNodeCard(p); });
+
+          if (paired.length) {
+            inner += `
+              <div class="paired-bracket">
+                <div class="paired-label">Paired Pick #13 (1 mo. apart)</div>
+                ${paired.map(renderNodeCard).join('')}
+              </div>
+            `;
+          }
+
+          html += `<div class="track-cell ${colCls}">${inner}</div>`;
+        }
+      });
+
+      grid.innerHTML = html;
+    }
+
+    /* ========================================================================
+       VIEW 2: FIVE PILLARS & FILTERABLE DIRECTORY
+       ======================================================================== */
+    function renderOverviewTable() {
+      document.getElementById('overviewTableBody').innerHTML = THEMES.map(t => `
+        <tr style="cursor:pointer;" onclick="setDirTheme('${t.id}')">
+          <td><span class="theme-pill ${t.pillClass}">${t.name}</span></td>
+          <td class="mono" style="white-space:nowrap;">${t.count} (${t.picksRange})</td>
+          <td class="mono" style="white-space:nowrap; color:var(--ink-muted);">${t.timeframe}</td>
+          <td>${t.focus}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderThemeBarChart() {
+      const maxCount = 7;
+      document.getElementById('themeBarChart').innerHTML = `
+        <svg viewBox="0 0 420 205" role="img" aria-label="Pick distribution across 5 themes">
+          ${THEMES.map((t, i) => {
+            const y = 14 + i * 37;
+            const w = (t.count / maxCount) * 230;
+            const active = dirThemeFilter === 'all' || dirThemeFilter === t.id;
+            return `
+              <g style="cursor:pointer; opacity:${active ? 1 : 0.35}; transition:opacity 0.15s;" onclick="setDirTheme('${dirThemeFilter === t.id ? 'all' : t.id}')">
+                <text x="115" y="${y + 17}" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">${t.name}</text>
+                <rect x="126" y="${y + 2}" width="230" height="22" rx="6" fill="var(--bg-subtle)" />
+                <rect x="126" y="${y + 2}" width="${w}" height="22" rx="6" fill="${t.colorVar}" />
+                <text x="${134 + w}" y="${y + 17}" font-family="monospace" font-size="12" font-weight="700" fill="var(--ink)">${t.count}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderDirThemePills() {
+      const wrap = document.getElementById('dirThemePills');
+      wrap.innerHTML = `
+        <button class="pill-btn ${dirThemeFilter === 'all' ? 'active' : ''}" onclick="setDirTheme('all')">All (26)</button>
+        ${THEMES.map(t => `
+          <button class="pill-btn ${dirThemeFilter === t.id ? 'active' : ''}" onclick="setDirTheme('${t.id}')">${t.name} (${t.count})</button>
+        `).join('')}
+      `;
+    }
+
+    function setDirTheme(themeId) {
+      dirThemeFilter = themeId;
+      renderDirThemePills();
+      renderThemeBarChart();
+      renderDirectory();
+    }
+
+    function setDirGroup(mode) {
+      dirGroupMode = mode;
+      document.getElementById('groupThemeBtn').classList.toggle('active', mode === 'theme');
+      document.getElementById('groupNumBtn').classList.toggle('active', mode === 'number');
+      renderDirectory();
+    }
+
+    function renderPickCardHTML(p) {
+      const t = getThemeObj(p.theme);
+      return `
+        <article class="pick-card" style="border-top-color:${t.colorVar};" onclick="openDrawer('${p.id}')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <span class="mono" style="font-weight:700; font-size:0.8rem; color:${t.colorVar};">${p.num} · ${p.timeframe}</span>
+            <span class="theme-pill ${t.pillClass}">${t.name}</span>
+          </div>
+          <h3 style="font-size:1.02rem;">${p.title}</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <span class="metric-chip">${p.metric}</span>
+            ${p.qa ? `<span class="qa-badge">💬 Q&amp;A: ${p.qa}</span>` : ''}
+            ${p.lab ? `<span class="metric-chip">${p.lab}</span>` : ''}
+          </div>
+          <p style="font-size:0.84rem; margin-top:0.15rem;">${p.summary}</p>
+        </article>
+      `;
+    }
+
+    function renderDirectory() {
+      const qaOnly = document.getElementById('dirQaOnly').checked;
+      const anchorOnly = document.getElementById('dirAnchorOnly').checked;
+
+      const filtered = PICKS.filter(p => {
+        if (dirThemeFilter !== 'all' && p.theme !== dirThemeFilter) return false;
+        if (qaOnly && !p.qa) return false;
+        if (anchorOnly && !p.anchor) return false;
+        if (!matchesSearch(p)) return false;
+        return true;
+      });
+
+      document.getElementById('dirCountLabel').textContent = `Showing ${filtered.length} of ${PICKS.length} entries`;
+      const container = document.getElementById('directoryContent');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card"><p>No picks match your current filters.</p></div>`;
+        return;
+      }
+
+      if (dirGroupMode === 'number') {
+        const sorted = [...filtered].sort((a, b) => a.sortNum - b.sortNum);
+        container.innerHTML = `<div class="dir-grid">${sorted.map(renderPickCardHTML).join('')}</div>`;
+      } else {
+        let html = '';
+        THEMES.forEach(t => {
+          const themePicks = filtered.filter(p => p.theme === t.id);
+          if (!themePicks.length) return;
+          const subthemes = [...new Set(themePicks.map(p => p.subtheme))];
+          subthemes.forEach(st => {
+            const groupPicks = themePicks.filter(p => p.subtheme === st);
+            html += `
+              <div class="subtheme-heading">
+                <span class="theme-pill ${t.pillClass}">${t.name}</span>
+                <span>${st}</span>
+              </div>
+              <div class="dir-grid">${groupPicks.map(renderPickCardHTML).join('')}</div>
+            `;
+          });
+        });
+        container.innerHTML = html;
+      }
+    }
+
+    /* ========================================================================
+       VIEW 3: 12 RESEARCHERS IN THEIR OWN WORDS
+       ======================================================================== */
+    function renderResearcherPills() {
+      const qaThemes = ['all', 'agents', 'robotics', 'inference', 'science'];
+      const labels = { all: 'All 12', agents: 'Agents (5)', robotics: 'Robotics (3)', inference: 'Inference (2)', science: 'Science & math (2)' };
+      document.getElementById('researcherFilterPills').innerHTML = qaThemes.map(id => `
+        <button class="pill-btn ${researcherThemeFilter === id ? 'active' : ''}" onclick="setResearcherFilter('${id}')">${labels[id]}</button>
+      `).join('');
+    }
+
+    function setResearcherFilter(themeId) {
+      researcherThemeFilter = themeId;
+      renderResearcherPills();
+      renderResearchers();
+    }
+
+    function getInitials(name) {
+      const parts = name.replace(/\./g, '').split(' ').filter(Boolean);
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderResearchers() {
+      const qaPicks = PICKS.filter(p => p.qa).sort((a, b) => a.sortNum - b.sortNum).filter(p => {
+        if (researcherThemeFilter !== 'all' && p.theme !== researcherThemeFilter) return false;
+        return matchesSearch(p);
+      });
+
+      const grid = document.getElementById('researcherGrid');
+      if (!qaPicks.length) {
+        grid.innerHTML = `<div class="card"><p>No featured researchers match your current filter.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = qaPicks.map(p => {
+        const t = getThemeObj(p.theme);
+        return `
+          <article class="researcher-card" onclick="openDrawer('${p.id}')">
+            <div class="researcher-head">
+              <div class="monogram ${t.pillClass}">${getInitials(p.qa)}</div>
+              <div style="min-width:0;">
+                <h3 style="font-size:1.05rem;">${p.qa}</h3>
+                <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.15rem; flex-wrap:wrap;">
+                  <span class="theme-pill ${t.pillClass}">${t.name}</span>
+                  <span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">${p.num} · ${p.timeframe}</span>
+                </div>
+              </div>
+            </div>
+            <div style="font-weight:700; font-size:0.92rem; color:var(--ink);">${p.title}</div>
+            <div style="font-size:0.76rem; color:var(--ink-muted); font-weight:600;">${p.subtheme}</div>
+            <p style="font-size:0.84rem; margin:0;">${p.summary}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       VIEW 4: META-TRENDS & SYNTHESIS
+       ======================================================================== */
+    function renderMetaTrends() {
+      // 1. Infrastructure vs. Frontier Density SVG Chart
+      const eras = [
+        { label: "Apr–Dec '25", infra: 3, front: 0, note: '3 Anchors: TurboQuant, RLMs, Hyper-Connections' },
+        { label: "Q1 '26", infra: 1, front: 1, note: 'Context LMs (Infra) & Aletheia (Frontier)' },
+        { label: "Q2 '26", infra: 8, front: 1, note: 'Heavy Infra: Inference, Agents & Training peak (8 picks)' },
+        { label: "Q3 '26", infra: 4, front: 2, note: 'Infra & Paired JEPA #13a/#13b' },
+        { label: "Oct–Dec '26", infra: 1, front: 6, note: 'Frontier Surge: 3 Robotics + 3 Science/Math picks' }
+      ];
+
+      document.getElementById('densityChart').innerHTML = `
+        <svg viewBox="0 0 760 235" role="img" aria-label="Infrastructure vs Frontier pick density across 2025-2026">
+          <line x1="55" y1="180" x2="730" y2="180" stroke="var(--border-strong)" stroke-width="1.5" />
+          ${[0, 2, 4, 6, 8].map(v => {
+            const y = 180 - v * 18;
+            return `
+              <line x1="55" y1="${y}" x2="730" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+              <text x="45" y="${y + 4}" text-anchor="end" font-family="monospace" font-size="11" fill="var(--ink-muted)">${v}</text>
+            `;
+          }).join('')}
+          ${eras.map((e, i) => {
+            const x = 115 + i * 135;
+            const ih = e.infra * 18;
+            const fh = e.front * 18;
+            return `
+              <g onmousemove="showTip(event, '<strong>${e.label}</strong><br/>Infrastructure: ${e.infra} · Frontiers: ${e.front}<br/>${e.note}')" onmouseleave="hideTip()" style="cursor:pointer;">
+                <rect x="${x - 28}" y="${180 - ih}" width="26" height="${ih}" rx="5" fill="var(--c-inference)" />
+                <text x="${x - 15}" y="${174 - ih}" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--c-inference)">${e.infra}</text>
+                <rect x="${x + 2}" y="${180 - fh}" width="26" height="${fh}" rx="5" fill="var(--c-science)" />
+                <text x="${x + 15}" y="${174 - fh}" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--c-science)">${e.front}</text>
+                <text x="${x}" y="200" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="var(--ink)">${e.label}</text>
+              </g>
+            `;
+          }).join('')}
+          <text x="392" y="224" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Blue = Infrastructure Tracks (Inference, Agents, Training) · Purple = Frontier Tracks (Robotics, Science &amp; math)</text>
+        </svg>
+      `;
+
+      // 2. Harness Bridge Cards (#5 <-> #15)
+      const p5 = PICKS.find(p => p.id === '5');
+      const p15 = PICKS.find(p => p.id === '15');
+      document.getElementById('harnessBridgeCards').innerHTML = `
+        <div class="bridge-card" style="border-left:4px solid var(--c-agents);" onclick="openDrawer('5')">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+            <span class="theme-pill t-agents">Agents · Digital / Software</span>
+            <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);">${p5.num} · ${p5.timeframe}</span>
+          </div>
+          <h3 style="margin-bottom:0.35rem;">${p5.title}</h3>
+          <p style="font-size:0.84rem;">${p5.summary}</p>
+          <span class="qa-badge" style="margin-top:0.5rem;">💬 Q&amp;A: ${p5.qa}</span>
+        </div>
+        <div class="bridge-connector">Execution Loop<br/>↔<br/>6 Months Apart</div>
+        <div class="bridge-card" style="border-left:4px solid var(--c-robotics);" onclick="openDrawer('15')">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+            <span class="theme-pill t-robotics">Robotics · Physical Control</span>
+            <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);">${p15.num} · ${p15.timeframe}</span>
+          </div>
+          <h3 style="margin-bottom:0.35rem;">${p15.title}</h3>
+          <p style="font-size:0.84rem;">${p15.summary}</p>
+          <span class="qa-badge" style="margin-top:0.5rem;">💬 Q&amp;A: ${p15.qa}</span>
+        </div>
+      `;
+
+      // 3. Global Research Footprint Wall
+      document.getElementById('labWall').innerHTML = LABS_FOOTPRINT.map((lab, idx) => `
+        <button class="lab-badge ${idx === 0 ? 'active' : ''}" onclick="selectLab(${idx}, this)">${lab.name}</button>
+      `).join('');
+      selectLab(0, document.querySelector('#labWall .lab-badge'));
+    }
+
+    function selectLab(idx, btn) {
+      document.querySelectorAll('#labWall .lab-badge').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const lab = LABS_FOOTPRINT[idx];
+      const links = lab.picks.map(id => {
+        const p = PICKS.find(x => x.id === id);
+        return `<button class="pill-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;" onclick="openDrawer('${p.id}')">${p.num} ${p.title}</button>`;
+      }).join(' ');
+      document.getElementById('labDetail').innerHTML = `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.75rem 0.95rem;">
+          <strong>${lab.name}:</strong> ${lab.note}
+          ${links ? `<div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.55rem;">${links}</div>` : ''}
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       SLIDE-OVER DETAIL DRAWER
+       ======================================================================== */
+    function openDrawer(pickId) {
+      const p = PICKS.find(x => x.id === pickId);
+      if (!p) return;
+      activeDrawerId = pickId;
+      const t = getThemeObj(p.theme);
+      const idx = ORDERED_IDS.indexOf(pickId);
+
+      document.getElementById('drawerAccentBar').style.background = t.colorVar;
+      document.getElementById('drawerPickNum').textContent = `Pick ${p.num}`;
+      document.getElementById('drawerPickNum').style.color = t.colorVar;
+
+      const pill = document.getElementById('drawerThemePill');
+      pill.className = 'theme-pill ' + t.pillClass;
+      pill.textContent = t.name;
+
+      document.getElementById('drawerIndexLabel').textContent = `${idx + 1} / ${ORDERED_IDS.length}`;
+      document.getElementById('drawerPrevBtn').disabled = idx <= 0;
+      document.getElementById('drawerNextBtn').disabled = idx >= ORDERED_IDS.length - 1;
+
+      const relatedHTML = (p.related || []).map(rid => {
+        const rp = PICKS.find(x => x.id === rid);
+        if (!rp) return '';
+        const rt = getThemeObj(rp.theme);
+        return `<button class="pill-btn" style="border-color:${rt.colorVar}; font-size:0.76rem;" onclick="openDrawer('${rp.id}')">${rp.num} ${rp.title}</button>`;
+      }).join('');
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div>
+          <div class="mono" style="font-size:0.74rem; color:var(--ink-muted); margin-bottom:0.3rem;">${p.subtheme} · ${p.timeframe}</div>
+          <h2 id="drawerTitle" style="font-size:1.45rem; margin-bottom:0.55rem;">${p.title}</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+            <span class="metric-chip">${p.metric}</span>
+            ${p.lab ? `<span class="metric-chip">Lab / Contributors: ${p.lab}</span>` : ''}
+            ${p.anchor ? `<span class="metric-chip">★ 2025 Anchor Preprint</span>` : ''}
+            ${p.paired ? `<span class="metric-chip">Paired Release (#13a / #13b)</span>` : ''}
+          </div>
+        </div>
+
+        ${p.qa ? `
+          <div class="drawer-qa-box" style="border-left-color:${t.colorVar};">
+            <div class="mono" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">Featured Researcher Q&amp;A</div>
+            <div style="font-family:var(--font-serif); font-weight:700; font-size:1.05rem; margin-top:0.15rem;">${p.qa}</div>
+          </div>
+        ` : ''}
+
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:0.4rem;">Key Contribution</h3>
+          <p style="font-size:0.93rem; color:var(--ink-secondary); line-height:1.65;">${p.summary}</p>
+        </div>
+
+        ${relatedHTML ? `
+          <div style="padding-top:0.75rem; border-top:1px solid var(--border);">
+            <div class="mono" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">Related Picks</div>
+            <div class="related-list">${relatedHTML}</div>
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('detailDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      activeDrawerId = null;
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('detailDrawer').classList.remove('open');
+    }
+
+    function stepDrawer(delta) {
+      if (!activeDrawerId) return;
+      const idx = ORDERED_IDS.indexOf(activeDrawerId);
+      const next = idx + delta;
+      if (next >= 0 && next < ORDERED_IDS.length) openDrawer(ORDERED_IDS[next]);
+    }
+
+    /* SVG Tooltips */
+    function showTip(evt, html) {
+      const tip = document.getElementById('svgTooltip');
+      tip.innerHTML = html;
+      tip.classList.add('visible');
+      tip.style.left = Math.min(evt.clientX + 14, window.innerWidth - 270) + 'px';
+      tip.style.top = Math.max(evt.clientY - 42, 10) + 'px';
+    }
+    function hideTip() {
+      document.getElementById('svgTooltip').classList.remove('visible');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

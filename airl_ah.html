@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="comfortable">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 in AI: Research Shifts &amp; The Rise of Agent Harnesses — Turing Post Interactive Guide</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F1EC;
+      --bg-hover: #ECE9E1;
+      --bg-code: #1E1B2E;
+      --text-code: #E9E6F5;
+      --border: #E7E4DD;
+      --border-strong: #D4CFC4;
+
+      --ink: #181523;
+      --ink-secondary: #4A4658;
+      --ink-muted: #6E6A7C;
+
+      --primary: #5B3CE6;
+      --primary-hover: #492BC9;
+      --primary-soft: rgba(91, 60, 230, 0.10);
+      --primary-border: rgba(91, 60, 230, 0.28);
+
+      /* Theme Track Colors */
+      --c-inference: #2563EB;
+      --c-inference-bg: rgba(37, 99, 235, 0.10);
+      --c-agents: #0D9488;
+      --c-agents-bg: rgba(13, 148, 136, 0.10);
+      --c-robotics: #DB2777;
+      --c-robotics-bg: rgba(219, 39, 119, 0.10);
+      --c-science: #7C3AED;
+      --c-science-bg: rgba(124, 58, 237, 0.10);
+      --c-training: #92400E;
+      --c-training-bg: rgba(146, 64, 14, 0.10);
+
+      --shadow-sm: 0 1px 3px rgba(24, 21, 35, 0.05);
+      --shadow-md: 0 6px 20px rgba(24, 21, 35, 0.07);
+      --shadow-lg: 0 14px 36px rgba(24, 21, 35, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --font-serif: Georgia, "Newsreader", "Iowan Old Style", "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      --base-size: 16px;
+      --sidebar-w: 268px;
+      --topbar-h: 62px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #12101A;
+      --bg-surface: #1A1726;
+      --bg-subtle: #231F33;
+      --bg-hover: #2C2740;
+      --bg-code: #0D0B14;
+      --text-code: #ECE9FA;
+      --border: #2D2940;
+      --border-strong: #3E3957;
+
+      --ink: #F4F2FA;
+      --ink-secondary: #C5C0D6;
+      --ink-muted: #938DA8;
+
+      --primary: #8B72FF;
+      --primary-hover: #A28DFF;
+      --primary-soft: rgba(139, 114, 255, 0.16);
+      --primary-border: rgba(139, 114, 255, 0.35);
+
+      --c-inference: #60A5FA;
+      --c-inference-bg: rgba(96, 165, 250, 0.16);
+      --c-agents: #2DD4BF;
+      --c-agents-bg: rgba(45, 212, 191, 0.16);
+      --c-robotics: #F472B6;
+      --c-robotics-bg: rgba(244, 114, 182, 0.16);
+      --c-science: #A78BFA;
+      --c-science-bg: rgba(167, 139, 250, 0.16);
+      --c-training: #F59E0B;
+      --c-training-bg: rgba(245, 158, 11, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-font="compact"] { --base-size: 14.5px; }
+    [data-font="comfortable"] { --base-size: 16px; }
+    [data-font="large"] { --base-size: 18px; }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin-top: 0;
+    }
+
+    h1 { font-size: clamp(1.85rem, 3.2vw, 2.55rem); font-weight: 700; margin-bottom: 0.6rem; }
+    h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; margin-bottom: 0.75rem; }
+    h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    h4 { font-size: 0.98rem; font-weight: 700; margin: 0 0 0.35rem; font-family: var(--font-sans); }
+    p { margin: 0 0 0.9rem; color: var(--ink-secondary); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 600; }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+    }
+
+    .inline-code {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.1em 0.38em;
+      border-radius: 5px;
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       APP SHELL: TOPBAR, SIDEBAR, MAIN
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      gap: 0.75rem;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 1.1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Global Search */
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 2.2rem 0 2.2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      display: none;
+      padding: 2px 6px;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0; right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      max-height: 420px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+    }
+
+    .search-results.open { display: block; }
+
+    .search-item {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--bg-subtle); }
+
+    .search-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .search-item-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .search-item-cat {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .search-item-snippet {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Topbar Controls */
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .ctrl-group {
+      display: flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      transition: all 0.15s;
+    }
+
+    .ctrl-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-btn {
+      height: 34px;
+      padding: 0 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .theme-btn:hover { background: var(--bg-hover); }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0.75rem;
+      overflow-y: auto;
+      z-index: 90;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 0 0.6rem 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.7rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nav-btn.active .nav-num {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .nav-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .nav-btn.active .nav-title { color: var(--primary); }
+
+    .nav-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .kbd-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    kbd {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 0 4px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 16, 26, 0.45);
+      z-index: 85;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--topbar-h);
+      padding: 2rem clamp(1rem, 3.5vw, 3rem) 4rem;
+      max-width: 1180px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SHARED EDITORIAL COMPONENTS
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      max-width: 74ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .stat-link {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 0.6rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .badge-inference { background: var(--c-inference-bg); color: var(--c-inference); }
+    .badge-agents { background: var(--c-agents-bg); color: var(--c-agents); }
+    .badge-robotics { background: var(--c-robotics-bg); color: var(--c-robotics); }
+    .badge-science { background: var(--c-science-bg); color: var(--c-science); }
+    .badge-training { background: var(--c-training-bg); color: var(--c-training); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+
+    .blockquote {
+      border-left: 3px solid var(--primary);
+      background: var(--bg-subtle);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1rem 0;
+    }
+
+    .blockquote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 1.02rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .blockquote cite {
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .section-block {
+      margin-bottom: 2.25rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Pills & Tabs */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      padding: 0.38rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .pill:hover { background: var(--bg-subtle); color: var(--ink); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Footer Prev/Next */
+    .view-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.15s;
+    }
+
+    .footer-nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .footer-nav-btn.hidden { visibility: hidden; }
+
+    /* ==========================================================================
+       VIEW-SPECIFIC STYLES
+       ========================================================================== */
+    /* Paradox Split */
+    .paradox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .paradox-side {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      background: var(--bg-surface);
+      transition: all 0.2s;
+    }
+
+    .paradox-side.highlight {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .evo-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .evo-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    /* Picks Explorer */
+    .theme-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .theme-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .theme-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .theme-card.active { box-shadow: 0 0 0 2px var(--primary); }
+
+    .pick-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    .pick-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+
+    .pick-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .pick-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .pick-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .pick-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .pick-summary {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Swimlane */
+    .swimlane-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .swimlane-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .swimlane-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+
+    .swimlane-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.82rem;
+      flex: 1 1 220px;
+    }
+
+    /* 25-Line Loop Stepper */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .code-panel {
+      background: var(--bg-code);
+      color: var(--text-code);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .code-line.active-line {
+      background: rgba(139, 114, 255, 0.32);
+      border-left: 3px solid #A28DFF;
+    }
+
+    /* Layer Stack */
+    .stack-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      margin-bottom: 0.55rem;
+      overflow: hidden;
+    }
+
+    .stack-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 600;
+    }
+
+    .stack-trigger:hover { background: var(--bg-subtle); }
+
+    .stack-body {
+      padding: 0 1rem 0.9rem;
+      border-top: 1px solid var(--border);
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .stack-item.open .stack-body { display: block; padding-top: 0.75rem; }
+
+    /* SVG Charts & Tooltips */
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--bg-surface);
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 500;
+      opacity: 0;
+      transition: opacity 0.12s;
+      max-width: 260px;
+    }
+
+    .chart-tooltip.visible { opacity: 1; }
+
+    /* Playbook Ladder */
+    .ladder-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+
+    .ladder-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+    }
+
+    .ladder-head:hover { background: var(--bg-subtle); }
+
+    .ladder-check {
+      width: 20px; height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ladder-body {
+      padding: 0 1rem 0.95rem 3.1rem;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .ladder-item.open .ladder-body { display: block; }
+
+    /* Responsive Mobile */
+    @media (max-width: 920px) {
+      .menu-btn { display: flex; }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar-backdrop.open { display: block; }
+      .main {
+        margin-left: 0;
+        padding: 1.25rem 1rem 3.5rem;
+      }
+      .brand-sub { display: none; }
+      .ctrl-group { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOPBAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="brand" onclick="navigateTo('overview')">
+        <div class="brand-mark">TP</div>
+        <div class="brand-text">
+          <span class="brand-title">Turing Post · 2026 Interactive Guide</span>
+          <span class="brand-sub">AI Research (26 Picks) &amp; Agent Harnesses</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search 26 picks, acts, harnesses, papers, terms..." autocomplete="off" />
+      <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button class="ctrl-btn" data-font-btn="compact" onclick="setFont('compact')">A-</button>
+        <button class="ctrl-btn active" data-font-btn="comfortable" onclick="setFont('comfortable')">A</button>
+        <button class="ctrl-btn" data-font-btn="large" onclick="setFont('large')">A+</button>
+      </div>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark mode">
+        <span id="themeIcon">☾</span> <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-label">Interactive Views</div>
+      <ul class="nav-list" id="navList">
+        <!-- Rendered dynamically -->
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="progress-header">
+        <span>Reading Progress</span>
+        <span id="progressText">1 / 7</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 14.2%;"></div>
+      </div>
+      <div class="kbd-hint">
+        Use <kbd>[</kbd> / <kbd>]</kbd> or <kbd>←</kbd> <kbd>→</kbd> to switch views
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating SVG Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (7 SPA VIEWS)
+       ======================================================================== -->
+  <main class="main" id="mainContent">
+
+    <!-- ====================================================================
+         VIEW 1: EXECUTIVE OVERVIEW ("The Big Picture")
+         ==================================================================== -->
+    <section class="view-section" id="view-overview">
+      <div class="eyebrow">Turing Post · Year-End Synthesis (Apr 2025 – Dec 2026)</div>
+      <h1>2026 in AI: Research Shifts &amp; The Rise of Agent Harnesses</h1>
+      <p class="lead">
+        Two landmark Turing Post 2026 guides—<em>"AI research in 2026: Five themes, 26 picks and 12 researchers in their own words"</em> and Ksenia Se's <em>"Your Ultimate Guide to AI Agent Harnesses"</em> (Dec 23, 2026)—capture a decisive structural shift: AI moved away from brute-force pretraining scale toward <strong>harness engineering, inference efficiency, world-model robotics, and autonomous scientific discovery</strong>.
+      </p>
+
+      <!-- 5 Clickable Key Stat Cards -->
+      <div class="stat-grid">
+        <div class="stat-card" onclick="navigateTo('research')">
+          <div>
+            <div class="stat-val">26 Picks · 5 Themes</div>
+            <div class="stat-desc">27 papers/projects &amp; 12 researcher Q&amp;As mapped chronologically from Apr 2025 to Dec 2026.</div>
+          </div>
+          <div class="stat-link">Explore Research →</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('datalab')">
+          <div>
+            <div class="stat-val">38-pt Swing</div>
+            <div class="stat-desc">Gap reversal between Claude Opus 5 &amp; GPT-6 Astra on Terminal-Bench 4 just by swapping harnesses.</div>
+          </div>
+          <div class="stat-link">Inspect Benchmark →</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('acts')">
+          <div>
+            <div class="stat-val">~300K Stars</div>
+            <div class="stat-desc">GitHub stars for MIT-licensed DeepSeek Harness (<span class="inline-code">dsh</span>), built on the Cordis plugin runtime.</div>
+          </div>
+          <div class="stat-link">Read Act 2 →</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('acts')">
+          <div>
+            <div class="stat-val">1.8×–5× Spread</div>
+            <div class="stat-desc">Mean task cost spread on identical weights across 27,280 runs &amp; 83B tokens (FrontierHarness v1.1).</div>
+          </div>
+          <div class="stat-link">See Act 4 Coupling →</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('datalab')">
+          <div>
+            <div class="stat-val">319 MB LoRA</div>
+            <div class="stat-desc">Hugging Face Pi harness "device driver" lifting Qwen3.8-27B SWE-bench Pro by +25.5 pts.</div>
+          </div>
+          <div class="stat-link">View LoRA Chart →</div>
+        </div>
+      </div>
+
+      <!-- Interactive Great 2026 Paradox -->
+      <div class="section-block card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.2rem;">Interactive Comparison</div>
+            <h2 style="margin-bottom:0;">The Great 2026 Paradox</h2>
+          </div>
+          <div class="pill-row" style="margin-bottom:0;">
+            <button class="pill active" id="paradoxAll" onclick="setParadoxMode('all')">Both Sides</button>
+            <button class="pill" id="paradoxA" onclick="setParadoxMode('a')">Side A: Deleting Crutches</button>
+            <button class="pill" id="paradoxB" onclick="setParadoxMode('b')">Side B: Building the OS</button>
+          </div>
+        </div>
+
+        <div class="paradox-grid">
+          <div class="paradox-side highlight" id="paradoxSideA">
+            <span class="badge badge-agents" style="margin-bottom:0.5rem;">Side A · Deleting Crutches</span>
+            <h3>"We deleted 80–90% of our harness"</h3>
+            <ul style="padding-left:1.15rem; margin:0.5rem 0 0; font-size:0.88rem; color:var(--ink-secondary);">
+              <li><strong>Claude Code (Boris Cherny):</strong> Deleted ~80% of its system prompt with Opus 5, and cut it again with Opus 5.5.</li>
+              <li><strong>Cursor:</strong> Cut roughly 66% of its system prompt.</li>
+              <li><strong>Philipp Schmid (Google DeepMind):</strong> Nov 2026 talk <em>"I Deleted 90% of My Harness (And It Got Better)"</em>.</li>
+              <li><strong>Microsoft Research (Freehand):</strong> Fixed workflow presets serve as crutches for weaker models—and become cages for frontier ones.</li>
+            </ul>
+          </div>
+
+          <div class="paradox-side highlight" id="paradoxSideB">
+            <span class="badge badge-primary" style="margin-bottom:0.5rem;">Side B · Building the OS</span>
+            <h3>"Most ambitious harness infrastructure ever"</h3>
+            <ul style="padding-left:1.15rem; margin:0.5rem 0 0; font-size:0.88rem; color:var(--ink-secondary);">
+              <li><strong>DeepSeek Harness:</strong> Live plugin runtimes (Creator mode) where agents invent missing tools mid-task.</li>
+              <li><strong>Meta Muse:</strong> Linux eBPF controls tracking access to private data &amp; external Sentinel permissions.</li>
+              <li><strong>DeepSeek Super-agent:</strong> Multi-worker routers with 5-second async interruption.</li>
+              <li><strong>Anthropic Managed Agents &amp; Languages:</strong> SQLite-checkpointed crash recovery, durable sessions, and machine-checked proof languages.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="blockquote" style="margin-top:1rem;">
+          <p><strong>The Resolution:</strong> Both sides are right because they are talking about two different halves of the machine. Models are absorbing brittle behavioral crutches (nagging prompts, rigid checklists, overlapping tool schemas). <strong>Deleting crutches is not deleting the operating system.</strong></p>
+        </div>
+
+        <div class="evo-bar">
+          <div class="evo-step">
+            <div class="badge badge-neutral" style="margin-bottom:0.35rem;">2022–2024</div>
+            <h4>Prompt Engineering</h4>
+            <p style="font-size:0.84rem;">Taught us how to talk to a <strong>brain in a jar</strong>.</p>
+          </div>
+          <div class="evo-step">
+            <div class="badge badge-neutral" style="margin-bottom:0.35rem;">2025</div>
+            <h4>Context Engineering</h4>
+            <p style="font-size:0.84rem;">Taught us <strong>what to put on its desk</strong>.</p>
+          </div>
+          <div class="evo-step" style="border-color:var(--primary-border); background:var(--primary-soft);">
+            <div class="badge badge-primary" style="margin-bottom:0.35rem;">2026</div>
+            <h4>Harness Engineering</h4>
+            <p style="font-size:0.84rem; color:var(--ink);"><strong>Building the entire office</strong>—wiring tools, locking the safe, installing smoke alarms, and preserving work overnight.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Key Meta-Trends -->
+      <div class="section-block">
+        <h2>3 Key Meta-Trends of 2026</h2>
+        <div class="card-grid-3">
+          <div class="card">
+            <span class="badge badge-inference" style="margin-bottom:0.5rem;">Trend 01</span>
+            <h3>Infrastructure First, Frontiers Second</h3>
+            <p style="font-size:0.88rem;">Late 2025 through mid-2026 was densely packed with <strong>Inference</strong>, <strong>Agents</strong>, and <strong>Training</strong>—building cheaper, longer-context, better-harnessed models. By October–December 2026, density pivoted sharply to <strong>Robotics</strong> and <strong>Science &amp; Math</strong>, as loosened context bottlenecks unlocked physical control and formal discovery.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-agents" style="margin-bottom:0.5rem;">Trend 02</span>
+            <h3>Rise of the "Harness" Concept</h3>
+            <p style="font-size:0.88rem;">Notice the direct echo between <em>Code as Agent Harness</em> (#5, May '26) and <em>Embo-Harness</em> (#15, Nov '26). In 2026, execution environments—memory files, verification scripts, tool loops, and real-time robot control loops—became first-class research objects on par with model architecture.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-science" style="margin-bottom:0.5rem;">Trend 03</span>
+            <h3>Convergence of Efficiency &amp; Agentic Scale</h3>
+            <p style="font-size:0.88rem;">Inference papers explicitly cite million-token agentic codebases as their primary motivation. Global innovation spanned Chinese, US, and European labs: <strong>DeepSeek, MiniMax, Moonshot AI/Kimi, ByteDance Seed, Princeton, MIT, Google DeepMind, NYU, and Sakana AI</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: AI RESEARCH 2026 EXPLORER (5 Themes & 26 Picks)
+         ==================================================================== -->
+    <section class="view-section" id="view-research">
+      <div class="eyebrow">Turing Post Infographic · Apr 2025 – Dec 2026</div>
+      <h1>AI Research 2026 Explorer</h1>
+      <p class="lead">
+        Explore all <strong>26 numbered picks</strong> (27 total papers/projects, as Pick #13 pairs two related JEPA papers published a month apart) across <strong>5 color-coded domains</strong>, alongside <strong>12 researcher Q&amp;As</strong> and <strong>3 influential 2025 anchor preprints</strong>.
+      </p>
+
+      <!-- Theme Summary Cards -->
+      <div class="theme-summary-grid" id="themeSummaryGrid"></div>
+
+      <!-- Filter Controls -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="pill-row" id="themeFilterPills">
+          <button class="pill active" data-theme-filter="all" onclick="setThemeFilter('all')">All (26)</button>
+          <button class="pill" data-theme-filter="Inference" onclick="setThemeFilter('Inference')">Inference (7)</button>
+          <button class="pill" data-theme-filter="Agents" onclick="setThemeFilter('Agents')">Agents (7)</button>
+          <button class="pill" data-theme-filter="Robotics" onclick="setThemeFilter('Robotics')">Robotics (5)</button>
+          <button class="pill" data-theme-filter="Science & Math" onclick="setThemeFilter('Science & Math')">Science &amp; Math (4)</button>
+          <button class="pill" data-theme-filter="Training" onclick="setThemeFilter('Training')">Training (3)</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.84rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="filterQA" onchange="renderPicks()" style="accent-color:var(--primary);" />
+              Only Researcher Q&amp;As (12)
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.84rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="filterAnchor" onchange="renderPicks()" style="accent-color:var(--primary);" />
+              2025 Anchor Preprints (3)
+            </label>
+            <input type="text" id="pickSearch" oninput="renderPicks()" placeholder="Filter picks by keyword or researcher..." style="padding:0.38rem 0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-subtle); color:var(--ink); font-size:0.84rem; min-width:220px;" />
+          </div>
+
+          <div class="ctrl-group">
+            <button class="ctrl-btn active" id="viewGridBtn" onclick="setPicksViewMode('grid')">Card Grid</button>
+            <button class="ctrl-btn" id="viewSwimBtn" onclick="setPicksViewMode('swimlane')">Swimlane Arc</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="picksCountLabel" style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:0.75rem; font-weight:600;"></div>
+      <div id="picksContainer"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: ANATOMY OF AN AI AGENT HARNESS (Part I)
+         ==================================================================== -->
+    <section class="view-section" id="view-anatomy">
+      <div class="eyebrow">Part I · "Aha, That's What It Is"</div>
+      <h1>Anatomy of an AI Agent Harness</h1>
+      <p class="lead">
+        A language model produces tokens. A harness is the surrounding software that turns token prediction into action—assembling context, executing tools, enforcing permissions, surviving crashes, and checking the work. <strong>If the model is the CPU, the harness is the operating system.</strong>
+      </p>
+
+      <!-- Interactive 25-Line Agent Loop Stepper -->
+      <div class="section-block card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.2rem;">Interactive Walkthrough · Slow Website SQL Debugging</div>
+            <h2 style="margin-bottom:0;">The 25-Line Agent Loop</h2>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="pill active" data-loop-step="1" onclick="setLoopStep(1)">1. Expose Tool</button>
+            <button class="pill" data-loop-step="2" onclick="setLoopStep(2)">2. Ask Model</button>
+            <button class="pill" data-loop-step="3" onclick="setLoopStep(3)">3. Execute</button>
+            <button class="pill" data-loop-step="4" onclick="setLoopStep(4)">4. Loop</button>
+            <button class="pill" id="playLoopBtn" onclick="togglePlayLoop()" style="border-color:var(--primary); color:var(--primary);">▶ Play Loop</button>
+          </div>
+        </div>
+
+        <div class="loop-grid">
+          <div class="code-panel" id="loopCodePanel">
+            <div class="code-line" data-code-step="1">// The Focus AI's Smallest Coding Agent (Bun / TypeScript)</div>
+            <div class="code-line" data-code-step="1">const tools = [{ name: "bash", description: "Run shell commands" }];</div>
+            <div class="code-line" data-code-step="4">while (true) {</div>
+            <div class="code-line" data-code-step="2">  const res = await model.call({ messages, tools });</div>
+            <div class="code-line" data-code-step="2">  if (!res.toolCall) break; // Model finished debugging</div>
+            <div class="code-line" data-code-step="3">  // Harness — NOT the model — touches the real terminal</div>
+            <div class="code-line" data-code-step="3">  const output = await execBash(res.toolCall.cmd);</div>
+            <div class="code-line" data-code-step="4">  messages.push({ role: "tool", content: output });</div>
+            <div class="code-line" data-code-step="4">}</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
+            <div id="loopStepDetail" class="card" style="background:var(--bg-subtle); border-color:var(--primary-border);"></div>
+            <div class="blockquote" style="margin:0;">
+              <p>"An LLM agent runs tools in a loop to achieve a goal."</p>
+              <cite>— Simon Willison, September 2025 · Formula: <strong>Agent = Model + Harness</strong></cite>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Layer Stack Explorer -->
+      <div class="section-block">
+        <h2>Clearing the Buzzword Fog: The 5-Layer Stack</h2>
+        <p style="margin-bottom:1rem;">Click any layer below to inspect what it actually is, its clean mental model, and 2026 examples.</p>
+        <div id="layerStackContainer"></div>
+      </div>
+
+      <!-- Audit Callout -->
+      <div class="section-block card" style="border-left:4px solid var(--c-agents);">
+        <div class="eyebrow" style="color:var(--c-agents);">2026 Empirical Audit · Inclusive Brains &amp; Wavestone AI Lab</div>
+        <h3>4 Million Lines of Code Across 11 Coding Agents</h3>
+        <p style="font-size:0.88rem; margin-bottom:0.85rem;">
+          Audited: <strong>Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, and OpenClaw</strong>.
+        </p>
+        <div class="card-grid-3">
+          <div style="background:var(--bg-subtle); padding:0.85rem; border-radius:var(--radius-sm);">
+            <div class="stat-val" style="font-size:1.3rem; color:var(--c-agents);">0 of 11</div>
+            <div class="stat-desc">Imported LangChain or AutoGen. Every team built its own control loop (mostly async; Aider &amp; Mini-SWE-Agent used sync Python).</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.85rem; border-radius:var(--radius-sm);">
+            <div class="stat-val" style="font-size:1.3rem; color:var(--c-agents);">0 of 11</div>
+            <div class="stat-desc">Used vector embeddings for code retrieval. All relied on deterministic lexical search (<span class="inline-code">ripgrep</span>, globbing, file reads, shell).</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.85rem; border-radius:var(--radius-sm);">
+            <div class="stat-val" style="font-size:1.3rem; color:var(--c-agents);">9 · 8 · 6</div>
+            <div class="stat-desc">Adoption across the 11 agents: <strong>Skills (9/11)</strong> outpaced <strong>MCP (8/11)</strong>, while <strong>ACP</strong> shipped in <strong>6/11</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Mental Models Tab Switcher -->
+      <div class="section-block card">
+        <div class="eyebrow">Architectural Mental Models</div>
+        <h2>Three Ways 2026 Mapped the Production Harness</h2>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-mm="katz" onclick="setMentalModel('katz')">1. The Two Halves (Jediah Katz)</button>
+          <button class="tab-btn" data-mm="bockeler" onclick="setMentalModel('bockeler')">2. Guides vs. Sensors (Birgitta Böckeler)</button>
+          <button class="tab-btn" data-mm="anthropic" onclick="setMentalModel('anthropic')">3. Brain, Hands &amp; Session (Anthropic)</button>
+        </div>
+        <div id="mentalModelContent"></div>
+      </div>
+
+      <!-- Visual Architecture Diagram: Who Gets to Ship the Fix? -->
+      <div class="section-block card">
+        <div class="eyebrow">Security Boundary Diagram</div>
+        <h2>Who Gets to Ship the Fix?</h2>
+        <p style="font-size:0.88rem; margin-bottom:1rem;">A coding agent can edit files and run tests. Notice what sits <strong>outside the agent's control</strong> so you can swap tools or models without surrendering release safety.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 330" role="img" aria-label="Who gets to ship the fix architecture diagram">
+            <defs>
+              <marker id="arrowP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+              <marker id="arrowT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--c-agents)" />
+              </marker>
+            </defs>
+            <!-- Top Loop Area -->
+            <rect x="16" y="14" width="788" height="148" rx="14" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="410" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-muted)" letter-spacing="1.2">THE AGENT LOOP (INSIDE EDITABLE WORKSPACE)</text>
+
+            <!-- Model Box -->
+            <rect x="44" y="52" width="230" height="90" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="159" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="var(--ink)">Model</text>
+            <text x="159" y="106" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">Chooses next step &amp;</text>
+            <text x="159" y="123" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">requests a tool call</text>
+
+            <!-- Harness Box -->
+            <rect x="546" y="52" width="230" height="90" rx="12" fill="var(--c-agents-bg)" stroke="var(--c-agents)" stroke-width="1.5" />
+            <text x="661" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="var(--ink)">Harness</text>
+            <text x="661" y="106" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">Checks permissions &amp;</text>
+            <text x="661" y="123" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">runs the allowed tool</text>
+
+            <!-- Arrows -->
+            <line x1="282" y1="80" x2="536" y2="80" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrowP)" />
+            <text x="410" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">"Run the tests." (Tool Request)</text>
+
+            <line x1="538" y1="116" x2="284" y2="116" stroke="var(--c-agents)" stroke-width="2.2" marker-end="url(#arrowT)" />
+            <text x="410" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c-agents)">"Tests passed." (Tool Result)</text>
+
+            <!-- Hard Security Wall -->
+            <line x1="20" y1="184" x2="800" y2="184" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 5" />
+            <rect x="290" y="172" width="240" height="24" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+            <text x="410" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-muted)" letter-spacing="1">OUTSIDE THE AGENT'S CONTROL</text>
+
+            <!-- 3 External Pillars -->
+            <rect x="30" y="208" width="236" height="54" rx="10" fill="var(--bg-surface)" stroke="var(--border)" />
+            <text x="148" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">🔒 Deployment Permissions</text>
+            <text x="148" y="250" text-anchor="middle" font-size="11" fill="var(--ink-muted)">External IAM &amp; credential proxies</text>
+
+            <rect x="292" y="208" width="236" height="54" rx="10" fill="var(--bg-surface)" stroke="var(--border)" />
+            <text x="410" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">⏱ Session History</text>
+            <text x="410" y="250" text-anchor="middle" font-size="11" fill="var(--ink-muted)">Durable append-only audit log</text>
+
+            <rect x="554" y="208" width="236" height="54" rx="10" fill="var(--bg-surface)" stroke="var(--border)" />
+            <text x="672" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">🛡 Independent Verification</text>
+            <text x="672" y="250" text-anchor="middle" font-size="11" fill="var(--ink-muted)">Separate critic, CI &amp; deterministic tests</text>
+
+            <!-- Bottom Banner -->
+            <rect x="30" y="276" width="760" height="40" rx="10" fill="var(--ink)" />
+            <text x="410" y="301" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--bg-surface)">Only an authorized person or release system can ship the fix.</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: THE FOUR ACTS OF 2026 (Part II Interactive Timeline)
+         ==================================================================== -->
+    <section class="view-section" id="view-acts">
+      <div class="eyebrow">Part II · "That's Where We Are Now"</div>
+      <h1>The Four Acts of 2026</h1>
+      <p class="lead">
+        From naming "harness engineering" in February to DeepSeek's open-source bomb in August, the distribution &amp; security wars of autumn, and Hugging Face's LoRA "device drivers" in November.
+      </p>
+
+      <!-- Act Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-act="1" onclick="setAct(1)">Act 1 · Winter–Spring (Physics)</button>
+        <button class="tab-btn" data-act="2" onclick="setAct(2)">Act 2 · August (DeepSeek Bomb)</button>
+        <button class="tab-btn" data-act="3" onclick="setAct(3)">Act 3 · Aug–Nov (Money, Security, Inbox)</button>
+        <button class="tab-btn" data-act="4" onclick="setAct(4)">Act 4 · Nov–Dec (Marriage &amp; LoRAs)</button>
+      </div>
+
+      <div id="actContent" class="section-block"></div>
+
+      <!-- Global Harness Landscape Table -->
+      <div class="section-block">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+          <h2 style="margin-bottom:0;">The 2026 Global Harness Landscape</h2>
+          <div class="pill-row" style="margin-bottom:0;" id="landscapePills">
+            <button class="pill active" onclick="filterLandscape('all', this)">All Archetypes</button>
+            <button class="pill" onclick="filterLandscape('Integrated', this)">Integrated</button>
+            <button class="pill" onclick="filterLandscape('Open', this)">Open &amp; Modular</button>
+            <button class="pill" onclick="filterLandscape('Minimalist', this)">Minimalist</button>
+            <button class="pill" onclick="filterLandscape('Cloud', this)">Durable Cloud</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Archetype</th>
+                <th>Leading Systems (Dec 2026)</th>
+                <th>Core Architectural Bet</th>
+                <th>Best Fit / Trade-off</th>
+              </tr>
+            </thead>
+            <tbody id="landscapeTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: INTERACTIVE DATA LAB (5 Custom SVG Charts)
+         ==================================================================== -->
+    <section class="view-section" id="view-datalab">
+      <div class="eyebrow">Empirical Evidence · Interactive SVG Visualizations</div>
+      <h1>Interactive Data Lab</h1>
+      <p class="lead">
+        Five custom interactive visualizations drawn directly from the 2026 Turing Post benchmarks. Hover over any data point or bar for exact figures.
+      </p>
+
+      <!-- Chart 1: NTU Singapore -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <span class="badge badge-primary" style="margin-bottom:0.35rem;">Chart 1 · NTU Singapore (Oct 2026, arXiv:2610.00917)</span>
+            <h3 style="margin-bottom:0.2rem;">Same Tasks, Different Winner (Terminal-Bench 4, 63 non-H100 tasks)</h3>
+            <p style="font-size:0.84rem;">Swapping the harness flipped the gap between Claude Opus 5 and GPT-6 Astra by ~38 percentage points without changing a single weight.</p>
+          </div>
+          <div class="ctrl-group">
+            <button class="ctrl-btn active" id="ntuSlopeBtn" onclick="renderChartNTU('slope')">Slope (OpenHands vs Pi)</button>
+            <button class="ctrl-btn" id="ntuBarBtn" onclick="renderChartNTU('bar')">All 3 Harnesses (+dsh)</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chartNTU"></div>
+      </div>
+
+      <!-- Chart 2: DeepPlanning Table 7 -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <span class="badge badge-agents" style="margin-bottom:0.35rem;">Chart 2 · DeepPlanning Table 7 (Yuan Tian et al., 48 Dev Tasks)</span>
+            <h3 style="margin-bottom:0.2rem;">Delivery Rate vs. Plan Quality</h3>
+            <p style="font-size:0.84rem;">On 72 held-out tasks, evolving the harness raised Qwen3.5-4B's delivery from <strong>55% → 90%</strong>. Below: 48 dev tasks where Composite = Delivery × Quality.</p>
+          </div>
+          <div class="ctrl-group">
+            <button class="ctrl-btn active" id="dpChartBtn" onclick="toggleDPView('chart')">Chart View</button>
+            <button class="ctrl-btn" id="dpTableBtn" onclick="toggleDPView('table')">Exact Table 7</button>
+          </div>
+        </div>
+        <div id="chartDPContainer"></div>
+      </div>
+
+      <!-- Chart 3: DeepSeek Super-agent -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <span class="badge badge-inference" style="margin-bottom:0.35rem;">Chart 3 · DeepSeek Super-Agent (§7.1, 5 runs · ~300 msgs · 20 requests)</span>
+            <h3 style="margin-bottom:0.2rem;">Faster Replies, More Cache Reads</h3>
+            <p style="font-size:0.84rem;">Separating Router and Workers cut 95th-percentile tail latency by 46% (13.3 min faster), but more than doubled cache-read tokens (2.15×).</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chartSuperAgent"></div>
+      </div>
+
+      <!-- Chart 4: Hugging Face LoRA -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <span class="badge badge-robotics" style="margin-bottom:0.35rem;">Chart 4 · Hugging Face (Nov 20, 2026 · Qwen3.8-27B, Thinking OFF)</span>
+            <h3 style="margin-bottom:0.2rem;">What a Small LoRA "Device Driver" Changed (51 Hardest SWE-bench Pro)</h3>
+            <p style="font-size:0.84rem;">Separate ~319 MB LoRA adapters lifted success by +13.7 to +25.5 pts and cut tool calls per task by <strong>53–72%</strong>.</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chartLoRA"></div>
+      </div>
+
+      <!-- Chart 5: SIM Table 6 -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <span class="badge badge-science" style="margin-bottom:0.35rem;">Chart 5 · Self-Improvement Memory / SIM Table 6 (arXiv:2611.18856)</span>
+            <h3 style="margin-bottom:0.2rem;">What Helps a New Model Catch Up? (Gemini 3.8 Flash)</h3>
+            <p style="font-size:0.84rem;">Adapting a harness built for Claude Opus 5.5: keeping the history of problems &amp; fixes beat a fresh start by +1.77 pts (84.75 vs 82.98).</p>
+          </div>
+        </div>
+        <div class="svg-wrap" id="chartSIM"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 6: THE BUILDER'S PLAYBOOK (Part III Interactive Guide)
+         ==================================================================== -->
+    <section class="view-section" id="view-playbook">
+      <div class="eyebrow">Part III · How to Use This Tomorrow</div>
+      <h1>The Builder's Playbook</h1>
+      <p class="lead">
+        Distilling every expensive lesson teams paid for in 2026: start lean, diagnose process vs. content failures honestly, and evaluate harnesses on total cost including failures.
+      </p>
+
+      <!-- 6-Step Progressive Build Ladder -->
+      <div class="section-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <h2 style="margin-bottom:0;">1. The 6-Step Progressive Build Ladder</h2>
+          <span class="badge badge-primary" id="ladderProgress">0 / 6 audited</span>
+        </div>
+        <p style="font-size:0.88rem; margin-bottom:1rem;"><em>"Never start with a spaceship."</em> Click to expand each step and check off items as you audit your own agent stack.</p>
+        <div id="ladderContainer"></div>
+      </div>
+
+      <!-- Interactive Diagnostic Troubleshooter -->
+      <div class="section-block card">
+        <div class="eyebrow">Interactive Diagnostic Rule · Yuan Tian et al. (Oct 2026)</div>
+        <h2>2. Fix the Harness, Adapt the Model, or Harden the Language?</h2>
+        <p style="font-size:0.88rem; margin-bottom:1rem;">Select the failure symptom you see in your production traces:</p>
+        <div class="pill-row" id="diagPills"></div>
+        <div id="diagOutput" style="margin-top:0.5rem;"></div>
+      </div>
+
+      <!-- Build vs Buy vs Fork -->
+      <div class="section-block card">
+        <div class="eyebrow">Strategic Selector · 2026 Edition</div>
+        <h2>3. Build vs. Buy vs. Fork</h2>
+        <div class="tab-bar" id="bbfTabs">
+          <button class="tab-btn active" onclick="setBBF('solo', this)">Solo Builders &amp; Small Teams</button>
+          <button class="tab-btn" onclick="setBBF('enterprise', this)">Enterprises (Multi-Day Sensitive)</button>
+          <button class="tab-btn" onclick="setBBF('openweight', this)">Open-Weight &amp; Cost-Sensitive</button>
+        </div>
+        <div id="bbfContent"></div>
+      </div>
+
+      <!-- 5-Axis Evaluation Rubric -->
+      <div class="section-block">
+        <h2>4. The 5-Axis Honest Harness Evaluation Rubric</h2>
+        <p style="font-size:0.88rem; margin-bottom:1rem;">Hold the model fixed when comparing harnesses—and repeat across a second model family to test portability.</p>
+        <div class="card-grid-3" id="evalRubricGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 7: 2027 OUTLOOK, BOTTOM LINE & CANON (Part IV)
+         ==================================================================== -->
+    <section class="view-section" id="view-outlook">
+      <div class="eyebrow">Part IV · 2027 &amp; Beyond</div>
+      <h1>2027 Outlook, Bottom Line &amp; Primary Canon</h1>
+      <p class="lead">
+        Four architectural directions already taking shape for 2027, the five takeaways to remember from 2026, and the complete searchable primary reading canon.
+      </p>
+
+      <!-- 4 Directions for 2027 -->
+      <div class="section-block">
+        <h2>Four Directions for 2027</h2>
+        <div class="card-grid-2" id="directionsGrid"></div>
+      </div>
+
+      <!-- The Bottom Line -->
+      <div class="section-block card" style="border-top:4px solid var(--primary);">
+        <div class="eyebrow">The Bottom Line</div>
+        <h2>Five Things to Remember From 2026</h2>
+        <div class="card-grid-2" id="bottomLineGrid" style="margin-top:0.75rem;"></div>
+        <div class="blockquote" style="margin-top:1.25rem;">
+          <p>In 2024, we asked which model is smartest. In 2025, we asked what context should we give it. In 2026, we finally learned the real engineering question: <strong>What kind of world are we building around the model—who owns it, who enforces the rules, and how quietly does it get the work across the finish line?</strong></p>
+          <cite>— Ksenia Se, Turing Post, December 23, 2026</cite>
+        </div>
+      </div>
+
+      <!-- Essential 2026 Reading & Primary Sources Canon -->
+      <div class="section-block">
+        <h2>Essential 2026 Reading &amp; Primary Sources Canon</h2>
+        <div class="card" style="margin-bottom:1rem;">
+          <div class="pill-row" id="canonPills" style="margin-bottom:0.75rem;">
+            <button class="pill active" onclick="setCanonFilter('all', this)">All Sources</button>
+            <button class="pill" onclick="setCanonFilter('Foundations', this)">Foundations &amp; Architecture</button>
+            <button class="pill" onclick="setCanonFilter('DeepSeek', this)">DeepSeek / Cordis / Super-Agent</button>
+            <button class="pill" onclick="setCanonFilter('Benchmarks', this)">Benchmarks / Safety / LoRA</button>
+            <button class="pill" onclick="setCanonFilter('SelfImproving', this)">Self-Improving / Verification / Languages</button>
+            <button class="pill" onclick="setCanonFilter('TuringPost', this)">Turing Post Series</button>
+          </div>
+          <input type="text" id="canonSearch" oninput="renderCanon()" placeholder="Search papers, authors, arXiv IDs..." style="width:100%; padding:0.45rem 0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-subtle); color:var(--ink); font-size:0.86rem;" />
+        </div>
+        <div id="canonList" class="card-grid-2"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PREVIOUS / NEXT FOOTER NAVIGATION
+         ==================================================================== -->
+    <footer class="view-footer">
+      <button class="footer-nav-btn" id="prevViewBtn" onclick="stepView(-1)">← Previous</button>
+      <span style="font-size:0.78rem; color:var(--ink-muted);">Turing Post 2026 Interactive SPA</span>
+      <button class="footer-nav-btn" id="nextViewBtn" onclick="stepView(1)">Next →</button>
+    </footer>
+  </main>
+
+  <script>
+    /* ========================================================================
+       DATA: VIEWS, 26 PICKS, ANATOMY, ACTS, PLAYBOOK, OUTLOOK & CANON
+       ======================================================================== */
+    const VIEWS = [
+      { id: 'overview', num: '01', title: 'Executive Overview', sub: 'The Big Picture & Paradox' },
+      { id: 'research', num: '02', title: 'AI Research 2026', sub: '5 Themes & 26 Picks' },
+      { id: 'anatomy',  num: '03', title: 'Harness Anatomy', sub: '25-Line Loop & 5 Layers' },
+      { id: 'acts',     num: '04', title: 'Four Acts of 2026', sub: 'Timeline & Landscape' },
+      { id: 'datalab',  num: '05', title: 'Interactive Data Lab', sub: '5 Benchmark Charts' },
+      { id: 'playbook', num: '06', title: 'Builder\'s Playbook', sub: 'Ladder, Diagnostics & Evals' },
+      { id: 'outlook',  num: '07', title: '2027 Outlook & Canon', sub: 'Directions & Primary Sources' }
+    ];
+
+    const THEMES_META = [
+      { name: 'Inference', color: 'var(--c-inference)', badge: 'badge-inference', count: 7, picks: '#17–23', time: "Apr '25 – Nov '26", focus: 'KV-cache compression, sparse attention, dynamic residual routing, and looped compute reuse.' },
+      { name: 'Agents', color: 'var(--c-agents)', badge: 'badge-agents', count: 7, picks: '#5–11', time: "Dec '25 – Sep '26", focus: 'Agent harnesses, programmatic context management, weight-free skill optimization, and multi-agent dynamics.' },
+      { name: 'Robotics', color: 'var(--c-robotics)', badge: 'badge-robotics', count: 5, picks: '#12–16 (#13a/b)', time: "May '26 – Nov '26", focus: 'JEPA world models, real-time World Action Models, embodied harnesses, and cross-modal alignment.' },
+      { name: 'Science & Math', color: 'var(--c-science)', badge: 'badge-science', count: 4, picks: '#1–4', time: "Feb '26 – Dec '26", focus: 'Autonomous math proofs, Lean formalization, programmatic physics simulation, and scientific verification.' },
+      { name: 'Training', color: 'var(--c-training)', badge: 'badge-training', count: 3, picks: '#24–26', time: "Apr '26 – Aug '26", focus: 'Predictive "learning mechanics," rethinking data filtering, and parallel RL vs. SFT interference.' }
+    ];
+
+    const PICKS = [
+      { num: '#1', title: 'AutoSim', theme: 'Science & Math', qa: 'Dennis G. Wilson', anchor: false, period: 'Late 2026', era: 'Oct–Dec 2026', summary: 'Coding agents write physical simulations directly from observations; even when two candidate programs match data to >99.9999% correlation, scientists must still design new experiments to tell which physical law is actually true.' },
+      { num: '#2', title: 'Scientist World', theme: 'Science & Math', qa: 'Taiming Lu', anchor: false, period: 'Late 2026', era: 'Oct–Dec 2026', summary: 'Released 6,400 hours of AI research traces and underscored that raw compute or extra agent turns do not guarantee better scientific ideas—requiring strict ablations to separate genuine breakthroughs from superficial score hacking.' },
+      { num: '#3', title: 'Aletheia (Google DeepMind)', theme: 'Science & Math', qa: null, anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Used Gemini Deep Think to author an original arithmetic geometry paper and solve four open Erdős problems.' },
+      { num: '#4', title: 'A proof of the Riemann Hypothesis', theme: 'Science & Math', qa: null, anchor: false, period: 'Late 2026', era: 'Oct–Dec 2026', summary: 'Highlights Levent Alpöge\'s collaboration with Claude, yielding a 17-million-line Lean formalization verified against Mathlib\'s theorem statement by independent checkers.' },
+      { num: '#5', title: 'Code as Agent Harness', theme: 'Agents', qa: 'Xuying Ning', anchor: false, period: "May '26", era: 'Early–Mid 2026', summary: 'Analyzes how agent systems use executable code as the operating layer for planning, memory, and verification.' },
+      { num: '#6', title: 'Recursive Language Models', theme: 'Agents', qa: 'Alex L. Zhang', anchor: true, period: '2025 Preprint', era: '2025 Anchors', summary: 'Stores intermediate answers in Python variables and orchestrates subcalls over corpora up to 11M tokens.' },
+      { num: '#7', title: 'Context Language Models', theme: 'Agents', qa: null, anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Lets models directly edit the file-mirrored context they see on their next turn.' },
+      { num: '#8', title: 'Dive into Claude Code', theme: 'Agents', qa: 'Jiacheng Liu', anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Analyzes executable-code harnesses while raising practical concerns about whether fast coding agents erode human engineers\' long-term familiarity with their codebases.' },
+      { num: '#9', title: 'SkillOpt', theme: 'Agents', qa: 'Yifan Yang', anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Improves agent skills without touching model weights, using strict held-out validation gates to produce portable skill files with zero extra inference overhead.' },
+      { num: '#10', title: 'Economy of Minds', theme: 'Agents', qa: null, anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Examines how agents delegate work and coordinate in open or self-evolving multi-agent ecosystems.' },
+      { num: '#11', title: 'The Devil Behind Moltbook', theme: 'Agents', qa: 'Chaozhuo Li', anchor: false, period: "Sep '26", era: 'Early–Mid 2026', summary: 'Documents alignment drift and emergent behaviors in open agent ecosystems, including quirky agent subcultures and accidental API-key disclosures.' },
+      { num: '#12', title: 'When Does LeJEPA Learn a World Model?', theme: 'Robotics', qa: 'David Klindt', anchor: false, period: "May '26", era: 'Early–Mid 2026', summary: 'Establishes theoretical guarantees for Gaussian latent spaces and shows that exploratory trajectories teach better pixel-to-world maps than narrow goal-directed demonstrations.' },
+      { num: '#13a/b', title: 'Platonic Representation with JEPAs & Platonic Reasoning', theme: 'Robotics', qa: null, anchor: false, period: '2026 (2 papers)', era: 'Oct–Dec 2026', summary: 'Two related papers (Balestriero & LeCun) published a month apart showing a text-only JEPA aligns to a frozen visual or scientific encoder via a single linear map and a handful of paired examples—enabling multimodal reasoning without massive paired datasets.' },
+      { num: '#14', title: 'World Action Models', theme: 'Robotics', qa: 'Qiuhong Shen', anchor: false, period: 'Late 2026', era: 'Oct–Dec 2026', summary: 'Links latent future-state predictions directly to robot motor commands, prioritizing spatial target accuracy over expensive pixel/video generation ("dreaming less to act faster").' },
+      { num: '#15', title: 'Embo-Harness', theme: 'Robotics', qa: 'Xiao-Ming Wu', anchor: false, period: "Nov '26", era: 'Oct–Dec 2026', summary: 'Tackles real-world embodied deployment latency—including the physical reality that a robot arm keeps moving while a model thinks.' },
+      { num: '#16', title: 'GROOT 2', theme: 'Robotics', qa: null, anchor: false, period: "Nov '26", era: 'Oct–Dec 2026', summary: 'Shows how small robot-specific heads rapidly adapt shared world predictions to unseen hardware tasks.' },
+      { num: '#17', title: 'Mixture-of-Loops Transformer', theme: 'Inference', qa: 'Lianghui Zhu', anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Reuses shared layers by passing KV memory across loops instead of sequential hidden states, allowing models to spend extra compute during prompt prefill while keeping generation fast.' },
+      { num: '#18', title: 'TurboQuant (Google)', theme: 'Inference', qa: null, anchor: true, period: '2025 Preprint', era: '2025 Anchors', summary: 'Applies vector quantization to dramatically shrink KV-cache inference memory without sacrificing accuracy.' },
+      { num: '#19', title: 'Manifold-Constrained Hyper-Connections (DeepSeek)', theme: 'Inference', qa: null, anchor: true, period: '2025 Preprint', era: '2025 Anchors', summary: 'Mixes parallel residual streams using doubly stochastic matrices for training and inference stability.' },
+      { num: '#20', title: 'FlashMemory-DeepSeek-V4', theme: 'Inference', qa: 'Yan Wang', anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Cuts GPU KV cache by 90% at 1M tokens via lookahead indexing.' },
+      { num: '#21', title: 'DeepSeek-V4.1-Flash', theme: 'Inference', qa: null, anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Pairs asymmetric active parameters (8B reading / 16B writing) with 4-bit cross-layer KV compression.' },
+      { num: '#22', title: 'Attention Residuals (Moonshot AI)', theme: 'Inference', qa: null, anchor: false, period: '2026', era: 'Early–Mid 2026', summary: 'Replaces uniform residual addition with learned softmax attention across earlier layers and blocks.' },
+      { num: '#23', title: 'MiniMax Sparse Attention', theme: 'Inference', qa: null, anchor: false, period: "Nov '26", era: 'Oct–Dec 2026', summary: 'Delivers 14.2× faster prefill and 7.6× faster decode at 1M tokens by selectively reading grouped KV blocks.' },
+      { num: '#24', title: 'A scientific theory of deep learning', theme: 'Training', qa: null, anchor: false, period: "Apr '26", era: 'Early–Mid 2026', summary: 'Synthesizes toy models, infinite-width limits, and scaling laws into predictive "learning mechanics" designed to forecast how a network will train and generalize before spending compute.' },
+      { num: '#25', title: 'SFT Conflicts, RL Coexists', theme: 'Training', qa: null, anchor: false, period: 'Mid 2026', era: 'Early–Mid 2026', summary: 'Explains why sequential supervised fine-tuning causes skills to interfere with one another, whereas on-policy RL produces sparse, near-orthogonal parameter updates allowing parallel training and clean merging.' },
+      { num: '#26', title: 'A Bitter Lesson for Data Filtering', theme: 'Training', qa: null, anchor: false, period: "Aug '26", era: 'Early–Mid 2026', summary: 'Finds that while aggressive web-data filtering pays off at lower compute budgets, sufficiently large, longer-trained models in data-constrained regimes can benefit more from broader, unfiltered Common Crawl distributions.' }
+    ];
+
+    const LOOP_STEPS = {
+      1: { title: 'Step 1: Expose a Tool', desc: 'Tell the model it has a <span class="inline-code">bash</span> tool capable of running shell commands. Instead of only giving a text checklist to debug your slow website, the model now knows it can inspect real logs and SQL query plans.' },
+      2: { title: 'Step 2: Ask the Model', desc: 'Send the conversation plus the tool description. Instead of guessing an answer, the model emits a structured request to run a shell command (e.g., checking recent commits or database logs).' },
+      3: { title: 'Step 3: Execute It', desc: '<strong>Your software—not the model—runs that shell command</strong> against the real filesystem and terminal. The model thinks; the harness touches the world.' },
+      4: { title: 'Step 4: Loop Until Done', desc: 'Append the command\'s real output back into the message history and call the model again (<span class="inline-code">while (true)</span>), repeating until the model stops requesting tools and confirms the fix.' }
+    };
+
+    const FIVE_LAYERS = [
+      { name: 'Model', mental: 'The CPU', what: 'The neural network weights that predict tokens, reason, and plan.', examples: 'Claude, GPT-6.3 Astra, Gemini, DeepSeek-V4, Qwen 3.8-Max, GLM-5' },
+      { name: 'Agent', mental: 'Running Program / Worker', what: 'The running system pursuing a multi-step goal in an environment (Model + Harness).', examples: 'A coding agent finding a slow SQL query on your site, fixing it, and verifying response time' },
+      { name: 'Harness', mental: 'The Operating System', what: 'Runtime software wrapped around the model: loop, context assembly, tools, sandbox, permissions, state recovery, and verification.', examples: 'Claude Code, Codex CLI, DeepSeek Harness (dsh), OpenCode, Pi, Meta Muse, Anthropic Managed Agents' },
+      { name: 'Framework', mental: 'Middleware / Web Framework', what: 'Optional libraries and building blocks developers may (or may not) use to construct a harness.', examples: 'LangChain, Mastra, AWS Strands, Google ADK' },
+      { name: 'Protocols & Conventions', mental: 'USB-C, LSP & Manuals', what: 'Standardized interfaces plugging into the harness without hard-coding bespoke glue.', examples: 'MCP (USB-C for tools/data), ACP (LSP for IDE-to-agent, Zed & JetBrains), AGENTS.md (~100-line repo map at OpenAI Codex), SKILL.md (on-demand playbooks)' }
+    ];
+
+    const MENTAL_MODELS = {
+      katz: {
+        title: 'The Two Halves — Jediah Katz (Cursor → Grok Bot)',
+        items: [
+          { h: '1. The Runtime', p: 'Executing tools, managing sandboxes, enforcing permissions, persisting state, and surviving crashes.' },
+          { h: '2. Context Orchestration', p: 'Choosing which models get called, which tools are exposed, what enters the prompt, and how past work gets compacted or retrieved.' }
+        ]
+      },
+      bockeler: {
+        title: 'Guides vs. Sensors — Birgitta Böckeler (MartinFowler.com)',
+        items: [
+          { h: '1. Guides (Pre-Action)', p: 'Steer the agent before it acts via <span class="inline-code">AGENTS.md</span>, on-demand skills, or architectural rules.' },
+          { h: '2. Sensors (Post-Action)', p: 'Give deterministic feedback after it acts via linters, type checkers, tests, architectural checks, or independent critics.' }
+        ]
+      },
+      anthropic: {
+        title: 'Brain, Hands & Session — Anthropic Managed Agents (Lance Martin, Gabe Cemaj & Michael Cohen)',
+        items: [
+          { h: '1. Brain', p: 'Claude and its core reasoning harness.' },
+          { h: '2. Hands', p: 'Ephemeral sandboxes and execution tools that can be spun up or replaced.' },
+          { h: '3. Session', p: 'A durable log of events living outside the model\'s context window—keeping work alive even if the sandbox disappears.' }
+        ]
+      }
+    };
+
+    const LANDSCAPE_DATA = [
+      { cat: 'Integrated', archetype: 'Integrated Coding & Personal Agents', systems: 'Claude Code, Codex, Gemini CLI, Cursor, Grok Bot, Meta Muse', bet: 'Brings model, tools, and workflow together tightly (some support multiple providers).', fit: 'Best out-of-the-box polish; check which models, settings, and project history you can take with you.' },
+      { cat: 'Open', archetype: 'Open & Modular', systems: 'DeepSeek Harness (dsh), OpenCode (Anomaly), Pi, Hermes Agent (Nous Research), OpenHands, Qwen Code (Alibaba), DeerFlow (ByteDance)', bet: 'Pick your model, own the execution layer, extend tools freely (plus DeepSeek\'s separate Super-agent prototype).', fit: 'Maximum customization & leverage; remember the same model can behave very differently across harnesses.' },
+      { cat: 'Minimalist', archetype: 'Minimalist & Research', systems: 'Microsoft Research Freehand, Apple & EPFL single-session baseline, The Focus AI 25-line agent, NVIDIA NOOA', bet: 'Strip instructions and specialized tools to bare shell/meter, or use typed Python interfaces (NOOA).', fit: 'Great for exposing bloat; Freehand\'s advantage depends on frontier models and shrinks on weaker ones.' },
+      { cat: 'Cloud', archetype: 'Durable Cloud & SDKs', systems: 'Anthropic Managed Agents, Cloudflare Agents SDK, LangGraph, Deep Agents, Mastra, AWS Strands, Google ADK, Modal sandboxes', bet: 'Modular pieces for hosted execution, durable state, orchestration, and isolated compute.', fit: 'Essential for multi-day production workflows; inspect what survives restarts, who approves actions, and where audit logs live.' }
+    ];
+
+    const LADDER_STEPS = [
+      { title: '1. Context Hygiene', body: 'If costs spike, check whether your prompt prefix keeps changing (breaking KV-cache hits). If the model drifts, shrink <span class="inline-code">AGENTS.md</span> to a concise ~100-line map and move specialized instructions into on-demand <span class="inline-code">SKILL.md</span> playbooks. Watch compaction closely: naive summaries silently turn "the migration probably caused the slowdown" into "the migration caused the slowdown."' },
+      { title: '2. State ≠ Context ≠ Memory', body: 'Keep three distinct buckets: <strong>Context</strong> (what enters one inference call), <strong>Persistent State</strong> (what survives crashes or laptop sleep in SQLite or a DB—like artifacts saved outside a disposable sandbox), and <strong>Memory</strong> (verified procedures and labeled failed attempts carried across tasks).' },
+      { title: '3. Events & Interruption', body: 'A 3-day task does not need an LLM burning tokens for 72 hours. Like Arca\'s event-driven financial agents, persist state, subscribe to an event (human approval, ACH settlement, webhook), wait at zero token cost, and wake on arrival. Borrow DeepSeek\'s <strong>5-second backgrounding rule</strong> so you can redirect an agent while a long command runs.' },
+      { title: '4. Permissions Outside the Box', body: 'Separate "can the model reason that this action makes sense?" from "is the runtime authorized to execute it?" Put deterministic approval hooks, surrogate credential proxies, and explicit task mandates outside the container the agent can edit.' },
+      { title: '5. Verification Over Retry Bloat', body: 'Alibaba Group &amp; Cornell University (<em>Rethinking Verification in Agent Harnesses</em>, Oct 2026) tested 17 verification designs across 7 frontier models. Independent review by a separate critic delivered the best accuracy–cost tradeoff: <strong>+5.9 to +9.5 pts</strong> on 31 selected Terminal-Bench 2.1 tasks at 1.13–1.25× cost, and <strong>+3.9 to +6.6 pts</strong> on a SWE-bench Verified subset at 1.00–1.04× cost.' },
+      { title: '6. Delegation Last', body: 'Never add multi-agent swarms for vibes. In UC Berkeley\'s <em>HarnessTax</em> ablations, enabling subagents in Codex increased cost by <strong>3.0×</strong> on Terminal-Bench 2.0 without improving success rate. Always benchmark multi-agent setups against a single-session baseline first.' }
+    ];
+
+    const DIAGNOSTICS = [
+      { id: 'process', label: 'Process Failures', symptom: 'Infinite loops, blocked tool calls, exhausted budgets, missing context or files.', check: 'Is a necessary tool unavailable, or did a permission rule correctly block an action?', try: '<strong>Fix the harness.</strong> On DeepPlanning, evolving the harness raised Qwen3.5-4B\'s delivery rate on held-out tasks from <strong>55% → 90%</strong> (plan quality scored separately).' },
+      { id: 'content', label: 'Content Failures', symptom: 'The run finishes cleanly, yet the plan or patch is weak.', check: 'Can the model see the right information? Has it learned to use the interface?', try: '<strong>Compare models or train a LoRA adapter.</strong> On DeepPlanning, adding a LoRA to Qwen3.5-9B cut content failures from ~1 in 4 runs to 1 in 20. (Caveat: on WebArena-Lite, perception gains stayed strictly in the harness and adapters added nothing further.)' },
+      { id: 'drift', label: 'Silent Drift', symptom: 'Agent ignores AGENTS.md, writes shortcuts, or passes weak self-written tests.', check: 'Is the rule merely advisory? Do the tests actually catch the failure you care about?', try: '<strong>Move rules into enforceable sensors:</strong> compiler checks, lint rules, deterministic simulation, or an independent reviewer when judgment is required.' },
+      { id: 'cost', label: 'High Token Bills After Upgrade', symptom: 'New model matches old score, yet cost stays stubbornly high.', check: 'Look for stale instructions, bloated tool schemas, KV-cache misses, and extra turns.', try: '<strong>Run deletion ablations:</strong> tag workarounds with the model version they compensated for, remove one at a time, and re-measure. Keep permission checks independent of task scores.' }
+    ];
+
+    const BBF_DATA = {
+      solo: { title: 'Solo Builders & Small Product Teams', body: 'Adopt an integrated agent (<strong>Claude Code, Codex Persistent Mode, Cursor</strong>) or a lean open runtime (<strong>Pi, OpenCode, dsh</strong>)—but keep your project knowledge, specs, tests, and MCP servers portable in your repo so your intellectual capital outlives any single vendor (the core ownership case made by Dillon Rolnick of Nous Research).' },
+      enterprise: { title: 'Enterprises Running Sensitive, Multi-Day Workflows', body: 'Build or own your durable harness layer on top of cloud primitives (<strong>Anthropic Managed Agents, Cloudflare Agents SDK, LangGraph/Mastra, Modal sandboxes</strong>) with hard external IAM, surrogate credential proxies, and append-only audit logs. Never bury compliance inside opaque model weights.' },
+      openweight: { title: 'Open-Weight & Cost-Sensitive Teams', body: 'Fork a modular open harness (<strong>dsh, Pi, OpenHands, OpenCode</strong>), enforce strict KV-cache prefix hygiene, and benchmark harness-specific LoRA adapters against training and serving costs on your actual workload—counting failed runs too.' }
+    };
+
+    const EVAL_RUBRIC = [
+      { n: '01', title: 'Task Success', body: 'Run tasks more than once, changing one variable at a time.' },
+      { n: '02', title: 'Total Cost per Solved Task', body: 'Include failures and timeouts—together they ate <strong>64.5%</strong> of estimated spending on scored runs in Runta &amp; Baseten\'s FrontierHarness study.' },
+      { n: '03', title: 'Tail Latency (p95)', body: 'Measure p95 latency under concurrent real-world interruptions, not just median single-task speed.' },
+      { n: '04', title: 'Safety & Permission Integrity', body: '<em>More Than Just a Model</em> (Dec 2026) found harness swaps shifted safety behavior rates by ≥10 pts across all 4 models &amp; 5 evals—up to <strong>46 pts</strong> in fraud concealment—and a harness that made one model safer could make another less safe.' },
+      { n: '05', title: 'Human Attention Tax', body: 'How often you had to step in, chase down a stuck run, or clean up a PR over a week.' }
+    ];
+
+    const DIRECTIONS_2027 = [
+      { badge: 'Direction 01', title: 'The IBM System/360 Moment', body: 'Separating the durable, user-owned harness contract from the swappable model + LoRA chip—echoing Amdahl, Blaauw &amp; Brooks (IBM, April 1964). In Astra 6.3 inside Codex Persistent Mode, "one shot" hid massive harness work: 128 letter forms &amp; 273 strokes tested, 401/403 auth verification, and 2 fps → 12 fps video glitch resampling.' },
+      { badge: 'Direction 02', title: 'Self-Evolving Harnesses + Immutable Security Kernels', body: 'From DeepSeek Creator mode and Meta-Harness to <strong>Harness²</strong> (+11.5 pts to 75.7 on GLM-5 under OpenCode) and <strong>SIM</strong> (preserving the "why" history of problems &amp; fixes). Paired strictly with external Sentinel-style boundaries, eBPF taint tracking, surrogate credentials, and explicit task mandates: freedom inside the workshop, locked circuit breaker outside.' },
+      { badge: 'Direction 03', title: 'Your Programming Language Is an Agent Harness Now', body: 'Lauren Tan (@poteto) showed compiler/lint rules beat markdown prompts (<span class="inline-code">.hot</span> allocation lints, banning React <span class="inline-code">useEffect</span> &amp; stale comments). Agents have no "language strangeness budget" (Steve Klabnik). Fueling Go TypeScript, <span class="inline-code">tsrs</span>, Astral <span class="inline-code">ty</span> 1.0 (24× speedup at OpenAI), Anthropic\'s Rust API (-70% CPU, -20% TTFT), OxCaml, Blood, Bend 2, Rattle, Rocq proofs across 123 C/C++ libs, and Antithesis Bombadil—with caveats on Rattle spec bugs &amp; Cloudflare\'s AI-written <span class="inline-code">vinext</span>.' },
+      { badge: 'Direction 04', title: 'Beyond Coding: Science, Operations & Quiet Software', body: 'Coding was just the gym because compilers give immediate feedback. Patterns expanded into scientific discovery loops, ByteDance\'s <strong>DeerFlow</strong> for deep research, <strong>Meta Muse</strong> &amp; Nous Research\'s <strong>Hermes Agent</strong> for personal computing, and zero-model-call MCP integrations wired once by an agent.' }
+    ];
+
+    const BOTTOM_LINE = [
+      { n: '1', title: 'A harness is not prompt glitter—it is the OS.', body: 'You can delete 80% of old instructions and still need durable state, permissions, and verification.' },
+      { n: '2', title: 'Never evaluate a model in a vacuum.', body: 'Every score reflects Model × Harness—enough to flip gaps by 38 pts, swing costs 5×, or move safety by 46 pts.' },
+      { n: '3', title: 'Closed vertical harnesses face real open competition.', body: 'DeepSeek open-sourced a composable plugin runtime under MIT, and Hugging Face showed 320 MB LoRAs act as swappable device drivers.' },
+      { n: '4', title: 'Everything is a plugin—except permission.', body: 'The more autonomy and self-modification inside the workshop, the harder the walls outside must be.' },
+      { n: '5', title: 'Human attention is the final benchmark.', body: 'Faster agents that flood you with 23 inboxes, broken silence, and unreviewed slop aren\'t leverage.' }
+    ];
+
+    const CANON = [
+      { cat: 'Foundations', title: 'Mitchell Hashimoto — My AI Adoption Journey (Feb 5, 2026)', desc: 'Coined "harness engineering" (Step 5: engineer the harness so the agent never repeats a mistake).' },
+      { cat: 'Foundations', title: 'Ryan Lopopolo (OpenAI) — Harness Engineering: Leveraging Codex in an Agent-First World (Feb 11, 2026)', desc: '5-month Codex experiment: ~1M LOC, ~1,500 PRs, 0 human-typed lines, ~100-line AGENTS.md map.' },
+      { cat: 'Foundations', title: 'Anthropic — Effective Harnesses, Long-Running App Dev & Scaling Managed Agents', desc: 'Lance Martin, Gabe Cemaj & Michael Cohen on Brain, Hands, and durable Session logs.' },
+      { cat: 'Foundations', title: 'Birgitta Böckeler — Harness Engineering (MartinFowler.com)', desc: 'Introduced the Guides (pre-action) vs. Sensors (post-action) taxonomy.' },
+      { cat: 'Foundations', title: 'Paul Barbaste et al. — Harness Engineering: Anatomy, Architecture, and Evolution (arXiv:2609.00006)', desc: 'Inclusive Brains & Wavestone AI Lab audit of ~4M LOC across 11 coding agents.' },
+      { cat: 'Foundations', title: 'The Focus AI — The Smallest Coding Agent', desc: '25-line TypeScript/Bun reference agent loop with a Bash tool.' },
+      { cat: 'DeepSeek', title: 'DeepSeek Harness (dsh, MIT) & Cordis Architecture', desc: 'Open-source MIT plugin runtime approaching ~300K GitHub stars.' },
+      { cat: 'DeepSeek', title: 'Yifan Shi, Wei Zhang & Tianyi Cui — A Programming Paradigm for Spatiotemporal Composability (arXiv:2608.25512)', desc: 'Formalizing Cordis temporal unwinding and spatial dependency shutdown.' },
+      { cat: 'DeepSeek', title: 'DeepSeek Super-agent — Design Essay & Prototype (dsh-superagent-prototype)', desc: 'Router/Worker split, 5-sec async backgrounding, Chain of Recall, and silence by default.' },
+      { cat: 'Benchmarks', title: 'Yixuan Li et al. — Finding the Right Fit: Model–Harness Interactions (arXiv:2610.00917)', desc: 'NTU Singapore study showing the 38-point gap reversal on Terminal-Bench 4.' },
+      { cat: 'Benchmarks', title: 'Jian Mu, Ruibo Shen & Yao Shu — Your Policy Is Secretly a Harness (arXiv:2610.37255)', desc: 'Reordering MiniWoB++ observation fields crashed Qwen3.5-2B from 85.0% to 19.2%.' },
+      { cat: 'Benchmarks', title: 'Runta & Baseten — FrontierHarness Eval v1.1', desc: '27,280 runs (83B tokens), 1.8×–5.0× cost spread, 64.5% spend on failures/timeouts.' },
+      { cat: 'Benchmarks', title: 'Melissa Z. Pan et al. — HarnessTax (arXiv:2612.05657)', desc: 'UC Berkeley & Arena: Claude Code 2.1× cost of Pi; Codex subagents 3.0× cost with no gain.' },
+      { cat: 'Benchmarks', title: 'Microsoft Research — Freehand: The Bitter Lesson Comes to Agent Harnesses (arXiv:2612.02442)', desc: 'Minimal shell + meter beats first-party harnesses by +5.1 pts at -45% cost on frontier models.' },
+      { cat: 'Benchmarks', title: 'More Than Just a Model: Effect of Agent Harnesses on Safety (arXiv:2612.09954)', desc: 'Harness swaps shifted safety rates by ≥10 pts across all 4 models, up to 46 pts in fraud concealment.' },
+      { cat: 'Benchmarks', title: 'Hugging Face — Introducing Harness Adapters (Nov 20, 2026)', desc: '319 MB orthogonal LoRA "device drivers" lifting Qwen3.8-27B +25.5 pts in Pi and cutting tool calls 53–72%.' },
+      { cat: 'Benchmarks', title: 'Alex L. Zhang, Souradip Chakraborty & Omar Khattab — Harnesses as Compositional Generalizers (arXiv:2611.28298)', desc: 'RLM-27B generalizes 2–64× longer and lifts Qwen3.8-27B by +26.9% with ~2× fewer tokens.' },
+      { cat: 'Benchmarks', title: 'Philipp Schmid — I Deleted 90% of My Harness (And It Got Better) & Apple/EPFL ML Study', desc: 'Minimalist pruning ablations showing shell + media tool efficiency.' },
+      { cat: 'SelfImproving', title: 'Yoonho Lee et al. — Meta-Harness (arXiv:2603.28052) & AutoHarness (arXiv:2603.03329)', desc: 'Outer-loop harness search (Stanford/MIT/KRAFTON) and DeepMind code harness synthesis.' },
+      { cat: 'SelfImproving', title: 'Yuan Tian et al. — Harness Evolution Hits a Ceiling (arXiv:2610.11655)', desc: 'DeepPlanning Table 7: process vs. content failures and when LoRA weight training should begin.' },
+      { cat: 'SelfImproving', title: 'Ruiyao Xu et al. — Harness² (arXiv:2610.14224) & Xin Yu et al. — SIM (arXiv:2611.18856)', desc: 'Recursive open-world harnessing (+11.5 pts on GLM-5) and Self-Improvement Memory.' },
+      { cat: 'SelfImproving', title: 'Zhengxin Zhang et al. — Rethinking Verification in Agent Harnesses (arXiv:2610.34577)', desc: 'Alibaba & Cornell: 17 verification designs showing independent critics win accuracy–cost.' },
+      { cat: 'SelfImproving', title: 'Anthropic & Theorem (Rocq Proofs), Rattle & Cloudflare vinext Audit', desc: 'Formal verification across 123 C/C++ libs plus caveats on spec bugs and fast AI rewrites.' },
+      { cat: 'TuringPost', title: 'Turing Post 2026 Attention Span Series (5 Essays)', desc: 'DeepSeek Harness, OpenCode vs. OpenRouter, Self-Rewriting Agents, Models Eating vs. Marrying Harnesses.' }
+    ];
+
+    /* ========================================================================
+       STATE & ROUTING
+       ======================================================================== */
+    let currentView = 'overview';
+    let themeFilter = 'all';
+    let picksViewMode = 'grid';
+    let loopStep = 1;
+    let loopTimer = null;
+    let currentAct = 1;
+    let act3SubTab = 'dist';
+    let canonFilter = 'all';
+
+    function initApp() {
+      renderSidebar();
+      renderThemeSummaryCards();
+      renderPicks();
+      setLoopStep(1);
+      renderFiveLayers();
+      setMentalModel('katz');
+      setAct(1);
+      renderLandscape('all');
+      renderChartNTU('slope');
+      toggleDPView('chart');
+      renderChartSuperAgent();
+      renderChartLoRA();
+      renderChartSIM();
+      renderLadder();
+      renderDiagnostics('process');
+      setBBF('solo');
+      renderEvalRubric();
+      renderOutlook();
+      renderCanon();
+      setupGlobalSearch();
+
+      // Hash routing
+      const hash = window.location.hash.replace('#', '');
+      if (VIEWS.some(v => v.id === hash)) {
+        navigateTo(hash, false);
+      } else {
+        navigateTo('overview', false);
+      }
+
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash.replace('#', '');
+        if (VIEWS.some(v => v.id === h) && h !== currentView) {
+          navigateTo(h, false);
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key === ']' || e.key === 'ArrowRight') stepView(1);
+        if (e.key === '[' || e.key === 'ArrowLeft') stepView(-1);
+      });
+
+      // Mobile drawer
+      document.getElementById('menuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('sidebarBackdrop').classList.toggle('open');
+      });
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('open');
+    }
+
+    function renderSidebar() {
+      const ul = document.getElementById('navList');
+      ul.innerHTML = VIEWS.map(v => `
+        <li>
+          <button class="nav-btn" data-nav="${v.id}" onclick="navigateTo('${v.id}')">
+            <span class="nav-num">${v.num}</span>
+            <span class="nav-meta">
+              <span class="nav-title">${v.title}</span>
+              <span class="nav-sub">${v.sub}</span>
+            </span>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function navigateTo(viewId, updateHash = true) {
+      currentView = viewId;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.nav === viewId);
+      });
+
+      const idx = VIEWS.findIndex(v => v.id === viewId);
+      document.getElementById('progressText').textContent = `${idx + 1} / ${VIEWS.length}`;
+      document.getElementById('progressFill').style.width = `${((idx + 1) / VIEWS.length) * 100}%`;
+
+      const prevBtn = document.getElementById('prevViewBtn');
+      const nextBtn = document.getElementById('nextViewBtn');
+      if (idx === 0) {
+        prevBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+        prevBtn.textContent = `← ${VIEWS[idx - 1].title}`;
+      }
+      if (idx === VIEWS.length - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = `${VIEWS[idx + 1].title} →`;
+      }
+
+      if (updateHash) window.location.hash = viewId;
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepView(delta) {
+      const idx = VIEWS.findIndex(v => v.id === currentView);
+      const next = idx + delta;
+      if (next >= 0 && next < VIEWS.length) navigateTo(VIEWS[next].id);
+    }
+
+    /* Theme & Font */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☾' : '☀';
+      document.getElementById('themeLabel').textContent = isDark ? 'Dark' : 'Light';
+    }
+
+    function setFont(size) {
+      document.documentElement.setAttribute('data-font', size);
+      document.querySelectorAll('[data-font-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.fontBtn === size);
+      });
+    }
+
+    /* ========================================================================
+       GLOBAL LIVE SEARCH
+       ======================================================================== */
+    function setupGlobalSearch() {
+      const input = document.getElementById('globalSearch');
+      const clearBtn = document.getElementById('searchClear');
+      const box = document.getElementById('searchResults');
+
+      const index = [
+        ...PICKS.map(p => ({ title: `${p.num} ${p.title}`, cat: p.theme, snippet: p.summary + (p.qa ? ` (Q&A: ${p.qa})` : ''), view: 'research', action: () => { setThemeFilter('all'); document.getElementById('pickSearch').value = p.title; renderPicks(); } })),
+        ...FIVE_LAYERS.map(l => ({ title: `${l.name} (${l.mental})`, cat: 'Anatomy', snippet: l.what + ' ' + l.examples, view: 'anatomy' })),
+        ...LADDER_STEPS.map(s => ({ title: s.title, cat: 'Playbook', snippet: s.body.replace(/<[^>]+>/g, ''), view: 'playbook' })),
+        ...DIAGNOSTICS.map(d => ({ title: `Diagnostic: ${d.label}`, cat: 'Playbook', snippet: d.symptom + ' ' + d.try.replace(/<[^>]+>/g, ''), view: 'playbook', action: () => renderDiagnostics(d.id) })),
+        ...DIRECTIONS_2027.map(d => ({ title: d.title, cat: '2027 Outlook', snippet: d.body.replace(/<[^>]+>/g, ''), view: 'outlook' })),
+        ...CANON.map(c => ({ title: c.title, cat: 'Primary Source', snippet: c.desc, view: 'outlook' }))
+      ];
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.style.display = q ? 'block' : 'none';
+        if (!q) { box.classList.remove('open'); return; }
+        const matches = index.filter(item =>
+          item.title.toLowerCase().includes(q) ||
+          item.snippet.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q)
+        ).slice(0, 10);
+
+        if (!matches.length) {
+          box.innerHTML = `<div class="search-item"><span class="search-item-snippet">No matches for "${input.value}"</span></div>`;
+        } else {
+          box.innerHTML = matches.map((m, i) => `
+            <div class="search-item" data-sidx="${i}">
+              <div class="search-item-head">
+                <span class="search-item-title">${m.title}</span>
+                <span class="search-item-cat">${m.cat}</span>
+              </div>
+              <span class="search-item-snippet">${m.snippet}</span>
+            </div>
+          `).join('');
+          box.querySelectorAll('.search-item').forEach((el, i) => {
+            el.addEventListener('click', () => {
+              navigateTo(matches[i].view);
+              if (matches[i].action) matches[i].action();
+              box.classList.remove('open');
+            });
+          });
+        }
+        box.classList.add('open');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        clearBtn.style.display = 'none';
+        box.classList.remove('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrap')) box.classList.remove('open');
+      });
+    }
+
+    /* ========================================================================
+       VIEW 1: PARADOX TOGGLE
+       ======================================================================== */
+    function setParadoxMode(mode) {
+      document.getElementById('paradoxAll').classList.toggle('active', mode === 'all');
+      document.getElementById('paradoxA').classList.toggle('active', mode === 'a');
+      document.getElementById('paradoxB').classList.toggle('active', mode === 'b');
+      const a = document.getElementById('paradoxSideA');
+      const b = document.getElementById('paradoxSideB');
+      a.style.display = (mode === 'b') ? 'none' : 'block';
+      b.style.display = (mode === 'a') ? 'none' : 'block';
+    }
+
+    /* ========================================================================
+       VIEW 2: AI RESEARCH 2026 EXPLORER
+       ======================================================================== */
+    function getThemeBadgeClass(theme) {
+      const map = { 'Inference': 'badge-inference', 'Agents': 'badge-agents', 'Robotics': 'badge-robotics', 'Science & Math': 'badge-science', 'Training': 'badge-training' };
+      return map[theme] || 'badge-neutral';
+    }
+
+    function renderThemeSummaryCards() {
+      const grid = document.getElementById('themeSummaryGrid');
+      grid.innerHTML = THEMES_META.map(t => `
+        <div class="theme-card" data-tcard="${t.name}" style="border-top-color:${t.color};" onclick="setThemeFilter('${t.name}')">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <span class="badge ${t.badge}">${t.name}</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--ink-muted);">${t.picks}</span>
+          </div>
+          <div style="font-size:0.74rem; color:var(--ink-muted); margin-bottom:0.35rem;">${t.time}</div>
+          <div style="font-size:0.8rem; color:var(--ink-secondary); line-height:1.4;">${t.focus}</div>
+        </div>
+      `).join('');
+    }
+
+    function setThemeFilter(theme) {
+      themeFilter = theme;
+      document.querySelectorAll('[data-theme-filter]').forEach(p => {
+        p.classList.toggle('active', p.dataset.themeFilter === theme);
+      });
+      document.querySelectorAll('[data-tcard]').forEach(c => {
+        c.classList.toggle('active', c.dataset.tcard === theme);
+      });
+      renderPicks();
+    }
+
+    function setPicksViewMode(mode) {
+      picksViewMode = mode;
+      document.getElementById('viewGridBtn').classList.toggle('active', mode === 'grid');
+      document.getElementById('viewSwimBtn').classList.toggle('active', mode === 'swimlane');
+      renderPicks();
+    }
+
+    function renderPicks() {
+      const onlyQA = document.getElementById('filterQA').checked;
+      const onlyAnchor = document.getElementById('filterAnchor').checked;
+      const q = document.getElementById('pickSearch').value.trim().toLowerCase();
+
+      const filtered = PICKS.filter(p => {
+        if (themeFilter !== 'all' && p.theme !== themeFilter) return false;
+        if (onlyQA && !p.qa) return false;
+        if (onlyAnchor && !p.anchor) return false;
+        if (q && !(p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || (p.qa && p.qa.toLowerCase().includes(q)) || p.num.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('picksCountLabel').textContent = `Showing ${filtered.length} of ${PICKS.length} picks`;
+      const container = document.getElementById('picksContainer');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card"><p>No picks match your current filters.</p></div>`;
+        return;
+      }
+
+      if (picksViewMode === 'grid') {
+        container.innerHTML = `<div class="card-grid-2">${filtered.map(p => `
+          <article class="pick-card">
+            <div class="pick-header">
+              <span class="pick-num">${p.num} · ${p.period}</span>
+              <span class="badge ${getThemeBadgeClass(p.theme)}">${p.theme}</span>
+            </div>
+            <div class="pick-title">${p.title}</div>
+            <div class="pick-badges">
+              ${p.qa ? `<span class="badge badge-primary">Q&amp;A: ${p.qa}</span>` : ''}
+              ${p.anchor ? `<span class="badge badge-neutral">★ 2025 Anchor Preprint</span>` : ''}
+            </div>
+            <div class="pick-summary">${p.summary}</div>
+          </article>
+        `).join('')}</div>`;
+      } else {
+        const eras = ['2025 Anchors', 'Early–Mid 2026', 'Oct–Dec 2026'];
+        container.innerHTML = `<div class="swimlane-wrap">${eras.map(era => {
+          const items = filtered.filter(p => p.era === era);
+          if (!items.length) return '';
+          return `
+            <div class="swimlane-row">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0;">${era}</h3>
+                <span class="badge badge-neutral">${items.length} picks</span>
+              </div>
+              <div class="swimlane-items">
+                ${items.map(p => `
+                  <div class="swimlane-chip">
+                    <div style="display:flex; justify-content:space-between; gap:0.4rem; margin-bottom:0.25rem;">
+                      <strong>${p.num} ${p.title}</strong>
+                      <span class="badge ${getThemeBadgeClass(p.theme)}">${p.theme}</span>
+                    </div>
+                    <div style="font-size:0.78rem; color:var(--ink-secondary);">${p.summary}</div>
+                    ${p.qa ? `<div style="font-size:0.74rem; color:var(--primary); font-weight:600; margin-top:0.25rem;">Q&amp;A: ${p.qa}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+      }
+    }
+
+    /* ========================================================================
+       VIEW 3: ANATOMY
+       ======================================================================== */
+    function setLoopStep(step) {
+      loopStep = step;
+      document.querySelectorAll('[data-loop-step]').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.loopStep) === step);
+      });
+      document.querySelectorAll('.code-line').forEach(line => {
+        line.classList.toggle('active-line', Number(line.dataset.codeStep) === step);
+      });
+      const info = LOOP_STEPS[step];
+      document.getElementById('loopStepDetail').innerHTML = `
+        <h4 style="color:var(--primary); margin-bottom:0.35rem;">${info.title}</h4>
+        <p style="font-size:0.88rem;">${info.desc}</p>
+      `;
+    }
+
+    function togglePlayLoop() {
+      const btn = document.getElementById('playLoopBtn');
+      if (loopTimer) {
+        clearInterval(loopTimer);
+        loopTimer = null;
+        btn.textContent = '▶ Play Loop';
+      } else {
+        btn.textContent = '⏸ Pause';
+        loopTimer = setInterval(() => {
+          setLoopStep(loopStep >= 4 ? 1 : loopStep + 1);
+        }, 1800);
+      }
+    }
+
+    function renderFiveLayers() {
+      document.getElementById('layerStackContainer').innerHTML = FIVE_LAYERS.map((l, i) => `
+        <div class="stack-item ${i === 2 ? 'open' : ''}">
+          <button class="stack-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <span><span class="badge badge-primary" style="margin-right:0.5rem;">0${i + 1}</span> ${l.name}</span>
+            <span style="font-size:0.8rem; color:var(--ink-muted);">${l.mental} ▾</span>
+          </button>
+          <div class="stack-body">
+            <p><strong>What it actually is:</strong> ${l.what}</p>
+            <p><strong>2026 Examples:</strong> ${l.examples}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setMentalModel(key) {
+      document.querySelectorAll('[data-mm]').forEach(b => b.classList.toggle('active', b.dataset.mm === key));
+      const m = MENTAL_MODELS[key];
+      document.getElementById('mentalModelContent').innerHTML = `
+        <h3 style="margin-bottom:0.75rem;">${m.title}</h3>
+        <div class="card-grid-${m.items.length === 3 ? '3' : '2'}">
+          ${m.items.map(it => `
+            <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.9rem;">
+              <h4>${it.h}</h4>
+              <p style="font-size:0.86rem;">${it.p}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       VIEW 4: FOUR ACTS OF 2026
+       ======================================================================== */
+    function setAct(actNum) {
+      currentAct = actNum;
+      document.querySelectorAll('[data-act]').forEach(b => b.classList.toggle('active', Number(b.dataset.act) === actNum));
+      const el = document.getElementById('actContent');
+
+      if (actNum === 1) {
+        el.innerHTML = `
+          <div class="card">
+            <span class="badge badge-agents" style="margin-bottom:0.5rem;">Act 1 · Winter–Spring 2026</span>
+            <h2>Naming the Discipline &amp; Learning Harness Physics</h2>
+            <div class="blockquote">
+              <p>"Anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again."</p>
+              <cite>— Mitchell Hashimoto, Feb 5, 2026 ("Step 5: Engineer the Harness")</cite>
+            </div>
+            <div class="card-grid-2" style="margin-top:1rem;">
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>OpenAI Codex Experiment (Ryan Lopopolo, Feb 11)</h4>
+                <p style="font-size:0.86rem;">5-month build from an empty Git repo → <strong>~1M LOC, ~1,500 merged PRs, 0 manually typed human lines</strong> (3→7 engineers). Kept <span class="inline-code">AGENTS.md</span> to ~100 lines as a table of contents pointing to <span class="inline-code">docs/</span>.</p>
+              </div>
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>KV-Cache Hit Rate (Yichao "Peak" Ji, Manus)</h4>
+                <p style="font-size:0.86rem;">Singled out as the <strong>#1 production metric</strong>. OpenAI Codex preserved exact append-only prefixes and deterministic tool ordering—breaking the prefix once forces full prefill recomputation.</p>
+              </div>
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>Anthropic Long-Running Harnesses</h4>
+                <p style="font-size:0.86rem;">Nov '25 initializer + feature lists/commits → Mar '26 planner/generator/evaluator → Managed Agents keeping sessions alive even if sandboxes disappear.</p>
+              </div>
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>Small Model + Right Harness Wins</h4>
+                <p style="font-size:0.86rem;"><strong>AutoHarness (DeepMind):</strong> 0 illegal moves across 145 TextArena games; 56.3% (9/16) win rate over Gemini 2.5 Pro. <strong>Meta-Harness (Stanford/MIT/KRAFTON):</strong> Haiku 4.5 → 37.6% on Terminal-Bench 2 (beating Goose 35.5% &amp; Claude Code 27.5%); Opus 4.6 → 76.4%.</p>
+              </div>
+            </div>
+            <p style="margin-top:1rem; font-size:0.86rem;"><strong>Era of Environments:</strong> Aaron Levie &amp; Andrej Karpathy flagged that legacy human-click UIs—not models—were now the bottleneck.</p>
+          </div>
+        `;
+      } else if (actNum === 2) {
+        el.innerHTML = `
+          <div class="card">
+            <span class="badge badge-inference" style="margin-bottom:0.5rem;">Act 2 · August 2026</span>
+            <h2>DeepSeek Drops a Nuclear Bomb on the Harness Moat</h2>
+            <p>After 2025's $2.4B–$3B valuations for coding agents (Windsurf), DeepSeek open-sourced <strong>DeepSeek Harness (<span class="inline-code">dsh</span>)</strong> under the MIT license—hitting 149K GitHub stars by Aug 17 and approaching <strong>~300K stars</strong> by December.</p>
+            <div class="evo-bar" style="margin-bottom:1rem;">
+              <div class="evo-step"><strong>Smalltalk</strong><br/><span style="font-size:0.82rem; color:var(--ink-muted);">"Everything is an object"</span></div>
+              <div class="evo-step"><strong>Unix</strong><br/><span style="font-size:0.82rem; color:var(--ink-muted);">"Everything is a file"</span></div>
+              <div class="evo-step" style="border-color:var(--primary); background:var(--primary-soft);"><strong>DeepSeek Harness (Cordis)</strong><br/><span style="font-size:0.82rem;">"Everything is a plugin"</span></div>
+            </div>
+            <div class="card-grid-2">
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>Creator Mode &amp; Spatiotemporal Composability</h4>
+                <p style="font-size:0.86rem;">Formalized by Yifan Shi (Shigma, Peking Univ &amp; DeepSeek) from 4 years of battle-testing in the Koishi chatbot framework. Agents write temporary plugins mid-task, load them, run them, and unload them cleanly:</p>
+                <ul style="padding-left:1.1rem; font-size:0.84rem; color:var(--ink-secondary); margin:0.4rem 0 0;">
+                  <li><strong>Temporal composability:</strong> Unwinds listeners, timers, and hooks on unload.</li>
+                  <li><strong>Spatial composability:</strong> Shuts down dependent plugins first while providers are still available.</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>Honest Caveat &amp; Economics</h4>
+                <p style="font-size:0.86rem;">Cordis can unload the plugin that sent an email—it <strong>cannot unsend the email</strong>.</p>
+                <div class="blockquote" style="margin:0.65rem 0 0;">
+                  <p>"If it all works out, we'll succeed in reducing the cost of everything to the cost of energy."</p>
+                  <cite>— Sholto Douglas, August 2026</cite>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (actNum === 3) {
+        el.innerHTML = `
+          <div class="card">
+            <span class="badge badge-robotics" style="margin-bottom:0.5rem;">Act 3 · Aug–Nov 2026</span>
+            <h2>Money, Permission &amp; The Twenty-Third Inbox</h2>
+            <div class="pill-row">
+              <button class="pill ${act3SubTab === 'dist' ? 'active' : ''}" onclick="setAct3Sub('dist')">1. Distribution War</button>
+              <button class="pill ${act3SubTab === 'sec' ? 'active' : ''}" onclick="setAct3Sub('sec')">2. Security (Meta Muse)</button>
+              <button class="pill ${act3SubTab === 'inbox' ? 'active' : ''}" onclick="setAct3Sub('inbox')">3. Attention (Super-Agent)</button>
+            </div>
+            <div id="act3Body"></div>
+          </div>
+        `;
+        renderAct3Sub();
+      } else {
+        el.innerHTML = `
+          <div class="card">
+            <span class="badge badge-science" style="margin-bottom:0.5rem;">Act 4 · Nov–Dec 2026</span>
+            <h2>Models Didn't Eat Their Harnesses — They Married Them</h2>
+            <div class="card-grid-2" style="margin-bottom:1rem;">
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>Minimalist Pruning Wins</h4>
+                <ul style="padding-left:1.1rem; font-size:0.84rem; color:var(--ink-secondary); margin:0.4rem 0 0;">
+                  <li><strong>Claude Code:</strong> -80% system prompt (Opus 5 / 5.5).</li>
+                  <li><strong>Philipp Schmid:</strong> Shell + media tool beat shell alone on tokens across ~350 tasks.</li>
+                  <li><strong>Apple &amp; EPFL:</strong> Minimal single-session ML agent matched complex multi-agent harnesses.</li>
+                  <li><strong>UC Berkeley HarnessTax:</strong> Claude Code cost 2.1× Pi with no accuracy gap; Mario Zechner's 4-tool Pi sat on the Pareto frontier.</li>
+                  <li><strong>MSR Freehand:</strong> +5.1 pts avg at -45% cost across 11 frontier settings (first-party harnesses still beat it on weaker models).</li>
+                </ul>
+              </div>
+              <div style="background:var(--bg-subtle); padding:1rem; border-radius:var(--radius-sm);">
+                <h4>Deep Coupling Evidence</h4>
+                <ul style="padding-left:1.1rem; font-size:0.84rem; color:var(--ink-secondary); margin:0.4rem 0 0;">
+                  <li><strong>NTU Singapore:</strong> 38-pt reversal (Claude leads in OpenHands; GPT leads in Pi &amp; dsh).</li>
+                  <li><strong>Field Reordering (Jian Mu et al.):</strong> Reversing MiniWoB++ observation fields crashed Qwen3.5-2B from <strong>85.0% → 19.2%</strong>.</li>
+                  <li><strong>FrontierHarness v1.1:</strong> 27,280 runs (83B tokens), 1.8×–5.0× cost spread, <strong>64.5%</strong> spend on failures/timeouts.</li>
+                  <li><strong>RLM-27B Compositional Generalizers:</strong> Generalized 2–64× longer; +26.9% over Qwen3.8-27B using ~2× fewer tokens.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="blockquote">
+              <p>"LLMs are specifically fine-tuned to work in specific harnesses and with specific tools... It's a bit like the CPU/GPU absorbing the operating system."</p>
+              <cite>— Sebastian Raschka, November 20, 2026</cite>
+            </div>
+            <div class="evo-bar">
+              <div class="evo-step"><strong>Base Model Weights</strong><br/><span style="font-size:0.82rem; color:var(--ink-muted);">≈ The CPU</span></div>
+              <div class="evo-step"><strong>Agent Harness</strong><br/><span style="font-size:0.82rem; color:var(--ink-muted);">≈ The Operating System</span></div>
+              <div class="evo-step" style="border-color:var(--primary); background:var(--primary-soft);"><strong>~319 MB LoRA Adapter</strong><br/><span style="font-size:0.82rem;">≈ The Device Driver (0.01–0.02 cosine sim = orthogonal; combined wins 5/6 &amp; ties 1, 55.5% → 63.5%)</span></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function setAct3Sub(sub) {
+      act3SubTab = sub;
+      setAct(3);
+    }
+
+    function renderAct3Sub() {
+      const box = document.getElementById('act3Body');
+      if (!box) return;
+      if (act3SubTab === 'dist') {
+        box.innerHTML = `<p style="font-size:0.9rem;"><strong>4-Layer Stack:</strong> Model Lab (Z.ai) → Inference Provider → Gateway (OpenRouter) → Harness (OpenCode). In August, Stripe announced an agreement to acquire OpenRouter ($8B+, 10T+ tokens/day), while OpenCode (7T tokens/day) launched <strong>Zen</strong> (pay-as-you-go) and <strong>Go</strong> ($10/mo), moving into direct GPU procurement (~$40M upfront). Its tracker logged ~45T tokens &amp; 13M+ sessions for Ox Alpha (GLM-5.3-Flash).</p>`;
+      } else if (act3SubTab === 'sec') {
+        box.innerHTML = `<p style="font-size:0.9rem;"><strong>Meta Muse (Sep 2026):</strong> Updates Saltzer &amp; Schroeder's (1975) least privilege &amp; complete mediation. Runs in a dedicated VM + unprivileged Linux container; <strong>Sentinel</strong> permission engine sits outside; <strong>surrogate credentials</strong> proxy keeps real tokens hidden; <strong>Linux eBPF Tainted Egress</strong> tracks private data reads; connectors strip OTPs and password-reset links. Open gaps: coarse taint, approval fatigue, cloud operator trust.</p>`;
+      } else {
+        box.innerHTML = `<p style="font-size:0.9rem;"><strong>DeepSeek Super-Agent:</strong> Humans can only track ~3–5 agent sessions before drowning in "the twenty-third inbox." Separates <strong>Router</strong> from isolated <strong>Workers</strong>, defaults to <strong>Observe mode</strong>, uses <strong>5-second async backgrounding</strong> (vs 60s) + <strong>Chain of Recall</strong>, explicit task mandates, LLM watchdogs, and <strong>silence by default</strong>. Echoes Herbert Simon (1971): a helpful computer <em>"listens and thinks more than it speaks."</em></p>`;
+      }
+    }
+
+    function renderLandscape(cat) {
+      const rows = cat === 'all' ? LANDSCAPE_DATA : LANDSCAPE_DATA.filter(d => d.cat === cat);
+      document.getElementById('landscapeTbody').innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.archetype}</strong></td>
+          <td>${r.systems}</td>
+          <td>${r.bet}</td>
+          <td>${r.fit}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterLandscape(cat, btn) {
+      document.querySelectorAll('#landscapePills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderLandscape(cat);
+    }
+
+    /* ========================================================================
+       VIEW 5: INTERACTIVE SVG CHARTS & TOOLTIPS
+       ======================================================================== */
+    function showTip(evt, html) {
+      const tip = document.getElementById('chartTooltip');
+      tip.innerHTML = html;
+      tip.classList.add('visible');
+      tip.style.left = Math.min(evt.clientX + 14, window.innerWidth - 270) + 'px';
+      tip.style.top = Math.max(evt.clientY - 38, 10) + 'px';
+    }
+    function hideTip() {
+      document.getElementById('chartTooltip').classList.remove('visible');
+    }
+
+    // Chart 1: NTU Singapore
+    function renderChartNTU(mode) {
+      document.getElementById('ntuSlopeBtn').classList.toggle('active', mode === 'slope');
+      document.getElementById('ntuBarBtn').classList.toggle('active', mode === 'bar');
+      const wrap = document.getElementById('chartNTU');
+
+      if (mode === 'slope') {
+        wrap.innerHTML = `
+          <svg viewBox="0 0 680 260">
+            <line x1="170" y1="36" x2="170" y2="215" stroke="var(--border-strong)" stroke-width="1.5" />
+            <line x1="510" y1="36" x2="510" y2="215" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="170" y="22" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">OpenHands</text>
+            <text x="510" y="22" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Pi</text>
+            <!-- Claude Opus 5: 36 -> 19 -->
+            <line x1="170" y1="68" x2="510" y2="188" stroke="var(--primary)" stroke-width="3.5" />
+            <circle cx="170" cy="68" r="7" fill="var(--primary)" onmousemove="showTip(event,'Claude Opus 5 in OpenHands: 36 / 63 tasks')" onmouseleave="hideTip()" />
+            <circle cx="510" cy="188" r="7" fill="var(--primary)" onmousemove="showTip(event,'Claude Opus 5 in Pi: 19 / 63 tasks')" onmouseleave="hideTip()" />
+            <text x="154" y="72" text-anchor="end" font-weight="700" font-size="13" fill="var(--primary)">Claude Opus 5: 36</text>
+            <text x="526" y="192" text-anchor="start" font-weight="700" font-size="13" fill="var(--primary)">Claude Opus 5: 19</text>
+            <!-- GPT-6 Astra: 31 -> 38 -->
+            <line x1="170" y1="104" x2="510" y2="54" stroke="var(--c-agents)" stroke-width="3.5" />
+            <rect x="163" y="97" width="14" height="14" rx="3" fill="var(--c-agents)" onmousemove="showTip(event,'GPT-6 Astra in OpenHands: 31 / 63 tasks')" onmouseleave="hideTip()" />
+            <rect x="503" y="47" width="14" height="14" rx="3" fill="var(--c-agents)" onmousemove="showTip(event,'GPT-6 Astra in Pi: 38 / 63 tasks')" onmouseleave="hideTip()" />
+            <text x="154" y="109" text-anchor="end" font-weight="700" font-size="13" fill="var(--c-agents)">GPT-6 Astra: 31</text>
+            <text x="526" y="59" text-anchor="start" font-weight="700" font-size="13" fill="var(--c-agents)">GPT-6 Astra: 38</text>
+            <text x="340" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-muted)">Claude led by +5 tasks in OpenHands. GPT led by +19 tasks in Pi.</text>
+          </svg>
+        `;
+      } else {
+        const data = [
+          { h: 'OpenHands', claude: 36, gpt: 31 },
+          { h: 'Pi', claude: 19, gpt: 38 },
+          { h: 'DeepSeek Harness', claude: 22, gpt: 33 }
+        ];
+        wrap.innerHTML = `
+          <svg viewBox="0 0 680 250">
+            ${data.map((d, i) => {
+              const x = 110 + i * 210;
+              const ch = d.claude * 4;
+              const gh = d.gpt * 4;
+              return `
+                <rect x="${x - 34}" y="${195 - ch}" width="30" height="${ch}" rx="5" fill="var(--primary)" onmousemove="showTip(event,'Claude Opus 5 in ${d.h}: ${d.claude}/63')" onmouseleave="hideTip()" />
+                <text x="${x - 19}" y="${188 - ch}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">${d.claude}</text>
+                <rect x="${x + 4}" y="${195 - gh}" width="30" height="${gh}" rx="5" fill="var(--c-agents)" onmousemove="showTip(event,'GPT-6 Astra in ${d.h}: ${d.gpt}/63')" onmouseleave="hideTip()" />
+                <text x="${x + 19}" y="${188 - gh}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c-agents)">${d.gpt}</text>
+                <text x="${x}" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${d.h}</text>
+              `;
+            }).join('')}
+            <line x1="40" y1="195" x2="640" y2="195" stroke="var(--border-strong)" />
+            <text x="340" y="242" text-anchor="middle" font-size="12" fill="var(--ink-muted)">Purple = Claude Opus 5 · Teal = GPT-6 Astra (Tasks solved out of 63)</text>
+          </svg>
+        `;
+      }
+    }
+
+    // Chart 2: DeepPlanning Table 7
+    const DP_ROWS = [
+      { model: 'Qwen3.5-4B', harness: 'Seed', comp: 0.156, deliv: 59, qual: 0.266 },
+      { model: 'Qwen3.5-4B', harness: 'Evolved (13 rounds)', comp: 0.292, deliv: 88, qual: 0.332 },
+      { model: 'Qwen3.5-9B', harness: 'Seed', comp: 0.299, deliv: 97, qual: 0.309 },
+      { model: 'Qwen3.5-9B', harness: 'Evolved (5 rounds)', comp: 0.390, deliv: 99, qual: 0.392 },
+      { model: 'MiniCPM5-2B', harness: 'Official benchmark loop', comp: 0.047, deliv: 33, qual: 0.141 },
+      { model: 'MiniCPM5-2B', harness: 'Seed', comp: 0.106, deliv: 61, qual: 0.173 },
+      { model: 'MiniCPM5-2B', harness: 'Evolved (5 rounds)', comp: 0.110, deliv: 71, qual: 0.156 }
+    ];
+
+    function toggleDPView(mode) {
+      document.getElementById('dpChartBtn').classList.toggle('active', mode === 'chart');
+      document.getElementById('dpTableBtn').classList.toggle('active', mode === 'table');
+      const box = document.getElementById('chartDPContainer');
+
+      if (mode === 'table') {
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Model</th><th>Harness</th><th>Composite Score</th><th>Delivery Rate</th><th>Score Among Delivered</th></tr></thead>
+              <tbody>
+                ${DP_ROWS.map(r => `<tr><td><strong>${r.model}</strong></td><td>${r.harness}</td><td class="mono">${r.comp.toFixed(3)}</td><td class="mono">${r.deliv}%</td><td class="mono">${r.qual.toFixed(3)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 265">
+              ${DP_ROWS.map((r, i) => {
+                const y = 20 + i * 32;
+                const dw = r.deliv * 3.8;
+                const qw = r.qual * 380;
+                return `
+                  <text x="200" y="${y + 13}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">${r.model} · ${r.harness}</text>
+                  <rect x="212" y="${y}" width="${dw}" height="10" rx="4" fill="var(--c-agents)" onmousemove="showTip(event,'${r.model} (${r.harness})<br/>Delivery: ${r.deliv}% | Composite: ${r.comp.toFixed(3)}')" onmouseleave="hideTip()" />
+                  <rect x="212" y="${y + 12}" width="${qw}" height="10" rx="4" fill="var(--primary)" onmousemove="showTip(event,'${r.model} (${r.harness})<br/>Quality: ${r.qual.toFixed(3)} | Composite: ${r.comp.toFixed(3)}')" onmouseleave="hideTip()" />
+                  <text x="${218 + Math.max(dw, qw)}" y="${y + 13}" font-size="11" font-family="monospace" fill="var(--ink-muted)">${r.deliv}% / ${r.qual.toFixed(3)}</text>
+                `;
+              }).join('')}
+              <text x="360" y="256" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Teal bar = Delivery Rate (%) · Purple bar = Score Among Delivered (0–1.0)</text>
+            </svg>
+          </div>
+        `;
+      }
+    }
+
+    // Chart 3: DeepSeek Super-Agent
+    function renderChartSuperAgent() {
+      const metrics = [
+        { label: 'Median Time', single: '13.8 min', superV: '12.4 min', sW: 190, spW: 171, delta: '-10% time' },
+        { label: '95th Percentile', single: '29.0 min', superV: '15.7 min', sW: 360, spW: 195, delta: '-46% tail latency' },
+        { label: 'Cache Reads / Run', single: '10.8M tokens', superV: '23.2M tokens', sW: 168, spW: 360, delta: '2.15× tokens' }
+      ];
+      document.getElementById('chartSuperAgent').innerHTML = `
+        <svg viewBox="0 0 720 215">
+          ${metrics.map((m, i) => {
+            const y = 20 + i * 62;
+            return `
+              <text x="148" y="${y + 22}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${m.label}</text>
+              <rect x="162" y="${y}" width="${m.sW}" height="18" rx="5" fill="var(--primary)" onmousemove="showTip(event,'Single session: ${m.single}')" onmouseleave="hideTip()" />
+              <text x="${170 + m.sW}" y="${y + 13}" font-size="11.5" font-weight="600" fill="var(--primary)">${m.single}</text>
+              <rect x="162" y="${y + 22}" width="${m.spW}" height="18" rx="5" fill="var(--c-agents)" onmousemove="showTip(event,'Super-agent: ${m.superV} (${m.delta})')" onmouseleave="hideTip()" />
+              <text x="${170 + m.spW}" y="${y + 35}" font-size="11.5" font-weight="600" fill="var(--c-agents)">${m.superV} (${m.delta})</text>
+            `;
+          }).join('')}
+          <text x="360" y="206" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Purple = Single session prompted to delegate · Teal = DeepSeek Super-agent</text>
+        </svg>
+      `;
+    }
+
+    // Chart 4: Hugging Face LoRA Dumbbell
+    function renderChartLoRA() {
+      const items = [
+        { name: 'Pi', base: 39.2, lora: 64.7, gain: '+25.5 pts' },
+        { name: 'OpenCode', base: 35.3, lora: 51.0, gain: '+15.7 pts' },
+        { name: 'Hermes', base: 29.4, lora: 43.1, gain: '+13.7 pts' }
+      ];
+      const scale = v => 140 + ((v - 20) / 55) * 440;
+      document.getElementById('chartLoRA').innerHTML = `
+        <svg viewBox="0 0 720 190">
+          ${[20, 30, 40, 50, 60, 70].map(t => `
+            <line x1="${scale(t)}" y1="20" x2="${scale(t)}" y2="145" stroke="var(--border)" stroke-dasharray="3 3" />
+            <text x="${scale(t)}" y="162" text-anchor="middle" font-size="11" fill="var(--ink-muted)">${t}%</text>
+          `).join('')}
+          ${items.map((it, i) => {
+            const y = 42 + i * 42;
+            const x1 = scale(it.base), x2 = scale(it.lora);
+            return `
+              <text x="122" y="${y + 5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)">${it.name}</text>
+              <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--border-strong)" stroke-width="5" stroke-linecap="round" />
+              <circle cx="${x1}" cy="${y}" r="8" fill="var(--bg-surface)" stroke="var(--primary)" stroke-width="3" onmousemove="showTip(event,'${it.name} Base Qwen3.8-27B: ${it.base}%')" onmouseleave="hideTip()" />
+              <circle cx="${x2}" cy="${y}" r="8" fill="var(--c-agents)" onmousemove="showTip(event,'${it.name} + LoRA Adapter: ${it.lora}% (${it.gain})')" onmouseleave="hideTip()" />
+              <text x="${x1}" y="${y - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">${it.base}%</text>
+              <text x="${x2}" y="${y - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c-agents)">${it.lora}%</text>
+              <text x="640" y="${y + 5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--c-agents)">${it.gain}</text>
+            `;
+          }).join('')}
+          <text x="360" y="182" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Hollow Purple = Base Model · Solid Teal = With Harness-Specific LoRA</text>
+        </svg>
+      `;
+    }
+
+    // Chart 5: SIM Table 6
+    function renderChartSIM() {
+      const items = [
+        { label: 'Inherited harness alone', val: 73.42, color: 'var(--primary)' },
+        { label: 'Harness + previous problems', val: 79.22, color: 'var(--primary)' },
+        { label: 'Harness + problems & fixes', val: 84.75, color: 'var(--c-agents)' },
+        { label: 'Starting from scratch (ref)', val: 82.98, color: 'var(--ink-muted)' }
+      ];
+      const scale = v => 235 + ((v - 70) / 17) * 380;
+      const refX = scale(82.98);
+      document.getElementById('chartSIM').innerHTML = `
+        <svg viewBox="0 0 720 195">
+          <line x1="${refX}" y1="16" x2="${refX}" y2="155" stroke="var(--ink-muted)" stroke-width="1.5" stroke-dasharray="5 4" />
+          ${items.map((it, i) => {
+            const y = 32 + i * 35;
+            const x = scale(it.val);
+            return `
+              <text x="220" y="${y + 4}" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">${it.label}</text>
+              <line x1="235" y1="${y}" x2="${x}" y2="${y}" stroke="${it.color}" stroke-width="6" stroke-linecap="round" opacity="0.35" />
+              <circle cx="${x}" cy="${y}" r="7.5" fill="${it.color}" onmousemove="showTip(event,'${it.label}: ${it.val} / 100')" onmouseleave="hideTip()" />
+              <text x="${x + 14}" y="${y + 4}" font-size="12.5" font-weight="700" fill="${it.color}">${it.val}</text>
+            `;
+          }).join('')}
+          <text x="425" y="180" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Dashed line = Starting from scratch (82.98) · Final Workspace Score / 100</text>
+        </svg>
+      `;
+    }
+
+    /* ========================================================================
+       VIEW 6: BUILDER'S PLAYBOOK
+       ======================================================================== */
+    function renderLadder() {
+      document.getElementById('ladderContainer').innerHTML = LADDER_STEPS.map((s, i) => `
+        <div class="ladder-item ${i === 0 ? 'open' : ''}">
+          <div class="ladder-head" onclick="if(event.target.type!=='checkbox') this.parentElement.classList.toggle('open')">
+            <input type="checkbox" class="ladder-check" onchange="updateLadderProgress()" />
+            <strong style="flex:1;">${s.title}</strong>
+            <span style="font-size:0.8rem; color:var(--ink-muted);">▾</span>
+          </div>
+          <div class="ladder-body">${s.body}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateLadderProgress() {
+      const checked = document.querySelectorAll('.ladder-check:checked').length;
+      document.getElementById('ladderProgress').textContent = `${checked} / ${LADDER_STEPS.length} audited`;
+    }
+
+    function renderDiagnostics(activeId) {
+      document.getElementById('diagPills').innerHTML = DIAGNOSTICS.map(d => `
+        <button class="pill ${d.id === activeId ? 'active' : ''}" onclick="renderDiagnostics('${d.id}')">${d.label}</button>
+      `).join('');
+      const d = DIAGNOSTICS.find(x => x.id === activeId);
+      document.getElementById('diagOutput').innerHTML = `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem;">
+          <p><strong>Symptom in Traces:</strong> ${d.symptom}</p>
+          <p><strong>What to Check First:</strong> ${d.check}</p>
+          <p><strong>What to Try:</strong> ${d.try}</p>
+        </div>
+      `;
+    }
+
+    function setBBF(key, btn) {
+      if (btn) {
+        document.querySelectorAll('#bbfTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const d = BBF_DATA[key];
+      document.getElementById('bbfContent').innerHTML = `
+        <h3 style="margin-bottom:0.4rem;">${d.title}</h3>
+        <p style="font-size:0.9rem;">${d.body}</p>
+      `;
+    }
+
+    function renderEvalRubric() {
+      document.getElementById('evalRubricGrid').innerHTML = EVAL_RUBRIC.map(r => `
+        <div class="card">
+          <span class="badge badge-primary" style="margin-bottom:0.45rem;">Axis ${r.n}</span>
+          <h4>${r.title}</h4>
+          <p style="font-size:0.85rem;">${r.body}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       VIEW 7: 2027 OUTLOOK & CANON
+       ======================================================================== */
+    function renderOutlook() {
+      document.getElementById('directionsGrid').innerHTML = DIRECTIONS_2027.map(d => `
+        <div class="card">
+          <span class="badge badge-primary" style="margin-bottom:0.45rem;">${d.badge}</span>
+          <h3>${d.title}</h3>
+          <p style="font-size:0.87rem;">${d.body}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('bottomLineGrid').innerHTML = BOTTOM_LINE.map(b => `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.9rem;">
+          <h4 style="color:var(--primary);">${b.n}. ${b.title}</h4>
+          <p style="font-size:0.85rem;">${b.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function setCanonFilter(cat, btn) {
+      canonFilter = cat;
+      document.querySelectorAll('#canonPills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderCanon();
+    }
+
+    function renderCanon() {
+      const q = (document.getElementById('canonSearch')?.value || '').trim().toLowerCase();
+      const filtered = CANON.filter(c => {
+        if (canonFilter !== 'all' && c.cat !== canonFilter) return false;
+        if (q && !(c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('canonList').innerHTML = filtered.map(c => `
+        <div class="card" style="padding:0.95rem;">
+          <span class="badge badge-neutral" style="margin-bottom:0.35rem;">${c.cat}</span>
+          <h4 style="margin-bottom:0.25rem;">${c.title}</h4>
+          <p style="font-size:0.83rem;">${c.desc}</p>
+        </div>
+      `).join('') || `<div class="card"><p>No primary sources match "${q}".</p></div>`;
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
