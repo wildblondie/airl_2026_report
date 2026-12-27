@@ -880,8 +880,20 @@
         gap: 0.45rem;
       }
 
-      .topbar-row-1 {
+.topbar-row-1 {
+        flex-direction: column;
+        align-items: stretch;
         gap: 0.45rem;
+      }
+
+      .brand-group {
+        width: 100%;
+        gap: 0.5rem;
+      }
+
+      .brand-titles {
+        min-width: 0;
+        flex: 1;
       }
 
       .brand-mark {
@@ -891,14 +903,19 @@
       }
 
       .brand-main {
-        font-size: 0.9rem;
+        font-size: clamp(0.82rem, 3.6vw, 0.92rem);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
-      .brand-sub {
+      .brand-sub,
+      .suite-row {
         display: none;
       }
 
       .topbar-actions {
+        flex: none;
         min-width: 0;
         width: 100%;
       }
